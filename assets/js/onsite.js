@@ -336,6 +336,10 @@
   try {
     var params = new URLSearchParams(location.search);
     var ps = params.get("scene"), pc = params.get("color"), pi = params.get("case");
+    // old scene slugs from previously shared links -> the three current scenes
+    var LEGACY_SCENE = {event:"party", birthday:"party", table:"wedding",
+      storefront:"store", shopfront:"store", window:"store", interior:"store", wall:"store", hanging:"store"};
+    if (ps && LEGACY_SCENE[ps]) ps = LEGACY_SCENE[ps];
     if (ps && (ps === "all" || bySlug(SCENES, ps))) activeScene = ps;
     if (pc && (pc === "all" || bySlug(COLORS, pc))) activeColor = pc;
     if (ps) {
