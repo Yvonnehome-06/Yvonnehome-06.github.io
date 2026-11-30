@@ -374,9 +374,11 @@ p { margin: 0 0 1.1em; }
 .statement-meta { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--c-muted); margin: 0; }
 
 /* ---------- Horizontal gallery rail ---------- */
-.rail-wrap { overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 14px; }
-.rail-wrap::-webkit-scrollbar { height: 4px; }
-.rail-wrap::-webkit-scrollbar-thumb { background: var(--c-line); border-radius: 2px; }
+.rail-wrap { overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 14px; scrollbar-width: auto; scrollbar-color: #C9BFA6 var(--c-bg-soft); }
+.rail-wrap::-webkit-scrollbar { height: 14px; }
+.rail-wrap::-webkit-scrollbar-track { background: var(--c-bg-soft); border-radius: 7px; }
+.rail-wrap::-webkit-scrollbar-thumb { background: #C9BFA6; border-radius: 7px; border: 3px solid var(--c-bg-soft); }
+.rail-wrap::-webkit-scrollbar-thumb:hover { background: #A89C80; }
 .rail { display: flex; gap: clamp(14px, 1.8vw, 26px); width: max-content; padding: 0 var(--gut); }
 .rail-item { width: clamp(230px, 26vw, 330px); scroll-snap-align: start; }
 .rail-item figure { margin: 0; overflow: hidden; border-radius: var(--radius); }
