@@ -797,6 +797,502 @@ window.DECOR_DATA = [
         "desc": "Coloured jute mesh wrap for vases, pot covers and table styling."
       }
     ]
+  },
+  {
+    "img": "assets/img/decor/wrapping/ouya-gift-wrap-07.jpg",
+    "cat": "wrapping",
+    "title": "Ouya Solid-Colour Wrapping Paper",
+    "desc": "Pearlescent solid-colour gift wrapping paper for flower bouquets, hampers and gift styling. Choose the shade.",
+    "variants": [
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-07.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 奶油白",
+        "desc": "Shade: Cream White"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-01.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 兰花紫",
+        "desc": "Shade: Orchid Purple"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-02.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 冰茶色",
+        "desc": "Shade: Iced Tea"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-03.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 复古栗",
+        "desc": "Shade: Vintage Chestnut"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-04.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 夕岚粉",
+        "desc": "Shade: 夕岚粉"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-05.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 大红",
+        "desc": "Shade: Bright Red"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-06.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 天空蓝",
+        "desc": "Shade: Sky Blue"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-08.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 奶黄",
+        "desc": "Shade: Creamy Yellow"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-09.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 嫩奶绿",
+        "desc": "Shade: Tender Green"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-10.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 富贵红",
+        "desc": "Shade: Fortune Red"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-11.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 星空紫",
+        "desc": "Shade: Starry Purple"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-12.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 晴蓝",
+        "desc": "Shade: 晴蓝"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-13.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 杏黄色",
+        "desc": "Shade: Apricot"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-14.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 松石绿",
+        "desc": "Shade: 松石绿"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-15.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 果冻粉",
+        "desc": "Shade: Jelly Pink"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-16.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 果绿",
+        "desc": "Shade: 果绿"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-17.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 梦幻紫",
+        "desc": "Shade: 梦幻紫"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-18.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 樱花粉",
+        "desc": "Shade: Cherry Blossom Pink"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-19.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 气质灰",
+        "desc": "Shade: 气质灰"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-20.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 活力橙",
+        "desc": "Shade: Vibrant Orange"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-21.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 浅牛皮",
+        "desc": "Shade: Light Kraft"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-22.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 浅蒂芙尼蓝",
+        "desc": "Shade: Light Tiffany Blue"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-23.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 海松绿",
+        "desc": "Shade: Sea Pine Green"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-24.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 淡雅粉",
+        "desc": "Shade: Delicate Pink"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-25.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 深牛皮",
+        "desc": "Shade: Dark Kraft"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-26.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 灰裸色",
+        "desc": "Shade: 灰裸色"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-27.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 焦糖",
+        "desc": "Shade: 焦糖"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-28.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 燕麦色",
+        "desc": "Shade: Oatmeal"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-29.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 爵士蓝",
+        "desc": "Shade: Jazz Blue"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-30.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 珠光白",
+        "desc": "Shade: Pearl White"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-31.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 肉粉",
+        "desc": "Shade: Nude Pink"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-32.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 芭比粉",
+        "desc": "Shade: Barbie Pink"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-33.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 蒂芙尼蓝",
+        "desc": "Shade: Tiffany Blue"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-34.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 藕灰",
+        "desc": "Shade: 藕灰"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-35.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 西瓜粉",
+        "desc": "Shade: 西瓜粉"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-36.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 豆沙红",
+        "desc": "Shade: Muted Red"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-37.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 车厘子",
+        "desc": "Shade: Cherry Red"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-38.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 青烟灰",
+        "desc": "Shade: 青烟灰"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-39.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 香芋紫",
+        "desc": "Shade: Taro Purple"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-40.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 魅力粉",
+        "desc": "Shade: Charming Pink"
+      },
+      {
+        "img": "assets/img/decor/wrapping/ouya-gift-wrap-41.jpg",
+        "title": "Ouya Solid-Colour Wrapping Paper - 黑色",
+        "desc": "Shade: Black"
+      }
+    ]
+  },
+  {
+    "img": "assets/img/decor/wrapping/pearlescent-tissue-paper-06.jpg",
+    "cat": "wrapping",
+    "title": "Pearlescent Tissue Paper",
+    "desc": "Soft crinkled pearlescent tissue paper for bouquet wrapping, gift boxes and hampers. Choose the shade.",
+    "variants": [
+      {
+        "img": "assets/img/decor/wrapping/pearlescent-tissue-paper-06.jpg",
+        "title": "Pearlescent Tissue Paper - 珠光白",
+        "desc": "Shade: Pearl White"
+      },
+      {
+        "img": "assets/img/decor/wrapping/pearlescent-tissue-paper-01.jpg",
+        "title": "Pearlescent Tissue Paper - 卡其色",
+        "desc": "Shade: Khaki"
+      },
+      {
+        "img": "assets/img/decor/wrapping/pearlescent-tissue-paper-02.jpg",
+        "title": "Pearlescent Tissue Paper - 奶油米",
+        "desc": "Shade: Cream Beige"
+      },
+      {
+        "img": "assets/img/decor/wrapping/pearlescent-tissue-paper-03.jpg",
+        "title": "Pearlescent Tissue Paper - 奶茶棕",
+        "desc": "Shade: Milk Tea Brown"
+      },
+      {
+        "img": "assets/img/decor/wrapping/pearlescent-tissue-paper-04.jpg",
+        "title": "Pearlescent Tissue Paper - 奶茶色",
+        "desc": "Shade: Milk Tea"
+      },
+      {
+        "img": "assets/img/decor/wrapping/pearlescent-tissue-paper-05.jpg",
+        "title": "Pearlescent Tissue Paper - 樱花粉",
+        "desc": "Shade: Cherry Blossom Pink"
+      },
+      {
+        "img": "assets/img/decor/wrapping/pearlescent-tissue-paper-07.jpg",
+        "title": "Pearlescent Tissue Paper - 碧水蓝",
+        "desc": "Shade: Azure Blue"
+      },
+      {
+        "img": "assets/img/decor/wrapping/pearlescent-tissue-paper-08.jpg",
+        "title": "Pearlescent Tissue Paper - 芭比粉",
+        "desc": "Shade: Barbie Pink"
+      },
+      {
+        "img": "assets/img/decor/wrapping/pearlescent-tissue-paper-09.jpg",
+        "title": "Pearlescent Tissue Paper - 蜜瓜橙",
+        "desc": "Shade: Melon Orange"
+      },
+      {
+        "img": "assets/img/decor/wrapping/pearlescent-tissue-paper-10.jpg",
+        "title": "Pearlescent Tissue Paper - 酒红",
+        "desc": "Shade: Burgundy"
+      },
+      {
+        "img": "assets/img/decor/wrapping/pearlescent-tissue-paper-11.jpg",
+        "title": "Pearlescent Tissue Paper - 青柠绿",
+        "desc": "Shade: Lime Green"
+      },
+      {
+        "img": "assets/img/decor/wrapping/pearlescent-tissue-paper-12.jpg",
+        "title": "Pearlescent Tissue Paper - 风铃紫",
+        "desc": "Shade: Bellflower Purple"
+      },
+      {
+        "img": "assets/img/decor/wrapping/pearlescent-tissue-paper-13.jpg",
+        "title": "Pearlescent Tissue Paper - 香槟粉",
+        "desc": "Shade: Champagne Pink"
+      },
+      {
+        "img": "assets/img/decor/wrapping/pearlescent-tissue-paper-14.jpg",
+        "title": "Pearlescent Tissue Paper - 黑色",
+        "desc": "Shade: Black"
+      }
+    ]
+  },
+  {
+    "img": "assets/img/decor/accents/printed-ribbon-01.jpg",
+    "cat": "accents",
+    "title": "Printed Satin Ribbon",
+    "desc": "Printed satin ribbon for bouquet handles, gift wrapping and ceremony styling. Choose the wording.",
+    "variants": [
+      {
+        "img": "assets/img/decor/accents/printed-ribbon-01.jpg",
+        "title": "Printed Satin Ribbon - JUST FOR YOU",
+        "desc": "Design: JUST FOR YOU"
+      },
+      {
+        "img": "assets/img/decor/accents/printed-ribbon-02.jpg",
+        "title": "Printed Satin Ribbon - LOVE YOU",
+        "desc": "Design: LOVE YOU"
+      },
+      {
+        "img": "assets/img/decor/accents/printed-ribbon-03.jpg",
+        "title": "Printed Satin Ribbon - Christmas Reindeer",
+        "desc": "Design: Christmas Reindeer"
+      },
+      {
+        "img": "assets/img/decor/accents/printed-ribbon-04.jpg",
+        "title": "Printed Satin Ribbon - Star",
+        "desc": "Design: Star"
+      },
+      {
+        "img": "assets/img/decor/accents/printed-ribbon-05.jpg",
+        "title": "Printed Satin Ribbon - Heart",
+        "desc": "Design: Heart"
+      }
+    ]
+  },
+  {
+    "img": "assets/img/decor/placemats/lace-placemat-01.jpg",
+    "cat": "placemats",
+    "title": "Lace Placemat & Coaster",
+    "desc": "Ivory lace placemats and coasters for wedding tables, dessert tables and event styling.",
+    "variants": [
+      {
+        "img": "assets/img/decor/placemats/lace-placemat-01.jpg",
+        "title": "Lace Placemat & Coaster - 蕾丝杯垫_米色",
+        "desc": "Design: 蕾丝杯垫_米色"
+      },
+      {
+        "img": "assets/img/decor/placemats/lace-placemat-02.jpg",
+        "title": "Lace Placemat & Coaster - 蕾丝餐垫_米色",
+        "desc": "Design: 蕾丝餐垫_米色"
+      }
+    ]
+  },
+  {
+    "img": "assets/img/decor/placemats/cotton-linen-placemat-01.jpg",
+    "cat": "placemats",
+    "title": "Cotton & Linen Placemat",
+    "desc": "Woven cotton and linen table placemats in stripe, openwork and check patterns for rustic and modern tables.",
+    "variants": [
+      {
+        "img": "assets/img/decor/placemats/cotton-linen-placemat-01.jpg",
+        "title": "Cotton & Linen Placemat - Three-Line Openwork",
+        "desc": "Design: Three-Line Openwork"
+      },
+      {
+        "img": "assets/img/decor/placemats/cotton-linen-placemat-02.jpg",
+        "title": "Cotton & Linen Placemat - Three-Line Red",
+        "desc": "Design: Three-Line Red"
+      },
+      {
+        "img": "assets/img/decor/placemats/cotton-linen-placemat-03.jpg",
+        "title": "Cotton & Linen Placemat - Mid Ring",
+        "desc": "Design: Mid Ring"
+      },
+      {
+        "img": "assets/img/decor/placemats/cotton-linen-placemat-04.jpg",
+        "title": "Cotton & Linen Placemat - Coffee Stripe",
+        "desc": "Design: Coffee Stripe"
+      },
+      {
+        "img": "assets/img/decor/placemats/cotton-linen-placemat-05.jpg",
+        "title": "Cotton & Linen Placemat - Large Openwork",
+        "desc": "Design: Large Openwork"
+      },
+      {
+        "img": "assets/img/decor/placemats/cotton-linen-placemat-06.jpg",
+        "title": "Cotton & Linen Placemat - Colour Check",
+        "desc": "Design: Colour Check"
+      },
+      {
+        "img": "assets/img/decor/placemats/cotton-linen-placemat-07.jpg",
+        "title": "Cotton & Linen Placemat - Light Blue Stripe",
+        "desc": "Design: Light Blue Stripe"
+      },
+      {
+        "img": "assets/img/decor/placemats/cotton-linen-placemat-08.jpg",
+        "title": "Cotton & Linen Placemat - White Coffee",
+        "desc": "Design: White Coffee"
+      },
+      {
+        "img": "assets/img/decor/placemats/cotton-linen-placemat-09.jpg",
+        "title": "Cotton & Linen Placemat - White Grey",
+        "desc": "Design: White Grey"
+      },
+      {
+        "img": "assets/img/decor/placemats/cotton-linen-placemat-10.jpg",
+        "title": "Cotton & Linen Placemat - White Green",
+        "desc": "Design: White Green"
+      },
+      {
+        "img": "assets/img/decor/placemats/cotton-linen-placemat-11.jpg",
+        "title": "Cotton & Linen Placemat - White Navy",
+        "desc": "Design: White Navy"
+      },
+      {
+        "img": "assets/img/decor/placemats/cotton-linen-placemat-12.jpg",
+        "title": "Cotton & Linen Placemat - Star Flower",
+        "desc": "Design: Star Flower"
+      },
+      {
+        "img": "assets/img/decor/placemats/cotton-linen-placemat-13.jpg",
+        "title": "Cotton & Linen Placemat - Red Stripe",
+        "desc": "Design: Red Stripe"
+      },
+      {
+        "img": "assets/img/decor/placemats/cotton-linen-placemat-14.jpg",
+        "title": "Cotton & Linen Placemat - Green Stripe",
+        "desc": "Design: Green Stripe"
+      },
+      {
+        "img": "assets/img/decor/placemats/cotton-linen-placemat-15.jpg",
+        "title": "Cotton & Linen Placemat - Diamond Knit",
+        "desc": "Design: Diamond Knit"
+      },
+      {
+        "img": "assets/img/decor/placemats/cotton-linen-placemat-16.jpg",
+        "title": "Cotton & Linen Placemat - Diamond Weave",
+        "desc": "Design: Diamond Weave"
+      },
+      {
+        "img": "assets/img/decor/placemats/cotton-linen-placemat-17.jpg",
+        "title": "Cotton & Linen Placemat - Black Stripe",
+        "desc": "Design: Black Stripe"
+      }
+    ]
+  },
+  {
+    "img": "assets/img/decor/accents/wrist-corsage-05.jpg",
+    "cat": "accents",
+    "title": "Wrist Corsage",
+    "desc": "Artificial rose wrist corsage with ribbon for weddings, proms and ceremony parties. Choose the colour.",
+    "variants": [
+      {
+        "img": "assets/img/decor/accents/wrist-corsage-05.jpg",
+        "title": "Wrist Corsage - 香槟色",
+        "desc": "Shade: Champagne"
+      },
+      {
+        "img": "assets/img/decor/accents/wrist-corsage-01.jpg",
+        "title": "Wrist Corsage - 宝蓝",
+        "desc": "Shade: Royal Blue"
+      },
+      {
+        "img": "assets/img/decor/accents/wrist-corsage-02.jpg",
+        "title": "Wrist Corsage - 白色",
+        "desc": "Shade: White"
+      },
+      {
+        "img": "assets/img/decor/accents/wrist-corsage-03.jpg",
+        "title": "Wrist Corsage - 红色",
+        "desc": "Shade: Red"
+      },
+      {
+        "img": "assets/img/decor/accents/wrist-corsage-04.jpg",
+        "title": "Wrist Corsage - 酒红",
+        "desc": "Shade: Burgundy"
+      }
+    ]
+  },
+  {
+    "img": "assets/img/decor/accents/boutonniere-01.jpg",
+    "cat": "accents",
+    "title": "Boutonniere / Chest Flower",
+    "desc": "Artificial rose boutonniere with greenery and ribbon for grooms, ushers and event styling. Choose the colour.",
+    "variants": [
+      {
+        "img": "assets/img/decor/accents/boutonniere-01.jpg",
+        "title": "Boutonniere / Chest Flower - 奶白",
+        "desc": "Shade: Ivory"
+      },
+      {
+        "img": "assets/img/decor/accents/boutonniere-02.jpg",
+        "title": "Boutonniere / Chest Flower - 白色",
+        "desc": "Shade: White"
+      },
+      {
+        "img": "assets/img/decor/accents/boutonniere-03.jpg",
+        "title": "Boutonniere / Chest Flower - 粉色",
+        "desc": "Shade: Pink"
+      },
+      {
+        "img": "assets/img/decor/accents/boutonniere-04.jpg",
+        "title": "Boutonniere / Chest Flower - 香槟色",
+        "desc": "Shade: Champagne"
+      }
+    ]
   }
 ];
 
@@ -816,4 +1312,6 @@ window.DECOR_CATS = [
   { slug: "drapery", en: "Drapery & Backdrops", cn: "布幔 / 背景幔" },
   { slug: "sheers", en: "Chair Tulle & Sheers", cn: "纱帘 / 椅背纱" },
   { slug: "jute", en: "Jute Mesh & Wraps", cn: "麻丝" },
+  { slug: "wrapping", en: "Gift Wrapping & Tissue", cn: "包装纸 / 雪梨纸" },
+  { slug: "placemats", en: "Placemats & Coasters", cn: "餐垫 / 杯垫" },
 ];
