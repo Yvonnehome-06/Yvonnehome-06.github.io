@@ -190,7 +190,160 @@ MERGE_OVERRIDES = {
         ],
         "labels": {},
     },
+    # ---- 2026-12-01 波比截图指认第二批（拼版逐格核对）----
+    # 电影蝴蝶兰 3 商品合一：黄 089/091 不同照片，留清晰的 091
+    # 089 的 cn_base 剥 -黄 后是「胶片蝴蝶兰」，merge_bases 必须写剥后组键
+    "orchids|胶片蝴蝶兰黄": {
+        "merge_bases": ["胶片蝴蝶兰", "胶片蝴蝶兰黄绿"],
+        "drop_files": ["assets/img/flowers/orchids/orchids-089.jpg",
+                       "assets/img/flowers/orchids/orchids-125.jpg"],
+        "labels": {"胶片蝴蝶兰黄": {"color": "黄"}, "胶片蝴蝶兰黄绿": {"color": "黄绿"}},
+        "name": "Film Phalaenopsis",
+    },
+    # 油菜花 6 色合一（白/白多枝/浅绿/深绿/蓝绿/黄），含其他类搬来的黄花 181/236
+    # 044 实物白瓣黄芯、045 白色多枝（拼版核实），labels 用 cn@文件名 区分同 cn 变体
+    "chrysanthemums|油菜花": {
+        "merge_bases": ["油菜花浅绿", "油菜花深绿", "油菜花蓝绿"],
+        "drop_files": [],
+        "labels": {
+            "油菜花@chrysanthemums-044.jpg": {"color": "白", "cn": "油菜花-白"},
+            "油菜花@chrysanthemums-045.jpg": {"color": "白（多枝）", "cn": "油菜花-白（多枝）"},
+            "油菜花浅绿": {"color": "浅绿"},
+            "油菜花深绿": {"color": "深绿"},
+            "油菜花蓝绿": {"color": "蓝绿"},
+            "油菜花-黄": {"color": "黄"},
+        },
+    },
+    # 丁丁果/叮叮果 3 商品合一（绿植线；others 线叮叮果不动）
+    "greenery|叮叮果": {
+        "merge_bases": ["丁丁果1", "丁丁果2"],
+        "drop_files": [],
+        "labels": {"叮叮果-黄": {"color": "黄"}, "丁丁果1": {"color": "黄绿"}, "丁丁果2": {"color": "粉紫"}},
+    },
+    "greenery|三叉米兰果浅绿": {
+        "merge_bases": ["三叉米兰果深绿"], "drop_files": [],
+        "labels": {"三叉米兰果浅绿": {"color": "浅绿"}, "三叉米兰果深绿": {"color": "深绿"}},
+    },
+    "greenery|其他叶-发财树 秋绿": {
+        "merge_bases": ["其他叶-发财树 红色", "其他叶-发财树 绿色"], "drop_files": [],
+        "labels": {"其他叶-发财树 秋绿": {"color": "秋绿"}, "其他叶-发财树 红色": {"color": "红色"},
+                   "其他叶-发财树 绿色": {"color": "绿色"}},
+        "name": "Assorted Greenery - 发财树",
+    },
+    "greenery|其他叶-把束米兰叶 夕色": {
+        "merge_bases": ["其他叶-把束米兰叶 绿色（每个选项5只起）"], "drop_files": [],
+        "labels": {"其他叶-把束米兰叶 绿色（每个选项5只起）": {"color": "绿色"}},
+        "name": "Assorted Greenery - 把束米兰叶",
+    },
+    "greenery|其他叶-高枝金钱叶 秋绿": {
+        "merge_bases": ["其他叶-高枝金钱叶 绿色"], "drop_files": [],
+        "labels": {"其他叶-高枝金钱叶 秋绿": {"color": "秋绿"}, "其他叶-高枝金钱叶 绿色": {"color": "绿色"}},
+        "name": "Assorted Greenery - 高枝金钱叶",
+    },
+    "greenery|千丝": {
+        "merge_bases": ["千丝万缕"], "drop_files": [],
+        # 拼版核实：082 浅黄、168 墨绿、021 浅绿
+        "labels": {"千丝万缕-黄": {"color": "黄"}, "千丝万缕@others-021.jpg": {"color": "浅绿"},
+                   "千丝": {"color": "墨绿"}},
+    },
+    "greenery|叉波斯浅绿": {
+        "merge_bases": ["叉波斯深绿"], "drop_files": [],
+        "labels": {"叉波斯浅绿": {"color": "浅绿"}, "叉波斯深绿": {"color": "深绿"}},
+    },
+    "greenery|四叶草": {
+        "merge_bases": ["四叶草1", "四叶草2"], "drop_files": [],
+        "labels": {"四叶草": {"color": "深绿"}, "四叶草1": {"color": "墨绿"}, "四叶草2": {"color": "浅绿"}},
+    },
+    "greenery|尤加利": {
+        "merge_bases": ["小圆尤加利"], "drop_files": [],
+        # 拼版核实：098 大圆叶亮绿、176 小叶深绿
+        "labels": {"尤加利": {"color": "大圆叶 绿色"}, "小圆尤加利": {"color": "小叶 深绿"}},
+    },
+    "greenery|星星豆1": {
+        "merge_bases": ["星星豆2"], "drop_files": [],
+        "labels": {"星星豆1": {"color": "浅绿"}, "星星豆2": {"color": "深绿"}},
+    },
+    "greenery|枫叶-高枝质感枫叶 浅绿": {
+        "merge_bases": ["枫叶-高枝质感枫叶 深绿", "枫叶-高枝质感枫叶 秋红"], "drop_files": [],
+        "labels": {"枫叶-高枝质感枫叶 浅绿": {"color": "浅绿"}, "枫叶-高枝质感枫叶 深绿": {"color": "深绿"},
+                   "枫叶-高枝质感枫叶 秋红": {"color": "秋红"}},
+        "name": "Maple Leaf - 高枝质感枫叶",
+    },
+    "greenery|柳芽浅绿": {
+        "merge_bases": ["柳芽深绿"], "drop_files": [],
+        "labels": {"柳芽浅绿": {"color": "浅绿"}, "柳芽深绿": {"color": "深绿"}},
+    },
+    "greenery|波斯叶蕨-中把富贵蕨 绿色": {
+        "merge_bases": ["波斯叶蕨-中把富贵蕨 艳夕"], "drop_files": [],
+        "labels": {"波斯叶蕨-中把富贵蕨 绿色": {"color": "绿色"}, "波斯叶蕨-中把富贵蕨 艳夕": {"color": "艳夕"}},
+        "name": "Boston Fern - 中把富贵蕨",
+    },
+    "greenery|波斯叶蕨-富贵蕨 绿色": {
+        "merge_bases": ["波斯叶蕨-富贵蕨 艳夕"], "drop_files": [],
+        "labels": {"波斯叶蕨-富贵蕨 绿色": {"color": "绿色"}, "波斯叶蕨-富贵蕨 艳夕": {"color": "艳夕"}},
+        "name": "Boston Fern - 富贵蕨",
+    },
+    # 键必须是 union 前真实组键；rename 键 = union 后最短名（大鱼尾叶 12 字 < 中把 13 字）
+    "greenery|波斯叶蕨-大鱼尾叶 绿色": {
+        "merge_bases": ["波斯叶蕨-中把鱼尾叶 绿色", "波斯叶蕨-中把鱼尾叶 艳夕"], "drop_files": [],
+        "labels": {"波斯叶蕨-中把鱼尾叶 绿色": {"color": "中把 绿色"}, "波斯叶蕨-中把鱼尾叶 艳夕": {"color": "中把 艳夕"},
+                   "波斯叶蕨-大鱼尾叶 绿色": {"color": "大把 绿色"}},
+        "name": "Boston Fern - 鱼尾叶",
+    },
+    "greenery|波斯草短叶浅绿": {
+        "merge_bases": ["波斯草短叶深绿"], "drop_files": [],
+        "labels": {"波斯草短叶浅绿": {"color": "浅绿"}, "波斯草短叶深绿": {"color": "深绿"}},
+    },
+    "greenery|波斯蕨-23片短杆小叶波斯蕨紫边": {
+        "merge_bases": ["波斯蕨-23片短杆小叶波斯蕨绿色"], "drop_files": [],
+        "labels": {"波斯蕨-23片短杆小叶波斯蕨紫边": {"color": "紫边"}, "波斯蕨-23片短杆小叶波斯蕨绿色": {"color": "绿色"}},
+        "name": "Boston Fern - 23片短杆小叶波斯蕨",
+    },
+    "greenery|狼尾天门冬": {
+        "merge_bases": ["狼尾草"], "drop_files": [],
+        "labels": {"狼尾天门冬": {"color": "绿色"}, "狼尾草": {"color": "深褐"}},
+    },
+    "greenery|羽毛-23片绿色大羽毛": {
+        "merge_bases": ["羽毛-23片新三色小羽毛"], "drop_files": [],
+        "labels": {"羽毛-23片新三色小羽毛": {"color": "新三色小羽毛"}, "羽毛-23片绿色大羽毛": {"color": "绿色大羽毛"}},
+        "name": "Feather Grass - 23片羽毛",
+    },
+    "greenery|芹菜叶大": {
+        "merge_bases": ["芹菜叶小"], "drop_files": [],
+        "labels": {"芹菜叶大": {"color": "大把"}, "芹菜叶小": {"color": "小把"}},
+    },
+    "others|三头手粘": {
+        "merge_bases": ["三头手粘深黄"], "drop_files": [], "labels": {},
+    },
+    "others|仿真小马蹄莲": {
+        "merge_bases": ["仿真小马蹄莲-深粉（粉紫", "仿真小马蹄莲-深紫（黑紫"], "drop_files": [],
+        "labels": {"仿真小马蹄莲-深粉（粉紫": {"color": "深粉", "cn": "仿真小马蹄莲-深粉"},
+                   "仿真小马蹄莲-深紫（黑紫": {"color": "深紫", "cn": "仿真小马蹄莲-深紫"}},
+        "name": "Artificial Mini Calla Lily",
+    },
+    "others|仿真落新妇-落新妇_橙色": {
+        "merge_bases": ["仿真落新妇-落新妇_黄色"], "drop_files": [],
+        "labels": {"仿真落新妇-落新妇_橙色": {"color": "橙色"}, "仿真落新妇-落新妇_黄色": {"color": "黄色"}},
+        "name": "Artificial Astilbe - 落新妇",
+    },
+    "greenery|情人泪": {
+        "merge_bases": ["情人泪2"], "drop_files": [],
+        "labels": {"情人泪-黄": {"color": "黄"}, "情人泪2-黄": {"color": "奶黄", "cn": "情人泪-奶黄"}},
+    },
 }
+
+# ---- 2026-12-01 全局弃图：搬家后原 override 失效的重复图，防复活 ----
+_GLOBAL_DROPS = {
+    "assets/img/flowers/babys-breath/babys-breath-021.jpg",
+    "assets/img/flowers/babys-breath/babys-breath-023.jpg",
+    "assets/img/flowers/babys-breath/babys-breath-024.jpg",
+}
+for _k in list(groups):
+    _kept = [x for x in groups[_k] if x.get("file") not in _GLOBAL_DROPS]
+    if len(_kept) != len(groups[_k]):
+        print("GLOBAL-DROP %-14s -%d 张" % (_k[1], len(groups[_k]) - len(_kept)))
+    groups[_k] = _kept
+groups = {k: v for k, v in groups.items() if v}
 
 for mkey, cfg in MERGE_OVERRIDES.items():
     mcat, mbase = mkey.split("|", 1)
@@ -330,10 +483,40 @@ for _root, _items in sorted(_merged.items()):
         _union_log.append((_root[0], _base, _bases, len(_items)))
 groups = _new_groups
 # 波比 2026-12-01：UNION 取最短名规则导致合并组名偏离口径，人工修正组名
-_BASE_RENAME = {("roses", "奥斯汀"): "奥斯汀玫瑰", ("roses", "雪山政"): "雪山玫"}
+_BASE_RENAME = {("roses", "奥斯汀"): "奥斯汀玫瑰", ("roses", "雪山政"): "雪山玫",
+    ("orchids", "胶片蝴蝶兰黄"): "胶片蝴蝶兰",
+    ("greenery", "其他叶-发财树 秋绿"): "其他叶-发财树",
+    ("greenery", "其他叶-把束米兰叶 夕色"): "其他叶-把束米兰叶",
+    ("greenery", "其他叶-高枝金钱叶 秋绿"): "其他叶-高枝金钱叶",
+    ("greenery", "枫叶-高枝质感枫叶 浅绿"): "枫叶-高枝质感枫叶",
+    ("greenery", "波斯叶蕨-中把富贵蕨 绿色"): "波斯叶蕨-中把富贵蕨",
+    ("greenery", "波斯叶蕨-富贵蕨 绿色"): "波斯叶蕨-富贵蕨",
+    ("greenery", "波斯叶蕨-大鱼尾叶 绿色"): "波斯叶蕨-鱼尾叶",
+    ("greenery", "波斯蕨-23片短杆小叶波斯蕨紫边"): "波斯蕨-23片短杆小叶",
+    ("greenery", "三叉米兰果浅绿"): "三叉米兰果",
+    ("greenery", "叉波斯浅绿"): "叉波斯",
+    ("greenery", "柳芽浅绿"): "柳芽",
+    ("greenery", "星星豆1"): "星星豆",
+    ("greenery", "波斯草短叶浅绿"): "波斯草短叶",
+    ("greenery", "珊瑚"): "三叉散尾",
+    ("greenery", "狼尾草"): "狼尾天门冬",
+    ("others", "仿真落新妇-落新妇_橙色"): "仿真落新妇",
+    ("greenery", "羽毛-23片绿色大羽毛"): "羽毛-23片",
+}
+# rename 后 labels/name 的回查键会变，记录 新键->原override键 映射供 emit 阶段回查
+_OV_RENAME = {}
 for _k in list(groups):
     if _k in _BASE_RENAME:
-        groups[(_k[0], _BASE_RENAME[_k])] = groups.pop(_k)
+        _nk = (_k[0], _BASE_RENAME[_k])
+        assert _nk not in groups or _nk == _k, "RENAME COLLISION: %s -> %s" % (_k, _nk)
+        groups[_nk] = groups.pop(_k)
+        _OV_RENAME[_nk] = _k[1]
+# ---- 2026-12-01 波比截图指认删除的商品（整组下架，源数据保留可随时恢复）----
+DELETE_GROUPS = {("greenery", "杜鹃叶"), ("greenery", "桉树叶"), ("greenery", "苹果叶"), ("greenery", "超大型龟背")}
+for _k in DELETE_GROUPS:
+    if _k in groups:
+        print("DELETE %s/%s：%d SKU 下架" % (_k[0], _k[1], len(groups[_k])))
+        del groups[_k]
 for _cat, _base, _bases, _n in sorted(_union_log):
     print("UNION %-12s -> %-14s  并入组: %s  (共%d SKU)" % (_cat, _base, " / ".join(_bases), _n))
 
@@ -365,7 +548,10 @@ for (cat, base), items in groups.items():
             rep = cand[0]
     variants = []
     seen = set()
-    label_cfg = (MERGE_OVERRIDES.get(cat + "|" + base) or {}).get("labels", {})
+    # labels/name 按最终 base 回查；rename 过的组回退到原 override 键
+    _ov_cfg = (MERGE_OVERRIDES.get(cat + "|" + base)
+               or MERGE_OVERRIDES.get(cat + "|" + _OV_RENAME.get((cat, base), "")) or {})
+    label_cfg = _ov_cfg.get("labels", {})
     for it in items:
         _raw = it.get("cn") or it.get("sku") or ""
         if _raw.startswith(base):
@@ -391,7 +577,8 @@ for (cat, base), items in groups.items():
             "file": it.get("file", ""),
         })
     c = next((x for x in CATS if x["slug"] == cat), {})
-    _name_ov = (MERGE_OVERRIDES.get(cat + "|" + base) or {}).get("name")
+    _name_ov = ((MERGE_OVERRIDES.get(cat + "|" + base)
+                 or MERGE_OVERRIDES.get(cat + "|" + _OV_RENAME.get((cat, base), "")) or {}).get("name"))
     agg.append({
         "id": base[:40] + "-" + cat,
         "cat": cat,
