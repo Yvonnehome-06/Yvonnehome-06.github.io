@@ -439,3 +439,11 @@ p { margin: 0 0 1.1em; }
   .numlist-item { grid-template-columns: 42px 1fr; }
   .signature { font-size: 38px; }
 }
+
+/* ---------- Homepage 4 board tiles ---------- */
+.cat-grid-four { grid-template-columns: repeat(4, 1fr); }
+.cat-block { aspect-ratio: 3/4; }
+.cat-block .cat-label { left: 20px; right: 20px; bottom: 22px; }
+.cat-block .cat-label h3 { font-size: 21px; }
+@media (max-width: 980px) { .cat-grid-four { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .cat-grid-four { grid-template-columns: 1fr; } .cat-block { aspect-ratio: 4/3; } }

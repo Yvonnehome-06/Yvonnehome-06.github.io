@@ -7,6 +7,13 @@
   var DATA = window.PRODUCT_AGG || [];
   var CATS = window.PRODUCT_CATS || [];
   var PAGE = 60, shown = PAGE;
+  var GROUP_CATS = {
+    flowers: ["roses","hydrangeas","peonies","lilies","orchids","chrysanthemums","babys-breath","others"],
+    greenery: ["greenery","garlands"],
+    seasonal: ["holiday"]
+  };
+  var GROUP_NAMES = { flowers:"Artificial Flowers", greenery:"Artificial Greenery", seasonal:"Seasonal & Holiday" };
+  var activeGroup = "";
   var filtered = DATA.slice();
   var io = null;
 
@@ -84,6 +91,10 @@
 
   if (elChips) {
     var all = '<button class="chip active" data-cat="all">All (' + DATA.length + ')</button>';
+    Object.keys(GROUP_CATS).forEach(function (g) {
+      var n = DATA.filter(function (x) { return GROUP_CATS[g].indexOf(x.cat) >= 0; }).length;
+      all += '<button class="chip group-chip" data-group="' + esc(g) + '">' + esc(GROUP_NAMES[g]) + ' (' + n + ')</button>';
+    });
     CATS.forEach(function (c) {
       all += '<button class="chip" data-cat="' + esc(c.slug) + '">' + esc(c.en) + ' (' + c.count + ')</button>';
     });
@@ -93,10 +104,11 @@
       elChips.querySelectorAll(".chip").forEach(function (x) { x.classList.remove("active"); });
       b.classList.add("active");
       var cat = b.dataset.cat;
+      activeGroup = b.dataset.group || "";
       var q = (elSearch && elSearch.value || "").trim().toLowerCase();
       filtered = applyFilter(cat, q);
       render(true);
-      if (cat !== "all") { var t = document.getElementById(cat); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      if (cat !== "all" && !activeGroup) { var t = document.getElementById(cat); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }
     });
   }
 
@@ -104,6 +116,7 @@
     return DATA.filter(function (x) {
       var okCat = cat === "all" || x.cat === cat;
       if (!okCat) return false;
+      if (activeGroup && GROUP_CATS[activeGroup] && GROUP_CATS[activeGroup].indexOf(x.cat) < 0) return false;
       if (!q) return true;
       var hay = x.name + " " + x.base + " " + x.catCn + " " + x.catEn +
         x.variants.map(function (v) { return v.name + " " + v.cn + " " + v.color + " " + v.sku; }).join(" ");
@@ -210,7 +223,16 @@
   render(true);
   // deep link ?q= keyword (used by on-site "shop the look")
   try {
-    var qs = new URLSearchParams(location.search).get("q") || "";
+    var params = new URLSearchParams(location.search);
+    var gs = params.get("group") || "";
+    if (gs && GROUP_CATS[gs]) {
+      activeGroup = gs;
+      var gb = elChips ? elChips.querySelector('[data-group="' + gs + '"]') : null;
+      if (gb) { elChips.querySelectorAll(".chip").forEach(function(x){x.classList.remove("active");}); gb.classList.add("active"); }
+      filtered = applyFilter("all", "");
+      render(true);
+    }
+    var qs = params.get("q") || "";
     if (qs) {
       if (elSearch) elSearch.value = qs;
       filtered = applyFilter("all", qs.trim().toLowerCase());
