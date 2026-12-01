@@ -128,6 +128,68 @@ MERGE_OVERRIDES = {
             "叉圣诞叶-黄@greenery-088.jpg": {"color": "黄（5叉）"},
         },
     },
+    # ---- 2026-12-01 波比截图指认的 5 组合并 + 同色去重（拼版人工核对，留 sharp 最高）----
+    # 三头奥斯汀家族 4 个商品合一：奥斯汀玫瑰(9)+3头奥斯汀(绿)+奥斯汀(米白)+新款奥斯汀(5)
+    # 黄 058/121 留 121(sharp 18.5>7.2)；白 053/061 留 061(7.5>6.3)；粉 054/062 留 062(8.8>8.4)
+    "roses|奥斯汀玫瑰": {
+        "merge_bases": ["3头奥斯汀", "奥斯汀", "新款奥斯汀"],
+        "drop_files": [
+            "assets/img/flowers/roses/roses-058.jpg",
+            "assets/img/flowers/roses/roses-053.jpg",
+            "assets/img/flowers/roses/roses-054.jpg",
+        ],
+        "labels": {
+            "3头奥斯汀": {"color": "绿"},
+            "奥斯汀": {"color": "米白"},
+        },
+    },
+    # 钻石玫瑰家族 3 个商品合一：新款(16)+包芯(4)+钻石(7)
+    # 白 029/074/108 留 108；粉 030/109 留 030(浅粉067不同名保留)；红 032/075/110 留 032；
+    # 浅紫 068/106 留 068；深紫 072/107 留 072(107 仅 56KB 低分辨率)
+    "roses|钻石玫瑰": {
+        "merge_bases": ["包芯钻石玫瑰", "新款钻石玫瑰"],
+        "drop_files": [
+            "assets/img/flowers/roses/roses-029.jpg",
+            "assets/img/flowers/roses/roses-074.jpg",
+            "assets/img/flowers/roses/roses-109.jpg",
+            "assets/img/flowers/roses/roses-075.jpg",
+            "assets/img/flowers/roses/roses-110.jpg",
+            "assets/img/flowers/roses/roses-106.jpg",
+            "assets/img/flowers/roses/roses-107.jpg",
+        ],
+        "labels": {"钻石玫瑰": {"color": "绿"}},
+        "name": "Diamond Rose",
+    },
+    # 玫瑰皇后 2 个商品合一：皇妃玫瑰(5)+皇妃玫瑰2(黄)；黄 117/118 同实景重复留 117(更亮)；097 为橙黄调保留
+    "roses|皇妃玫瑰": {
+        "merge_bases": ["皇妃玫瑰2"],
+        "drop_files": ["assets/img/flowers/roses/roses-118.jpg",
+                     "assets/img/flowers/roses/roses-132.jpg"],
+        "labels": {"皇妃玫瑰-黄@roses-097.jpg": {"color": "橙黄"}},
+    },
+    # 雪山玫瑰 2 个商品合一：雪山玫(黄x2)+雪山政(米白)；黄 119/124 留 119(124 带文字水印)；128 政->玫正名
+    "roses|雪山玫": {
+        "merge_bases": ["雪山政"],
+        "drop_files": ["assets/img/flowers/roses/roses-124.jpg",
+                     "assets/img/flowers/roses/roses-130.jpg"],
+        "labels": {"雪山政": {"color": "白", "cn": "雪山玫-白"}},
+    },
+    # 浅黄绣球：浅黄色绣球 + YY浅黄色绣球 同一 SKU，留 097 并裁掉主图文字；100 丢弃
+    "hydrangeas|浅黄色绣球": {
+        "merge_bases": [],
+        "drop_files": ["assets/img/flowers/hydrangeas/hydrangeas-100.jpg"],
+        "labels": {"浅黄色绣球": {"color": "浅黄"}},
+    },
+    # 迷你3D绣球 与 深黄绣球 主图相同：合一，104/095 重复丢弃留 094(主图文字已裁)
+    "hydrangeas|深黄绣球": {
+        "merge_bases": ["小3D绣球"],
+        "drop_files": [
+            "assets/img/flowers/hydrangeas/hydrangeas-104.jpg",
+            "assets/img/flowers/hydrangeas/hydrangeas-105.jpg",
+            "assets/img/flowers/hydrangeas/hydrangeas-095.jpg",
+        ],
+        "labels": {},
+    },
 }
 
 for mkey, cfg in MERGE_OVERRIDES.items():
@@ -267,6 +329,11 @@ for _root, _items in sorted(_merged.items()):
     if len(_bases) > 1:
         _union_log.append((_root[0], _base, _bases, len(_items)))
 groups = _new_groups
+# 波比 2026-12-01：UNION 取最短名规则导致合并组名偏离口径，人工修正组名
+_BASE_RENAME = {("roses", "奥斯汀"): "奥斯汀玫瑰", ("roses", "雪山政"): "雪山玫"}
+for _k in list(groups):
+    if _k in _BASE_RENAME:
+        groups[(_k[0], _BASE_RENAME[_k])] = groups.pop(_k)
 for _cat, _base, _bases, _n in sorted(_union_log):
     print("UNION %-12s -> %-14s  并入组: %s  (共%d SKU)" % (_cat, _base, " / ".join(_bases), _n))
 
@@ -300,7 +367,13 @@ for (cat, base), items in groups.items():
     seen = set()
     label_cfg = (MERGE_OVERRIDES.get(cat + "|" + base) or {}).get("labels", {})
     for it in items:
-        color = (it.get("cn") or it.get("sku") or "").replace(base, "").lstrip("-－").strip()
+        _raw = it.get("cn") or it.get("sku") or ""
+        if _raw.startswith(base):
+            color = _raw[len(base):].lstrip("-－").strip()
+        elif "-" in _raw:
+            color = _raw.rsplit("-", 1)[-1].strip()
+        else:
+            color = ""
         # 供应商前缀残留清理（并组后 base 变短，如 JN高枝夏花-黄 剥 高枝夏花 得 JN-黄 → 黄）
         color = re.sub(r"^[A-Za-z0-9]+[-－]?", "", color).strip()
         vkey = (it.get("cn"), it.get("file"))
