@@ -10,7 +10,7 @@
   var GROUP_CATS = {
     flowers: ["roses","hydrangeas","peonies","lilies","orchids","chrysanthemums","babys-breath","others"],
     greenery: ["greenery","garlands"],
-    seasonal: ["holiday"]
+    seasonal: ["halloween"]
   };
   var GROUP_NAMES = { flowers:"Artificial Flowers", greenery:"Artificial Greenery", seasonal:"Seasonal & Holiday" };
   var activeGroup = "";

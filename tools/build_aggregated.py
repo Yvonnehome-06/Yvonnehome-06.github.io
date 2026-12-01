@@ -89,7 +89,7 @@ MERGE_OVERRIDES = {
         },
     },
     # 万圣节藤条-1米 与 1米万圣节藤条：同一张图(d=1)同一规格，仅名字顺序不同
-    "garlands|万圣节藤条": {
+    "halloween|万圣节藤条": {
         "merge_bases": ["1米万圣节藤条"],
         "drop_files": ["assets/img/newitems/garlands-968.jpg"],
         "labels": {},
