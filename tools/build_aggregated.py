@@ -312,6 +312,11 @@ MERGE_OVERRIDES = {
         "merge_bases": ["芹菜叶小"], "drop_files": [],
         "labels": {"芹菜叶大": {"color": "大把"}, "芹菜叶小": {"color": "小把"}},
     },
+    # 波比 2026-12-02 指令"删一条"：芹菜叶双图留白底棚拍 139，弃带道具/文字的 107
+    "greenery|芹菜叶": {
+        "merge_bases": [], "drop_files": ["assets/img/flowers/greenery/greenery-107.jpg"],
+        "labels": {},
+    },
     "others|三头手粘": {
         "merge_bases": ["三头手粘深黄"], "drop_files": [], "labels": {},
     },
