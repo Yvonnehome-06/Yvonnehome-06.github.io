@@ -8,11 +8,12 @@
   var CATS = window.PRODUCT_CATS || [];
   var PAGE = 60, shown = PAGE;
   var GROUP_CATS = {
+    flora: ["roses","hydrangeas","peonies","lilies","orchids","chrysanthemums","babys-breath","others","greenery","garlands"],
     flowers: ["roses","hydrangeas","peonies","lilies","orchids","chrysanthemums","babys-breath","others"],
     greenery: ["greenery","garlands"],
     seasonal: ["halloween"]
   };
-  var GROUP_NAMES = { flowers:"Artificial Flowers", greenery:"Artificial Greenery", seasonal:"Seasonal & Holiday" };
+  var GROUP_NAMES = { flora:"Flowers & Greenery", flowers:"Artificial Flowers", greenery:"Artificial Greenery", seasonal:"Seasonal & Holiday" };
   var activeGroup = "";
   var filtered = DATA.slice();
   var io = null;

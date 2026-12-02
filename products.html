@@ -13,6 +13,8 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <style>
     /* Catalog-specific additions */
+    .dept-intro { margin:26px 0 8px; }
+    .dept-intro .eyebrow { margin-bottom:14px; }
     .catalog-toolbar { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin:22px 0 8px; }
     .catalog-search { flex:1; min-width:220px; padding:11px 15px; border:1.5px solid var(--c-line); border-radius:999px; font:inherit; font-size:14px; }
     .catalog-search:focus { outline:none; border-color:var(--c-accent); }
@@ -91,7 +93,16 @@
     <div class="container">
       <p class="eyebrow">B2B Catalog · 435 styles · 1,275 colours</p>
       <h1>Artificial flowers &amp; greenery</h1>
-      <p class="lead-lg muted">Browse by flower type. Each card is one style — click it to see all available colours and sizes, then tell us what you need for a quote.</p>
+      <p class="lead-lg muted">Start with a department, then browse by flower type. Each card is one style — click it to see all available colours and sizes, then tell us what you need for a quote.</p>
+
+      <div class="dept-intro">
+        <p class="eyebrow">Browse by department</p>
+        <div class="cat-grid">
+          <a class="cat cat-block" href="products.html?group=flora"><img src="assets/img/flowers/roses/roses-096.jpg" alt="Artificial flowers and greenery" /><div class="cat-label"><h3>Flowers &amp; Greenery</h3><span>Roses, peonies, lilies, foliage &amp; vines</span></div></a>
+          <a class="cat cat-block" href="decor.html"><img src="assets/img/decor/ribbons/wedding-sash-scene.jpg" alt="Ceremony and event decor" /><div class="cat-label"><h3>Ceremony &amp; Event Decor</h3><span>Drapery, candles, arches, ribbons &amp; table styling</span></div></a>
+          <a class="cat cat-block" href="products.html?group=seasonal"><img src="assets/img/newitems/halloween-998.jpg" alt="Seasonal and holiday picks" /><div class="cat-label"><h3>Seasonal &amp; Holiday</h3><span>Halloween picks and occasion florals</span></div></a>
+        </div>
+      </div>
 
       <a class="onsite-banner" href="onsite.html">
         <span class="ob-ic">🌷</span>
@@ -100,15 +111,6 @@
           <p>A skilled florist deserves great materials — see what our premium artificial flowers look like in real weddings, events and displays.</p>
         </span>
         <span class="ob-cta"><span class="btn btn-primary">View On-Site Gallery →</span></span>
-      </a>
-
-      <a class="onsite-banner" href="decor.html" style="margin-top:14px;">
-        <span class="ob-ic">🎀</span>
-        <span class="ob-txt">
-          <h3>Ceremony &amp; Event Decor</h3>
-          <p>Completing the venue beyond the blooms — backdrop drapery, sheer chair tulle, pillar candles, horn arch frames, planters, tablecloths and party accents.</p>
-        </span>
-        <span class="ob-cta"><span class="btn btn-primary">Explore Decor →</span></span>
       </a>
 
       <div class="catalog-toolbar">
@@ -177,7 +179,7 @@
   {"@context":"https://schema.org","@type":"CollectionPage","name":"Evonne Flora Co. Artificial Flower Catalog","url":"https://yvonnehome-06.github.io/products.html","description":"435 artificial flower and greenery styles in 11 categories, with 1,275 colours, for wedding and event decorators."}
   </script>
   <script src="assets/js/products-aggregated.js" defer></script>
-  <script src="assets/js/catalog.js" defer></script>
+  <script src="assets/js/catalog.js?v=2" defer></script>
   <script src="assets/js/main.js?v=2"></script>
 </body>
 </html>
