@@ -14,6 +14,7 @@
     seasonal: ["halloween"]
   };
   var GROUP_NAMES = { flora:"Flowers & Greenery", flowers:"Artificial Flowers", greenery:"Artificial Greenery", seasonal:"Seasonal & Holiday" };
+  var HOLIDAYS = { valentine:["valentine","情人"], christmas:["christmas","圣诞"] };
   var activeGroup = "";
   var filtered = DATA.slice();
   var io = null;
@@ -104,7 +105,7 @@
       var b = e.target.closest(".chip"); if (!b) return;
       elChips.querySelectorAll(".chip").forEach(function (x) { x.classList.remove("active"); });
       b.classList.add("active");
-      var cat = b.dataset.cat;
+      var cat = b.dataset.cat || "all";
       activeGroup = b.dataset.group || "";
       var q = (elSearch && elSearch.value || "").trim().toLowerCase();
       filtered = applyFilter(cat, q);
@@ -234,7 +235,17 @@
       render(true);
     }
     var qs = params.get("q") || "";
-    if (qs) {
+    var hd = params.get("holiday") || "";
+    if (hd && HOLIDAYS[hd]) {
+      var terms = HOLIDAYS[hd];
+      if (elSearch) elSearch.value = terms[0];
+      filtered = DATA.filter(function (x) {
+        var hay = (x.name + " " + x.base + " " + x.catCn + " " + x.catEn + " " +
+          x.variants.map(function (v) { return v.name + " " + v.cn + " " + v.color + " " + v.sku; }).join(" ")).toLowerCase();
+        return terms.some(function (t) { return hay.indexOf(t.toLowerCase()) >= 0; });
+      });
+      render(true);
+    } else if (qs) {
       if (elSearch) elSearch.value = qs;
       filtered = applyFilter("all", qs.trim().toLowerCase());
       render(true);
