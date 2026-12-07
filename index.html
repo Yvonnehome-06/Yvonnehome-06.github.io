@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://yvonnehome-06.github.io/" />
   <meta property="og:image" content="https://yvonnehome-06.github.io/assets/img/og-brand.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="assets/css/style.css?v=3" />
+  <link rel="stylesheet" href="assets/css/style.css?v=4" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
@@ -56,22 +56,32 @@
     </div>
   </header>
 
-  <section class="hero-editorial">
+  <section class="hero-editorial" id="heroLook">
     <div class="container hero-grid2">
       <div>
-        <p class="eyebrow">Floral studio · Wedding, event &amp; holiday decor</p>
-        <h1>Blooms that keep their colour <em>and their shape</em> — all the way to your venue.</h1>
-        <p class="lead">Evonne Flora Co. is a one-woman studio that selects and supplies realistic silk and artificial flowers, greenery and ceremony accents for wedding planners and event decorators. Every line is chosen for how it holds up on site, colour verified batch by batch, and checked before it ships.</p>
-        <div class="hero-actions">
-          <a href="products.html" class="btn btn-primary btn-lg">Browse the collection</a>
-          <a href="contact.html" class="btn btn-ghost btn-lg">Send a brief</a>
+        <p class="eyebrow">Colour stories from real venues</p>
+        <div class="look-swap" id="lookSwap">
+          <h1 id="lookTitle">The Grand Hall Aisle</h1>
+          <p class="lead" id="lookDesc">White blooms and trailing greenery carry the eye from entrance to altar — a palette that reads pure from every seat in the room.</p>
+          <div class="look-dots" id="lookDots" aria-hidden="true"></div>
+          <div class="hero-actions">
+            <a href="onsite.html?case=64" class="btn btn-primary btn-lg" id="lookCta">See what's in this look</a>
+            <a href="onsite.html?color=white" class="btn btn-ghost btn-lg" id="lookAll">All white &amp; ivory looks</a>
+          </div>
+        </div>
+        <div class="look-nav">
+          <button type="button" id="lookPrev" aria-label="Previous look">&#8592;</button>
+          <span class="look-count" id="lookCount">1 / 5</span>
+          <button type="button" id="lookNext" aria-label="Next look">&#8594;</button>
         </div>
         <p class="signature">Evonne</p>
         <p class="signature-note">Founder &amp; product curator</p>
       </div>
       <figure class="hero-figure">
-        <img fetchpriority="high" src="assets/img/flowers/roses/roses-030.jpg" alt="Realistic silk roses from the Evonne Flora studio collection" />
-        <figcaption>Silk roses, studio selection — shade matched from batch to batch.</figcaption>
+        <a class="look-figlink" id="lookLink" href="onsite.html?case=64">
+          <img fetchpriority="high" id="lookImg" src="assets/img/onsite/gallery/case-064.jpg" alt="The Grand Hall Aisle — white and green wedding installation by Evonne Flora Co." />
+        </a>
+        <figcaption id="lookCap">Grand Hall Aisle — wedding installation · 2 views</figcaption>
       </figure>
     </div>
   </section>
@@ -305,5 +315,72 @@
   {"@context":"https://schema.org","@type":"WebSite","name":"Evonne Flora Co. — Floral Studio for Weddings & Events","url":"https://yvonnehome-06.github.io/"}
   </script>
   <script src="assets/js/main.js?v=2"></script>
+  <script>
+  /* Hero look carousel — colour stories from ONSITE_CASES (all with material breakdowns) */
+  (function () {
+    var SLIDES = [
+      { id: 64, title: "The Grand Hall Aisle",
+        desc: "White blooms and trailing greenery carry the eye from entrance to altar — a palette that reads pure from every seat in the room.",
+        dots: [["White & Ivory", "#F2EFE7"], ["Green & Foliage", "#6B7A5E"]],
+        color: "white", colorLabel: "white & ivory",
+        img: "assets/img/onsite/gallery/case-064.jpg", cap: "Grand Hall Aisle — wedding installation · 2 views" },
+      { id: 35, title: "The Golden Garden Table",
+        desc: "Buttercup yellow and fresh garden greens built around a golden centrepiece — warm, photographic, and easy to repeat across a full reception.",
+        dots: [["Yellow & Gold", "#D8AC4C"], ["Green & Foliage", "#6B7A5E"]],
+        color: "yellow", colorLabel: "yellow & gold",
+        img: "assets/img/onsite/gallery/case-035.jpg", cap: "Golden Garden Centerpiece — wedding table · 3 views" },
+      { id: 19, title: "Violet & Ivory, Suspended",
+        desc: "Hanging floral clouds in violet and ivory lift the ceiling and frame the room below — a look that works hardest in venues with height.",
+        dots: [["Purple & Lavender", "#8E7BA6"], ["White & Ivory", "#F2EFE7"]],
+        color: "purple", colorLabel: "purple & lavender",
+        img: "assets/img/onsite/gallery/case-019.jpg", cap: "Violet & Ivory Hanging Florals — party installation · 3 views" },
+      { id: 55, title: "The Amber Window",
+        desc: "Amber and deep blue hanging stems turn a shopfront into a display customers stop and photograph — merchandising that sells without a word.",
+        dots: [["Orange & Autumn", "#C1713E"], ["Blue", "#7C9BB5"]],
+        color: "orange", colorLabel: "orange & autumn",
+        img: "assets/img/onsite/gallery/case-055.jpg", cap: "Amber Hanging Display — store window · 3 views" },
+      { id: 42, title: "The Pastel Celebration Table",
+        desc: "Blush pink, lilac and soft blue gathered around a celebration cake — a pastel story for birthdays, christenings and dessert tables.",
+        dots: [["Pink & Blush", "#D9A3A6"], ["Purple & Lavender", "#8E7BA6"], ["Blue", "#7C9BB5"]],
+        color: "pink", colorLabel: "pink & blush",
+        img: "assets/img/onsite/gallery/case-042.jpg", cap: "Pink Celebration Cake — party table · 4 views" }
+    ];
+    var i = 0, fadeT, autoT;
+    var hero = document.getElementById("heroLook");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    SLIDES.forEach(function (s) { var im = new Image(); im.src = s.img; }); // preload
+
+    function apply(s) {
+      document.getElementById("lookTitle").textContent = s.title;
+      document.getElementById("lookDesc").textContent = s.desc;
+      document.getElementById("lookDots").innerHTML = s.dots.map(function (d) {
+        return '<span class="look-dot" style="background:' + d[1] + '" title="' + d[0] + '"></span>';
+      }).join("");
+      document.getElementById("lookCta").href = "onsite.html?case=" + s.id;
+      document.getElementById("lookLink").href = "onsite.html?case=" + s.id;
+      document.getElementById("lookAll").href = "onsite.html?color=" + s.color;
+      document.getElementById("lookAll").textContent = "All " + s.colorLabel + " looks";
+      var img = document.getElementById("lookImg");
+      img.src = s.img; img.alt = s.title + " — installation by Evonne Flora Co.";
+      document.getElementById("lookCap").textContent = s.cap;
+      document.getElementById("lookCount").textContent = (i + 1) + " / " + SLIDES.length;
+    }
+    function go(n) {
+      i = (n + SLIDES.length) % SLIDES.length;
+      hero.classList.add("look-fading");
+      clearTimeout(fadeT);
+      fadeT = setTimeout(function () { apply(SLIDES[i]); hero.classList.remove("look-fading"); }, 380);
+    }
+    document.getElementById("lookPrev").addEventListener("click", function () { go(i - 1); poke(); });
+    document.getElementById("lookNext").addEventListener("click", function () { go(i + 1); poke(); });
+    function poke() {
+      if (reduce) return;
+      clearInterval(autoT);
+      autoT = setInterval(function () { go(i + 1); }, 8000);
+    }
+    if (!reduce) { autoT = setInterval(function () { go(i + 1); }, 8000); }
+    apply(SLIDES[0]);
+  })();
+  </script>
 </body>
 </html>

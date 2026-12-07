@@ -451,3 +451,18 @@ p { margin: 0 0 1.1em; }
 .cat-block .cat-label h3 { font-size: 21px; }
 @media (max-width: 980px) { .cat-grid-four { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .cat-grid-four { grid-template-columns: 1fr; } .cat-block { aspect-ratio: 4/3; } }
+
+/* =========================================================
+   Hero — colour-story look carousel (index.html)
+   ========================================================= */
+.look-dots { display: flex; gap: 10px; margin: 18px 0 4px; flex-wrap: wrap; }
+.look-dot { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--c-line); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
+.look-swap { transition: opacity .38s ease; }
+.look-fading .look-swap { opacity: .35; }
+.look-fading .hero-figure img { opacity: .3; }
+.hero-figure img { transition: opacity .38s ease; }
+.look-figlink { display: block; }
+.look-nav { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+.look-nav button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--c-line); background: transparent; color: var(--c-ink); font-size: 17px; line-height: 1; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+.look-nav button:hover { background: var(--c-accent); border-color: var(--c-accent); color: #fff; }
+.look-count { font-size: 13px; letter-spacing: .18em; color: var(--c-muted); min-width: 52px; text-align: center; }
