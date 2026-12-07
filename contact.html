@@ -7,7 +7,7 @@
   <meta name="description" content="Request a wholesale quote for artificial flowers and greenery. Tell Evonne Flora Co. your flower types, colours and volume — reply within 1 business day." />
   <link rel="canonical" href="https://yvonnehome-06.github.io/contact.html" />
   <link rel="alternate" hreflang="en" href="https://yvonnehome-06.github.io/contact.html" />
-  <link rel="stylesheet" href="assets/css/style.css?v=3" />
+  <link rel="stylesheet" href="assets/css/style.css?v=5" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
@@ -125,6 +125,38 @@
     </div>
   </footer>
 
+  <script src="assets/js/onsite-data.js" defer></script>
+  <script src="assets/js/onsite-products.js" defer></script>
   <script src="assets/js/main.js?v=2"></script>
+  <script>
+  /* Prefill the inquiry when arriving from a set page (?look=<case id>) */
+  document.addEventListener("DOMContentLoaded", function () {
+    var id = new URLSearchParams(location.search).get("look");
+    if (!id) return;
+    var cases = window.ONSITE_CASES || [];
+    var PRODUCTS = window.LOOK_PRODUCTS || {};
+    var x = cases.filter(function (c) { return String(c.id) === String(id); })[0];
+    if (!x) return;
+    var lines = [];
+    var m = x.materials || {};
+    Object.keys(m).forEach(function (g) {
+      var grp = m[g];
+      if (!grp || !grp.items) return;
+      var names = grp.items.map(function (it) {
+        var p = PRODUCTS[it.k];
+        return p ? p.n : it.k;
+      });
+      if (names.length) lines.push("- " + (grp.label || g) + ": " + names.join(", "));
+    });
+    var ta = document.getElementById("product");
+    if (ta && !ta.value) {
+      ta.value = "I would like a quote for this set: " + x.title +
+        (x.desc ? " (" + x.desc + ")" : "") + "\n\nMaterials:\n" + lines.join("\n") +
+        "\n\nQuantities needed: \nDelivery country and date: ";
+      ta.focus();
+    }
+  })();
+  </script>
+  </script>
 </body>
 </html>

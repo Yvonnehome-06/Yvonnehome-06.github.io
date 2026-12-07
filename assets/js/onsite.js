@@ -205,9 +205,12 @@
         '<span class="look-btn">View look →</span>' +
         (nPhotos > 1 ? '<span class="look-count">'+nPhotos+' photos</span>' : '') +
         (nMat && nPhotos <= 1 ? '<span class="look-count">'+nMat+' materials</span>' : '') +
+        '<a class="look-setlink" href="look.html?case='+esc(x.id)+'">Full set breakdown →</a>' +
         '</div>';
       elGrid.appendChild(node);
       node.addEventListener("click", function(){ openLightbox(current.indexOf(x)); });
+      var setLink = node.querySelector(".look-setlink");
+      if (setLink) setLink.addEventListener("click", function(e){ e.stopPropagation(); });
     });
     elGrid.querySelectorAll("img[data-src]").forEach(function(img){ if(io) io.observe(img); else img.src=img.dataset.src; });
     renderLookPanel(current);
@@ -247,6 +250,7 @@
       g.items.forEach(function(it){ html += miniCard(it.k, it.role); });
       html += '</div></div>';
     });
+    html += '<a class="lb-setpage" href="look.html?case='+esc(x.id)+'">Open the full set page →</a>';
     return html;
   }
 
@@ -284,7 +288,7 @@
     if (!html) {
       html = '<div class="lb-mats-head"><span>What is in this look</span><span>'+(x.products||[]).length+' products</span></div><div class="lb-mats">';
       (x.products||[]).forEach(function(k){ html += miniCard(k, ""); });
-      html += '</div>';
+      html += '</div><a class="lb-setpage" href="look.html?case='+esc(x.id)+'">Open the full set page →</a>';
     }
     lbProds.innerHTML = html;
     showShot();

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Set Breakdown — On-Site Look | Evonne Flora Co.</title>
+  <meta name="description" content="The full set of flowers, greenery and ceremony accents used in one real installation — every piece linked to its colours, stem lengths and pricing." />
+  <link rel="canonical" href="https://yvonnehome-06.github.io/look.html" />
+  <link rel="alternate" hreflang="en" href="https://yvonnehome-06.github.io/look.html" />
+  <link rel="stylesheet" href="assets/css/style.css?v=5" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <style>
+    /* Set (look) page — editorial set breakdown */
+    .set-crumb { padding: 26px 0 4px; font-size: 12.5px; color: var(--c-muted); display: flex; gap: 9px; flex-wrap: wrap; }
+    .set-crumb a { color: var(--c-muted); text-decoration: none; border-bottom: 1px solid var(--c-line); }
+    .set-crumb a:hover { color: var(--c-accent); border-color: var(--c-accent); }
+    .set-hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(26px, 4vw, 58px); align-items: center; padding: 22px 0 12px; }
+    .set-hero-media { position: relative; }
+    .set-hero-media img { width: 100%; aspect-ratio: 4/3.6; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--c-line); }
+    .set-shot-count { position: absolute; left: 14px; bottom: 14px; background: rgba(34,32,28,.82); color: #fff; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border-radius: 20px; }
+    .set-hero-copy h1 { margin-bottom: .35em; }
+    .set-note { font-size: 12.5px; color: var(--c-muted); line-height: 1.7; margin-top: 18px; max-width: 46ch; }
+    .set-thumbs { display: flex; gap: 10px; padding-bottom: 8px; flex-wrap: wrap; }
+    .set-thumb { width: 92px; height: 72px; padding: 0; border: 1px solid var(--c-line); border-radius: var(--radius-sm); background: none; cursor: pointer; overflow: hidden; transition: border-color .2s ease; }
+    .set-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .set-thumb.active, .set-thumb:hover { border-color: var(--c-accent); }
+    .set-parts { padding: 44px 0 10px; }
+    .set-total { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--c-muted); }
+    .set-group { padding: 26px 0 30px; border-top: 1px solid var(--c-line-soft); }
+    .set-group-head { display: flex; align-items: baseline; gap: 14px; }
+    .set-gnum { font-family: var(--font-serif); font-size: 15px; color: var(--c-accent); }
+    .set-group-head h3 { margin: 0; font-size: 21px; }
+    .set-gcount { margin-left: auto; font-size: 12px; color: var(--c-muted); }
+    .set-gblurb { font-size: 13.5px; color: var(--c-body); margin: 8px 0 0; max-width: 68ch; }
+    .set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-top: 18px; }
+    .set-item { display: block; text-decoration: none; color: var(--c-ink); border: 1px solid var(--c-line); border-radius: var(--radius); background: #fff; overflow: hidden; transition: box-shadow .22s ease, border-color .22s ease, transform .22s ease; }
+    .set-item:hover { border-color: var(--c-accent); box-shadow: var(--shadow-sm); transform: translateY(-2px); }
+    .set-item-static { cursor: default; }
+    .set-item-static:hover { transform: none; }
+    .set-pic { aspect-ratio: 1/1; background: var(--c-bg-soft); overflow: hidden; }
+    .set-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .set-pbody { padding: 13px 15px 15px; }
+    .set-pbody h4 { font-size: 14.5px; line-height: 1.35; margin: 0 0 3px; }
+    .set-pcn { font-size: 11.5px; color: var(--c-muted); }
+    .set-role { font-size: 12.5px; color: var(--c-body); line-height: 1.55; margin: 9px 0 0; }
+    .set-link { display: inline-block; margin-top: 11px; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--c-accent); }
+    .set-link em { font-style: normal; }
+    .set-link-off { color: var(--c-muted); }
+    .set-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+    .set-rel { text-decoration: none; color: var(--c-ink); }
+    .set-rel img { width: 100%; aspect-ratio: 4/3.4; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--c-line); transition: border-color .2s ease; }
+    .set-rel:hover img { border-color: var(--c-accent); }
+    .set-rel span { display: block; font-size: 13px; margin-top: 9px; line-height: 1.4; }
+    .set-empty { padding: 80px 0 120px; max-width: 60ch; }
+    .set-empty h1 { margin-bottom: .4em; }
+    @media (max-width: 900px) { .set-hero { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/logo-evonne.png" alt="Evonne Flora Co."></a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="products.html">Collections</a></li>
+          <li><a href="onsite.html">On-Site Gallery</a></li>
+          <li><a href="about.html">Studio</a></li>
+          <li><a href="blog/index.html">Journal</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="contact.html" class="btn btn-primary nav-cta">Request a Quote</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main id="lookPage"></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/logo-evonne-light.png" alt="Evonne Flora Co."></a>
+          <p style="margin-top:14px;max-width:34ch;">Artificial flowers and greenery for wedding, event and holiday decorators — shipped from China to countries worldwide.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <p><a href="products.html">Product Catalog</a></p>
+          <p><a href="onsite.html">Project Showcase</a></p>
+          <p><a href="about.html">About Us</a></p>
+          <p><a href="contact.html">Contact Us</a></p>
+        </div>
+        <div>
+          <h4>Contact Us</h4>
+          <p><a href="mailto:Yvonnehome2026@outlook.com">Yvonnehome2026@outlook.com</a></p>
+          <p>WhatsApp: <a href="https://wa.me/8618707746742">+86 187 0774 6742</a></p>
+          <div class="footer-social" aria-label="Follow us"></div>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Evonne Flora Co. All rights reserved.</span><span>Made in China</span></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/onsite-data.js" defer></script>
+  <script src="assets/js/onsite-products.js" defer></script>
+  <script src="assets/js/look-links.js" defer></script>
+  <script src="assets/js/look.js?v=1" defer></script>
+  <script src="assets/js/main.js?v=2"></script>
+</body>
+</html>

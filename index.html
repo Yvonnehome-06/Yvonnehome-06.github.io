@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://yvonnehome-06.github.io/" />
   <meta property="og:image" content="https://yvonnehome-06.github.io/assets/img/og-brand.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="assets/css/style.css?v=4" />
+  <link rel="stylesheet" href="assets/css/style.css?v=5" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
@@ -65,7 +65,7 @@
           <p class="lead" id="lookDesc">White blooms and trailing greenery carry the eye from entrance to altar — a palette that reads pure from every seat in the room.</p>
           <div class="look-dots" id="lookDots" aria-hidden="true"></div>
           <div class="hero-actions">
-            <a href="onsite.html?case=64" class="btn btn-primary btn-lg" id="lookCta">See what's in this look</a>
+            <a href="look.html?case=64" class="btn btn-primary btn-lg" id="lookCta">See what's in this look</a>
             <a href="onsite.html?color=white" class="btn btn-ghost btn-lg" id="lookAll">All white &amp; ivory looks</a>
           </div>
         </div>
@@ -78,7 +78,7 @@
         <p class="signature-note">Founder &amp; product curator</p>
       </div>
       <figure class="hero-figure">
-        <a class="look-figlink" id="lookLink" href="onsite.html?case=64">
+        <a class="look-figlink" id="lookLink" href="look.html?case=64">
           <img fetchpriority="high" id="lookImg" src="assets/img/onsite/gallery/case-064.jpg" alt="The Grand Hall Aisle — white and green wedding installation by Evonne Flora Co." />
         </a>
         <figcaption id="lookCap">Grand Hall Aisle — wedding installation · 2 views</figcaption>
@@ -356,8 +356,8 @@
       document.getElementById("lookDots").innerHTML = s.dots.map(function (d) {
         return '<span class="look-dot" style="background:' + d[1] + '" title="' + d[0] + '"></span>';
       }).join("");
-      document.getElementById("lookCta").href = "onsite.html?case=" + s.id;
-      document.getElementById("lookLink").href = "onsite.html?case=" + s.id;
+      document.getElementById("lookCta").href = "look.html?case=" + s.id;
+      document.getElementById("lookLink").href = "look.html?case=" + s.id;
       document.getElementById("lookAll").href = "onsite.html?color=" + s.color;
       document.getElementById("lookAll").textContent = "All " + s.colorLabel + " looks";
       var img = document.getElementById("lookImg");

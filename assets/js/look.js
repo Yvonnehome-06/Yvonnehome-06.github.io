@@ -1,0 +1,157 @@
+/* Evonne Flora Co. — Look (set) page.
+   Renders one on-site installation as a full set page: scene hero, every
+   product used in that scene grouped by role, each linking into the catalog.
+   Data: assets/js/onsite-data.js + onsite-products.js + look-links.js */
+(function () {
+  "use strict";
+
+  var CASES = window.ONSITE_CASES || [];
+  var COLORS = window.ONSITE_COLORS || [];
+  var SCENES = window.ONSITE_SCENES || [];
+  var PRODUCTS = window.LOOK_PRODUCTS || {};
+  var LINKS = window.LOOK_LINKS || {};
+
+  var el = document.getElementById("lookPage");
+  if (!el) return;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function bySlug(list, slug) {
+    for (var i = 0; i < list.length; i++) if (list[i].slug === slug) return list[i];
+    return null;
+  }
+  function visibleCases() {
+    return CASES.filter(function (x) { return !x.mergedInto && !x.hidden; });
+  }
+  function matGroups(x) {
+    var m = x.materials || {};
+    return Object.keys(m).map(function (g) {
+      var grp = m[g];
+      if (!grp || !grp.items || !grp.items.length) return null;
+      return { key: g, label: grp.label || g, blurb: grp.blurb || "", items: grp.items };
+    }).filter(Boolean);
+  }
+
+  var params = new URLSearchParams(location.search);
+  var caseId = params.get("case");
+  var x = visibleCases().filter(function (c) { return String(c.id) === String(caseId); })[0];
+
+  if (!x) {
+    el.innerHTML =
+      '<div class="container set-empty">' +
+      '<p class="eyebrow">On-site gallery</p><h1>This set page is not available</h1>' +
+      '<p class="lead">The installation may have been re-grouped. Browse the gallery to find the look you need.</p>' +
+      '<div class="hero-actions"><a class="btn btn-primary btn-lg" href="onsite.html">Open the gallery</a>' +
+      '<a class="btn btn-ghost btn-lg" href="index.html">Back to home</a></div></div>';
+    return;
+  }
+
+  var scene = bySlug(SCENES, x.scene);
+  var groups = matGroups(x);
+  var total = 0;
+  groups.forEach(function (g) { total += g.items.length; });
+  var shots = (x.images && x.images.length) ? x.images : [x.img];
+
+  /* ---------- hero ---------- */
+  var dots = (x.colors || []).map(function (slug) {
+    var c = bySlug(COLORS, slug);
+    return c ? '<a class="look-dot" style="background:' + esc(c.hex) + '" title="' + esc(c.en) + '" href="onsite.html?color=' + esc(slug) + '"></a>' : '';
+  }).join("");
+
+  var thumbs = shots.length > 1 ? shots.map(function (s, i) {
+    return '<button type="button" class="set-thumb' + (i === 0 ? " active" : "") + '" data-src="' + esc(s) + '"><img src="' + esc(s) + '" alt="" loading="lazy" /></button>';
+  }).join("") : "";
+
+  el.innerHTML =
+    '<div class="container set-crumb"><a href="index.html">Home</a><span>/</span>' +
+    '<a href="onsite.html">On-Site Gallery</a><span>/</span><span>' + esc(x.title) + '</span></div>' +
+
+    '<section class="container set-hero">' +
+      '<div class="set-hero-media">' +
+        '<img id="setHeroImg" src="' + esc(shots[0]) + '" alt="' + esc(x.title) + ' — installation by Evonne Flora Co." />' +
+        (shots.length > 1 ? '<span class="set-shot-count">' + shots.length + ' views</span>' : "") +
+      '</div>' +
+      '<div class="set-hero-copy">' +
+        '<p class="eyebrow">' + esc(scene ? scene.en : "Installation") + ' · ' + total + ' materials</p>' +
+        '<h1>' + esc(x.title) + '</h1>' +
+        '<p class="lead">' + esc(x.desc || "") + '</p>' +
+        '<div class="look-dots">' + dots + '</div>' +
+        '<div class="hero-actions">' +
+          '<a class="btn btn-primary btn-lg" href="contact.html?look=' + esc(x.id) + '">Request this set</a>' +
+          '<a class="btn btn-ghost btn-lg" href="onsite.html' + (x.colors && x.colors[0] ? "?color=" + esc(x.colors[0]) : "") + '">More looks in this palette</a>' +
+        '</div>' +
+        '<p class="set-note">Every piece below is colour-verified and packed for transit. Colours and stem lengths can be adjusted to your palette — ask for a quote with your quantities.</p>' +
+      '</div>' +
+    '</section>' +
+
+    (thumbs ? '<div class="container set-thumbs">' + thumbs + '</div>' : "") +
+
+    '<section class="container set-parts">' +
+      '<div class="section-head"><div><p class="eyebrow">Inside the look</p>' +
+      '<h2>What makes up this set</h2></div>' +
+      '<span class="set-total">' + groups.length + ' parts · ' + total + ' materials</span></div>' +
+      groups.map(function (g, gi) {
+        return '<div class="set-group">' +
+          '<div class="set-group-head"><span class="set-gnum">' + String(gi + 1).padStart(2, "0") + '</span>' +
+          '<h3>' + esc(g.label) + '</h3><span class="set-gcount">' + g.items.length + '</span></div>' +
+          (g.blurb ? '<p class="set-gblurb">' + esc(g.blurb) + '</p>' : "") +
+          '<div class="set-grid">' + g.items.map(function (it) {
+            var p = PRODUCTS[it.k];
+            if (!p) return "";
+            var href = LINKS[it.k] || "";
+            var inner =
+              '<div class="set-pic"><img src="' + esc(p.t) + '" alt="' + esc(p.n) + '" loading="lazy" /></div>' +
+              '<div class="set-pbody"><h4>' + esc(p.n) + '</h4>' +
+              '<span class="set-pcn">' + esc(p.cn || p.c || "") + '</span>' +
+              (it.role ? '<p class="set-role">' + esc(it.role) + '</p>' : "") +
+              (href ? '<span class="set-link">View colours &amp; pricing <em>→</em></span>' : '<span class="set-link set-link-off">Ask us for this item</span>') +
+              '</div>';
+            return href
+              ? '<a class="set-item" href="' + esc(href) + '">' + inner + '</a>'
+              : '<div class="set-item set-item-static">' + inner + '</div>';
+          }).join("") + '</div>' +
+        '</div>';
+      }).join("") +
+    '</section>' +
+
+    '<section class="section section-soft"><div class="container">' +
+      '<div class="section-head"><div><p class="eyebrow">Keep browsing</p><h2>More looks in this palette</h2></div>' +
+      '<a class="link-arrow" href="onsite.html">All installations</a></div>' +
+      '<div class="set-related">' + visibleCases().filter(function (c) {
+        if (c.id === x.id) return false;
+        return (c.colors || []).some(function (cc) { return (x.colors || []).indexOf(cc) >= 0; });
+      }).slice(0, 6).map(function (c) {
+        return '<a class="set-rel" href="look.html?case=' + esc(c.id) + '">' +
+          '<img src="' + esc(c.thumb || c.img) + '" alt="' + esc(c.title) + '" loading="lazy" />' +
+          '<span>' + esc(c.title) + '</span></a>';
+      }).join("") + '</div>' +
+    '</div></section>' +
+
+    '<section class="cta-band"><div class="container">' +
+      '<h3>Need this look for your venue?</h3>' +
+      '<p>Send the set name with your quantities and we will confirm availability, colour matching and packing.</p>' +
+      '<div class="hero-actions"><a class="btn btn-primary btn-lg" href="contact.html?look=' + esc(x.id) + '">Request a quote for this set</a>' +
+      '<a class="btn btn-ghost btn-lg" href="contact.html">Send a brief</a></div>' +
+    '</div></section>';
+
+  /* ---------- hero image switcher ---------- */
+  var heroImg = document.getElementById("setHeroImg");
+  var thumbWrap = document.querySelector(".set-thumbs");
+  if (thumbWrap && heroImg) {
+    thumbWrap.addEventListener("click", function (e) {
+      var b = e.target.closest(".set-thumb");
+      if (!b) return;
+      heroImg.src = b.dataset.src;
+      thumbWrap.querySelectorAll(".set-thumb").forEach(function (t) { t.classList.remove("active"); });
+      b.classList.add("active");
+    });
+  }
+
+  /* ---------- document title for sharing ---------- */
+  document.title = x.title + " — Set Breakdown | Evonne Flora Co.";
+  var meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.setAttribute("content", x.desc || (x.title + " — the full set of flowers, greenery and ceremony accents used in this installation by Evonne Flora Co."));
+})();

@@ -78,6 +78,14 @@
       active = b.dataset.cat;
       render();
     });
+    // deep link: decor.html#jute — open that sub-category straight away
+    var hash = (location.hash || "").replace("#", "");
+    if (hash && DATA.some(function (x) { return x.cat === hash; })) {
+      active = hash;
+      elChips.querySelectorAll(".chip").forEach(function (x) {
+        x.classList.toggle("active", x.dataset.cat === hash);
+      });
+    }
   } else if (elChips) {
     elChips.style.display = "none";
   }
