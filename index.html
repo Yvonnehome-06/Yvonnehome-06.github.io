@@ -17,6 +17,25 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <style>
+    /* Palette-first entry: colour-led selection, matching the lookbook approach */
+    .palette-strip { margin-top:30px; padding:24px 26px 22px; background:var(--c-bg-soft); border:1px solid var(--c-line); border-radius:4px; }
+    .palette-head { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:18px; }
+    .palette-head h3 { font-family:"Playfair Display",Georgia,serif; font-size:26px; margin:4px 0 0; }
+    .palette-head > p { margin:0; max-width:420px; font-size:14px; color:var(--c-body); }
+    .palette-row { display:flex; gap:10px; overflow-x:auto; padding-bottom:8px; scrollbar-width:thin; }
+    .palette-item { flex:0 0 auto; width:118px; text-align:center; text-decoration:none; color:inherit; }
+    .palette-swatch { display:block; height:38px; border-radius:3px; border:1px solid rgba(34,32,28,.16); box-shadow:inset 0 0 0 1px rgba(255,255,255,.45); transition:transform .3s ease; }
+    .palette-item:hover .palette-swatch { transform:translateY(-3px); }
+    .palette-name { display:block; margin-top:9px; font-size:12px; font-weight:600; line-height:1.3; }
+    .palette-count { display:block; margin-top:3px; font-size:11px; color:var(--c-body); opacity:.75; }
+    .scene-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:20px; padding-top:16px; border-top:1px solid var(--c-line); }
+    .scene-row > span { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--c-body); margin-right:4px; }
+    .scene-link { font-size:13px; text-decoration:none; color:var(--c-ink); border:1px solid var(--c-line); border-radius:999px; padding:6px 13px; background:#fff; }
+    .scene-link:hover { border-color:var(--c-accent); color:var(--c-accent); }
+    .scene-link span { opacity:.6; margin-left:3px; }
+    @media(max-width:720px){ .palette-strip{ padding:18px 16px; } .palette-head h3{ font-size:22px; } }
+  </style>
 </head>
 <body>
 
@@ -72,6 +91,70 @@
           <h2>Made for real venues</h2>
         </div>
         <a class="link-arrow" href="onsite.html">View the gallery</a>
+      </div>
+      <div class="palette-strip reveal">
+        <div class="palette-head">
+          <div><p class="eyebrow">Start with a look</p><h3>Choose a colour story first.</h3></div>
+          <p>Real installations, grouped by the palette they use. Open one to see the florals behind it.</p>
+        </div>
+        <div class="palette-row">
+        <a class="palette-item" href="onsite.html?color=white" title="See White & Ivory installations">
+          <span class="palette-swatch" style="background:#F2EFE7"></span>
+          <span class="palette-name">White & Ivory</span>
+          <span class="palette-count">31 looks</span>
+</a>
+        <a class="palette-item" href="onsite.html?color=green" title="See Green & Foliage installations">
+          <span class="palette-swatch" style="background:#6B7A5E"></span>
+          <span class="palette-name">Green & Foliage</span>
+          <span class="palette-count">28 looks</span>
+</a>
+        <a class="palette-item" href="onsite.html?color=pink" title="See Pink & Blush installations">
+          <span class="palette-swatch" style="background:#D9A3A6"></span>
+          <span class="palette-name">Pink & Blush</span>
+          <span class="palette-count">16 looks</span>
+</a>
+        <a class="palette-item" href="onsite.html?color=purple" title="See Purple & Lavender installations">
+          <span class="palette-swatch" style="background:#8E7BA6"></span>
+          <span class="palette-name">Purple & Lavender</span>
+          <span class="palette-count">11 looks</span>
+</a>
+        <a class="palette-item" href="onsite.html?color=yellow" title="See Yellow & Gold installations">
+          <span class="palette-swatch" style="background:#D8AC4C"></span>
+          <span class="palette-name">Yellow & Gold</span>
+          <span class="palette-count">14 looks</span>
+</a>
+        <a class="palette-item" href="onsite.html?color=orange" title="See Orange & Autumn installations">
+          <span class="palette-swatch" style="background:#C1713E"></span>
+          <span class="palette-name">Orange & Autumn</span>
+          <span class="palette-count">4 looks</span>
+</a>
+        <a class="palette-item" href="onsite.html?color=blue" title="See Blue installations">
+          <span class="palette-swatch" style="background:#7C9BB5"></span>
+          <span class="palette-name">Blue</span>
+          <span class="palette-count">8 looks</span>
+</a>
+        <a class="palette-item" href="onsite.html?color=black" title="See Black & Noir installations">
+          <span class="palette-swatch" style="background:#2C2A28"></span>
+          <span class="palette-name">Black & Noir</span>
+          <span class="palette-count">1 looks</span>
+</a>
+        <a class="palette-item" href="onsite.html?color=red" title="See Red & Burgundy installations">
+          <span class="palette-swatch" style="background:#9E4A4A"></span>
+          <span class="palette-name">Red & Burgundy</span>
+          <span class="palette-count">1 looks</span>
+</a>
+        <a class="palette-item" href="onsite.html?color=multi" title="See Mixed Palette installations">
+          <span class="palette-swatch" style="background:#B8A38B"></span>
+          <span class="palette-name">Mixed Palette</span>
+          <span class="palette-count">3 looks</span>
+</a>
+        </div>
+        <div class="scene-row">
+          <span>Browse by venue</span>
+        <a class="scene-link" href="onsite.html?scene=wedding">Weddings & Ceremonies <span>19</span></a>
+        <a class="scene-link" href="onsite.html?scene=party">Parties & Celebrations <span>11</span></a>
+        <a class="scene-link" href="onsite.html?scene=store">Store & Window Displays <span>22</span></a>
+        </div>
       </div>
     </div>
     <div class="rail-wrap reveal">
