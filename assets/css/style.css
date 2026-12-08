@@ -480,7 +480,7 @@ p { margin: 0 0 1.1em; }
 .hb-copy .eyebrow { margin-bottom: 0; }
 .hero-banner .hb-controls { position: absolute; left: 0; right: 0; bottom: 22px; z-index: 3; }
 .hero-banner .hb-controls .container { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-.hb-cap { font-size: 12px; letter-spacing: .12em; color: var(--c-muted); text-transform: uppercase; }
+.hb-cap { font-size: 12px; letter-spacing: .12em; color: var(--c-ink); background: rgba(247,244,238,.94); padding: 7px 14px; border-radius: 999px; box-shadow: 0 2px 12px rgba(0,0,0,.08); text-transform: uppercase; }
 .hero-banner .look-nav { margin-top: 0; background: rgba(247,244,238,.94); padding: 5px 14px 5px 6px; border-radius: 999px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
 .hero-banner .look-dots { margin: 20px 0 0; }
 @media (max-width: 980px) {
