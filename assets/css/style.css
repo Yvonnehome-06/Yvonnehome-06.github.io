@@ -524,10 +524,14 @@ p { margin: 0 0 1.1em; }
 .hb-copy h1 { font-size: clamp(32px, 3.35vw, 56px); line-height: 1.1; margin: .16em 0 .38em; letter-spacing: -.015em; }
 .hb-copy .lead { font-size: clamp(14px, 1.06vw, 17px); line-height: 1.72; margin-bottom: 0; }
 .hb-copy .eyebrow { margin-bottom: 0; }
-.hero-banner .hb-controls { position: absolute; left: 0; right: 0; bottom: 22px; z-index: 3; }
-.hero-banner .hb-controls .container { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-.hb-cap { font-size: 12px; letter-spacing: .12em; color: var(--c-ink); background: rgba(247,244,238,.94); padding: 7px 14px; border-radius: 999px; box-shadow: 0 2px 12px rgba(0,0,0,.08); text-transform: uppercase; }
-.hero-banner .look-nav { margin-top: 0; background: rgba(247,244,238,.94); padding: 5px 14px 5px 6px; border-radius: 999px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+/* 透明侧边箭头（对标 Ling：贴画面左右边缘、无胶囊背景） */
+.hb-side-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
+  width: 54px; height: 90px; border: 0; background: transparent; cursor: pointer;
+  color: #fff; font-size: 42px; font-family: Georgia, serif; line-height: 1;
+  text-shadow: 0 1px 8px rgba(0,0,0,.45); opacity: .85; transition: opacity .2s ease, transform .2s ease; }
+.hb-side-arrow:hover { opacity: 1; }
+.hb-prev { left: 8px; }
+.hb-next { right: 8px; }
 .hero-banner .look-dots { margin: 20px 0 0; }
 @media (max-width: 980px) {
   .hero-banner .hb-inner { min-height: 560px; padding: 40px 0 88px; }
@@ -541,8 +545,9 @@ p { margin: 0 0 1.1em; }
   .hb-copy .lead { font-size: 13.5px; line-height: 1.6; overflow-wrap: break-word; word-break: break-word; }
   .hero-banner .hero-actions { gap: 10px; }
   .hero-banner .hero-actions .btn { padding: 12px 18px; font-size: 14px; }
-  .hb-cap { display: none; }
-  .hero-banner .hb-controls .container { justify-content: center; }
+  .hb-side-arrow { width: 36px; height: 60px; font-size: 30px; }
+  .hb-prev { left: 2px; }
+  .hb-next { right: 2px; }
 }
 
 /* 深色场景 slide：渐变遮罩 + 白字（对标 Ling 全场景首图） */

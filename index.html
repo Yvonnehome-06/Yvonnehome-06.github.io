@@ -126,16 +126,8 @@
         </div>
       </div>
     </div>
-    <div class="hb-controls">
-      <div class="container">
-        <span class="hb-cap" id="lookCap">White &amp; ivory · wedding table</span>
-        <div class="look-nav">
-          <button type="button" id="lookPrev" aria-label="Previous look">&#8592;</button>
-          <span class="look-count" id="lookCount">1 / 5</span>
-          <button type="button" id="lookNext" aria-label="Next look">&#8594;</button>
-        </div>
-      </div>
-    </div>
+    <button type="button" class="hb-side-arrow hb-prev" id="lookPrev" aria-label="Previous look">&#8249;</button>
+    <button type="button" class="hb-side-arrow hb-next" id="lookNext" aria-label="Next look">&#8250;</button>
   </section>
 
   <!-- 2. TRUST STRIP — Ling 式信任条，一句话说清我们凭什么值得询盘 -->
@@ -319,7 +311,7 @@
         img: "assets/img/hero/hero-dusty-rose.jpg", cap: "Pink & blush · table arrangement" },
       { kicker: "Colour story · Pink, Lilac & Green", title: "A Pastel Garden Ceremony",
         desc: "Blush, lilac, butter yellow and fresh greenery spilling over an outdoor frame — the soft, full look that photographs like a garden in May.",
-        dots: [["Pink & Blush", "#D9A3A6"], ["Purple & Lavender", "#8E7BA6"], ["Green & Foliage", "#6B7A5E"]],
+        dots: [["Blush pink", "#BD948B"], ["Lilac", "#8E7BA6"], ["Butter yellow", "#BAB584"], ["Fresh green", "#71865A"], ["Powder blue", "#7C8AA0"]],
         color: "multi", scene: "wedding", dark: true,
         img: "assets/img/hero/hero-garden-pastel.jpg", cap: "Mixed pastels · garden ceremony" },
       { kicker: "Colour story · Ivory & Olive", title: "The Hanging Garden Table",
@@ -349,8 +341,6 @@
       hero.classList.toggle("hero-dark", !!s.dark);
       var img = document.getElementById("lookImg");
       img.src = s.img; img.alt = s.title + " — colour story by Evonne Flora Co.";
-      document.getElementById("lookCap").textContent = s.cap;
-      document.getElementById("lookCount").textContent = (i + 1) + " / " + SLIDES.length;
     }
     function go(n) {
       i = (n + SLIDES.length) % SLIDES.length;
