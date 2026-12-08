@@ -253,5 +253,11 @@
       var b = elChips ? elChips.querySelector('[data-cat="' + location.hash.slice(1) + '"]') : null;
       if (b) b.click();
     }
+    // 带筛选参数进入 = 用户只想看产品：隐藏部门卡/横幅，直接定位到商品区
+    if (gs || hd || qs) {
+      document.body.classList.add("deep-link");
+      var jump = document.querySelector(".catalog-toolbar");
+      if (jump) setTimeout(function () { jump.scrollIntoView({ block: "start" }); }, 80);
+    }
   } catch (e) {}
 })();

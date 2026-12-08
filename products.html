@@ -29,6 +29,9 @@
     .prod .meta { font-size: 11px; margin-bottom: 6px; }
     .prod .tags .tag { font-size: 10px; }
     .load-more { display:block; margin:30px auto 0; }
+    /* 深链进入（?group/?holiday/?q）：跳过部门卡和横幅，直达商品 */
+    body.deep-link .dept-intro, body.deep-link .onsite-banner { display:none; }
+    body.deep-link .catalog-toolbar { scroll-margin-top:86px; }
     /* Lightbox — same editorial panel as the on-site gallery */
     .lb { position:fixed; inset:0; z-index:100; background:rgba(20,20,18,.96); display:none; align-items:center; justify-content:center; padding:24px; }
     .lb.open { display:flex; }
@@ -179,7 +182,7 @@
   {"@context":"https://schema.org","@type":"CollectionPage","name":"Evonne Flora Co. Artificial Flower Catalog","url":"https://yvonnehome-06.github.io/products.html","description":"436 artificial flower and greenery styles in 11 categories, with 1,275 colours, for wedding and event decorators."}
   </script>
   <script src="assets/js/products-aggregated.js" defer></script>
-  <script src="assets/js/catalog.js?v=2" defer></script>
+  <script src="assets/js/catalog.js?v=3" defer></script>
   <script src="assets/js/main.js?v=3"></script>
 </body>
 </html>
