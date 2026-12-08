@@ -15,7 +15,25 @@ var SOCIAL_LINKS = [
 
 /* Mega menu — hover 展开详细分类。一处配置，注入到所有页面的导航。
    href 均为站内现成深链（?group= / ?q= / #slug / ?scene= / ?color=）。 */
+/* Colour Family — 色系选项（对齐 Ling 的 COLOR FAMILY 面板）
+   每个色系用 3 阶色块 pill 直观呈现；href 走现成 onsite.html?color= 深链。 */
+var COLOUR_FAMILIES = [
+  { slug: "white", name: "White & Ivory", sw: ["#E0D8C5", "#F2EFE7", "#F7F6F1"] },
+  { slug: "green", name: "Green & Foliage", sw: ["#515D47", "#6B7A5E", "#849575"] },
+  { slug: "pink", name: "Pink & Blush", sw: ["#CA7E83", "#D9A3A6", "#E7C7C8"] },
+  { slug: "purple", name: "Purple & Lavender", sw: ["#745F8E", "#8E7BA6", "#A899BA"] },
+  { slug: "yellow", name: "Yellow & Gold", sw: ["#C5952B", "#D8AC4C", "#E1BF75"] },
+  { slug: "orange", name: "Orange & Autumn", sw: ["#9A5A31", "#C1713E", "#CD8D64"] },
+  { slug: "blue", name: "Blue", sw: ["#5B82A2", "#7C9BB5", "#9CB3C7"] },
+  { slug: "black", name: "Black & Noir", sw: ["#201E1D", "#2C2A28", "#464340"] },
+  { slug: "red", name: "Red & Burgundy", sw: ["#7B3939", "#9E4A4A", "#B66464"] },
+  { slug: "multi", name: "Mixed Palette", sw: ["#A4896B", "#B8A38B", "#CBBCAA"] }
+];
+
 var MEGA_MENU = [
+  { nav: "Colour Family", swatches: true,
+    href: "onsite.html",
+    promo: { img: "assets/img/flowers/roses/roses-096.jpg", kicker: "Best sellers", title: "Roses in every tone", href: "products.html?group=flora#roses" } },
   { nav: "Collections", cols: [
       { h: "Flowers & Greenery", links: [
           ["Roses", "products.html?group=flora#roses"], ["Hydrangeas", "products.html?group=flora#hydrangeas"],
@@ -64,20 +82,47 @@ var MEGA_MENU = [
 function buildMegaMenu() {
   var nav = document.getElementById("navLinks");
   if (!nav) return;
+  // blog/ 子目录里的页面链接要加 ../ 前缀；从现有导航项推断
+  var firstLink = nav.querySelector(":scope > li > a");
+  var prefix = (firstLink && firstLink.getAttribute("href").indexOf("../") === 0) ? "../" : "";
+  var href = function (p) { return prefix + p; };
+
   MEGA_MENU.forEach(function (m) {
     var li = Array.prototype.find.call(nav.querySelectorAll(":scope > li"), function (x) {
       var a = x.querySelector(":scope > a");
       return a && a.textContent.trim() === m.nav;
     });
+    // Colour Family 是动态新增的一级导航项（插在 Collections 之前）
+    if (!li && m.nav === "Colour Family") {
+      li = document.createElement("li");
+      li.innerHTML = '<a href="' + href(m.href) + '">' + m.nav + '</a>';
+      var collections = Array.prototype.find.call(nav.querySelectorAll(":scope > li"), function (x) {
+        var a = x.querySelector(":scope > a");
+        return a && a.textContent.trim() === "Collections";
+      });
+      nav.insertBefore(li, collections || nav.firstChild);
+    }
     if (!li) return;
     li.classList.add("has-mega");
-    var cols = m.cols.map(function (c) {
-      return '<div class="mega-col"><p class="mega-h">' + c.h + '</p><ul>' +
-        c.links.map(function (l) { return '<li><a href="' + l[1] + '">' + l[0] + '</a></li>'; }).join("") +
-        '</ul></div>';
-    }).join("");
+    var cols = "";
+    if (m.swatches) {
+      // 色块 pill 网格（对齐 Ling：每个色系 3 阶色条 + 名称）
+      var pills = COLOUR_FAMILIES.map(function (c) {
+        var bars = c.sw.map(function (h) { return '<i style="background:' + h + '"></i>'; }).join("");
+        return '<a class="swatch-pill" href="' + href("onsite.html?color=" + c.slug) + '">' +
+          '<span class="swatch-bars">' + bars + '</span><span class="swatch-name">' + c.name + '</span></a>';
+      }).join("");
+      cols = '<div class="mega-colour"><p class="mega-h">Shop by colour</p><div class="swatch-grid">' + pills + '</div>' +
+        '<a class="mega-all" href="' + href("onsite.html") + '">Browse all colours →</a></div>';
+    } else {
+      cols = m.cols.map(function (c) {
+        return '<div class="mega-col"><p class="mega-h">' + c.h + '</p><ul>' +
+          c.links.map(function (l) { return '<li><a href="' + href(l[1]) + '">' + l[0] + '</a></li>'; }).join("") +
+          '</ul></div>';
+      }).join("");
+    }
     var promo = m.promo
-      ? '<div class="mega-promo"><a href="' + m.promo.href + '"><img src="' + m.promo.img + '" alt="" loading="lazy"><span class="mega-promo-body"><span class="mega-promo-k">' + m.promo.kicker + '</span><strong>' + m.promo.title + '</strong><span class="mega-promo-cta">Explore →</span></span></a></div>'
+      ? '<div class="mega-promo"><a href="' + href(m.promo.href) + '"><img src="' + href(m.promo.img) + '" alt="" loading="lazy"><span class="mega-promo-body"><span class="mega-promo-k">' + m.promo.kicker + '</span><strong>' + m.promo.title + '</strong><span class="mega-promo-cta">Explore →</span></span></a></div>'
       : "";
     var panel = document.createElement("div");
     panel.className = "mega-panel";
