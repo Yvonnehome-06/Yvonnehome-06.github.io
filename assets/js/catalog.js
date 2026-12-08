@@ -256,8 +256,14 @@
     // 带筛选参数进入 = 用户只想看产品：隐藏部门卡/横幅，直接定位到商品区
     if (gs || hd || qs) {
       document.body.classList.add("deep-link");
-      var jump = document.querySelector(".catalog-toolbar");
-      if (jump) setTimeout(function () { jump.scrollIntoView({ block: "start" }); }, 80);
+      var jumpToProducts = function () {
+        var jump = document.querySelector(".catalog-toolbar");
+        if (!jump) return;
+        var y = jump.getBoundingClientRect().top + window.pageYOffset - 86;
+        window.scrollTo(0, Math.max(y, 0));
+      };
+      setTimeout(jumpToProducts, 200);
+      window.addEventListener("load", function () { setTimeout(jumpToProducts, 60); });
     }
   } catch (e) {}
 })();
