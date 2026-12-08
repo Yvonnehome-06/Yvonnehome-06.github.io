@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://yvonnehome-06.github.io/" />
   <meta property="og:image" content="https://yvonnehome-06.github.io/assets/img/og-brand.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="assets/css/style.css?v=5" />
+  <link rel="stylesheet" href="assets/css/style.css?v=6" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
@@ -56,33 +56,29 @@
     </div>
   </header>
 
-  <section class="hero-editorial" id="heroLook">
-    <div class="container hero-grid2">
-      <div>
-        <p class="eyebrow">Colour stories from real venues</p>
-        <div class="look-swap" id="lookSwap">
-          <h1 id="lookTitle">The Grand Hall Aisle</h1>
-          <p class="lead" id="lookDesc">White blooms and trailing greenery carry the eye from entrance to altar — a palette that reads pure from every seat in the room.</p>
-          <div class="look-dots" id="lookDots" aria-hidden="true"></div>
-          <div class="hero-actions">
-            <a href="look.html?case=64" class="btn btn-primary btn-lg" id="lookCta">See what's in this look</a>
-            <a href="onsite.html?color=white" class="btn btn-ghost btn-lg" id="lookAll">All white &amp; ivory looks</a>
-          </div>
+  <section class="hero-banner" id="heroLook">
+    <img class="hb-bg" id="lookImg" src="assets/img/hero/hero-lily-ivory.jpg" alt="White lily and candleholder table setting — Evonne Flora Co." fetchpriority="high" />
+    <div class="container hb-inner">
+      <div class="hb-copy look-swap" id="lookSwap">
+        <p class="eyebrow" id="lookKicker">Colour story · White &amp; Ivory</p>
+        <h1 id="lookTitle">The Ivory Candlelit Table</h1>
+        <p class="lead" id="lookDesc">White lilies, silver candlesticks and soft candlelight — a quiet, luminous palette for receptions and ceremonies that want an understated kind of beauty.</p>
+        <div class="look-dots" id="lookDots" aria-hidden="true"></div>
+        <div class="hero-actions">
+          <a href="onsite.html?color=white&amp;scene=wedding" class="btn btn-primary btn-lg" id="lookCta">Explore this colour story</a>
+          <a href="contact.html" class="btn btn-ghost btn-lg">Send a brief</a>
         </div>
+      </div>
+    </div>
+    <div class="hb-controls">
+      <div class="container">
+        <span class="hb-cap" id="lookCap">White &amp; ivory · wedding table</span>
         <div class="look-nav">
           <button type="button" id="lookPrev" aria-label="Previous look">&#8592;</button>
           <span class="look-count" id="lookCount">1 / 5</span>
           <button type="button" id="lookNext" aria-label="Next look">&#8594;</button>
         </div>
-        <p class="signature">Evonne</p>
-        <p class="signature-note">Founder &amp; product curator</p>
       </div>
-      <figure class="hero-figure">
-        <a class="look-figlink" id="lookLink" href="look.html?case=64">
-          <img fetchpriority="high" id="lookImg" src="assets/img/onsite/gallery/case-064.jpg" alt="The Grand Hall Aisle — white and green wedding installation by Evonne Flora Co." />
-        </a>
-        <figcaption id="lookCap">Grand Hall Aisle — wedding installation · 2 views</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -316,52 +312,50 @@
   </script>
   <script src="assets/js/main.js?v=2"></script>
   <script>
-  /* Hero look carousel — colour stories from ONSITE_CASES (all with material breakdowns) */
+  /* Hero — full-width colour-story banner carousel */
   (function () {
     var SLIDES = [
-      { id: 64, title: "The Grand Hall Aisle",
-        desc: "White blooms and trailing greenery carry the eye from entrance to altar — a palette that reads pure from every seat in the room.",
-        dots: [["White & Ivory", "#F2EFE7"], ["Green & Foliage", "#6B7A5E"]],
-        color: "white", colorLabel: "white & ivory",
-        img: "assets/img/onsite/gallery/case-064.jpg", cap: "Grand Hall Aisle — wedding installation · 2 views" },
-      { id: 35, title: "The Golden Garden Table",
-        desc: "Buttercup yellow and fresh garden greens built around a golden centrepiece — warm, photographic, and easy to repeat across a full reception.",
-        dots: [["Yellow & Gold", "#D8AC4C"], ["Green & Foliage", "#6B7A5E"]],
-        color: "yellow", colorLabel: "yellow & gold",
-        img: "assets/img/onsite/gallery/case-035.jpg", cap: "Golden Garden Centerpiece — wedding table · 3 views" },
-      { id: 19, title: "Violet & Ivory, Suspended",
-        desc: "Hanging floral clouds in violet and ivory lift the ceiling and frame the room below — a look that works hardest in venues with height.",
-        dots: [["Purple & Lavender", "#8E7BA6"], ["White & Ivory", "#F2EFE7"]],
-        color: "purple", colorLabel: "purple & lavender",
-        img: "assets/img/onsite/gallery/case-019.jpg", cap: "Violet & Ivory Hanging Florals — party installation · 3 views" },
-      { id: 55, title: "The Amber Window",
-        desc: "Amber and deep blue hanging stems turn a shopfront into a display customers stop and photograph — merchandising that sells without a word.",
-        dots: [["Orange & Autumn", "#C1713E"], ["Blue", "#7C9BB5"]],
-        color: "orange", colorLabel: "orange & autumn",
-        img: "assets/img/onsite/gallery/case-055.jpg", cap: "Amber Hanging Display — store window · 3 views" },
-      { id: 42, title: "The Pastel Celebration Table",
-        desc: "Blush pink, lilac and soft blue gathered around a celebration cake — a pastel story for birthdays, christenings and dessert tables.",
-        dots: [["Pink & Blush", "#D9A3A6"], ["Purple & Lavender", "#8E7BA6"], ["Blue", "#7C9BB5"]],
-        color: "pink", colorLabel: "pink & blush",
-        img: "assets/img/onsite/gallery/case-042.jpg", cap: "Pink Celebration Cake — party table · 4 views" }
+      { kicker: "Colour story · White & Ivory", title: "The Ivory Candlelit Table",
+        desc: "White lilies, silver candlesticks and soft candlelight — a quiet, luminous palette for receptions and ceremonies that want an understated kind of beauty.",
+        dots: [["White & Ivory", "#F2EFE7"], ["Yellow & Gold", "#D8AC4C"]],
+        color: "white", scene: "wedding",
+        img: "assets/img/hero/hero-lily-ivory.jpg", cap: "White & ivory · wedding table" },
+      { kicker: "Colour story · Pink & Blush", title: "Dusty Roses in a Dark Vase",
+        desc: "Blushed pinks and old rose tones gathered in a charcoal vessel — a palette with just enough contrast to feel considered, never loud.",
+        dots: [["Pink & Blush", "#D9A3A6"], ["Black & Noir", "#2C2A28"]],
+        color: "pink", scene: "wedding",
+        img: "assets/img/hero/hero-dusty-rose.jpg", cap: "Pink & blush · table arrangement" },
+      { kicker: "Colour story · Pink, Lilac & Green", title: "A Pastel Garden Ceremony",
+        desc: "Blush, lilac, butter yellow and fresh greenery spilling over an outdoor frame — the soft, full look that photographs like a garden in May.",
+        dots: [["Pink & Blush", "#D9A3A6"], ["Purple & Lavender", "#8E7BA6"], ["Green & Foliage", "#6B7A5E"]],
+        color: "multi", scene: "wedding",
+        img: "assets/img/hero/hero-garden-pastel.jpg", cap: "Mixed pastels · garden ceremony" },
+      { kicker: "Colour story · Green & Foliage", title: "The Green Aisle",
+        desc: "White drapery, trailing foliage and petals scattered down the aisle — an outdoor ceremony that lets the garden do most of the talking.",
+        dots: [["Green & Foliage", "#6B7A5E"], ["White & Ivory", "#F2EFE7"], ["Pink & Blush", "#D9A3A6"]],
+        color: "green", scene: "wedding",
+        img: "assets/img/hero/hero-green-aisle.jpg", cap: "Green & foliage · outdoor aisle" },
+      { kicker: "Colour story · Black & Noir", title: "Ivory After Dark",
+        desc: "White blooms against a candlelit, shadowed room — the kind of evening setup where light and depth do the work, and the flowers hold their own.",
+        dots: [["Black & Noir", "#2C2A28"], ["White & Ivory", "#F2EFE7"]],
+        color: "black", scene: "wedding",
+        img: "assets/img/hero/hero-ivory-candle.jpg", cap: "Noir & ivory · evening table" }
     ];
     var i = 0, fadeT, autoT;
     var hero = document.getElementById("heroLook");
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    SLIDES.forEach(function (s) { var im = new Image(); im.src = s.img; }); // preload
+    SLIDES.forEach(function (s) { var im = new Image(); im.src = s.img; });
 
     function apply(s) {
+      document.getElementById("lookKicker").textContent = s.kicker;
       document.getElementById("lookTitle").textContent = s.title;
       document.getElementById("lookDesc").textContent = s.desc;
       document.getElementById("lookDots").innerHTML = s.dots.map(function (d) {
         return '<span class="look-dot" style="background:' + d[1] + '" title="' + d[0] + '"></span>';
       }).join("");
-      document.getElementById("lookCta").href = "look.html?case=" + s.id;
-      document.getElementById("lookLink").href = "look.html?case=" + s.id;
-      document.getElementById("lookAll").href = "onsite.html?color=" + s.color;
-      document.getElementById("lookAll").textContent = "All " + s.colorLabel + " looks";
+      document.getElementById("lookCta").href = "onsite.html?color=" + s.color + "&scene=" + s.scene;
       var img = document.getElementById("lookImg");
-      img.src = s.img; img.alt = s.title + " — installation by Evonne Flora Co.";
+      img.src = s.img; img.alt = s.title + " — colour story by Evonne Flora Co.";
       document.getElementById("lookCap").textContent = s.cap;
       document.getElementById("lookCount").textContent = (i + 1) + " / " + SLIDES.length;
     }
