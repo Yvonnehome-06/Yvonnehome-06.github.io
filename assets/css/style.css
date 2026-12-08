@@ -147,16 +147,23 @@ p { margin: 0 0 1.1em; }
 body.has-hero-nav .site-header { position: fixed; left: 0; right: 0; background: var(--nav-bg, transparent); backdrop-filter: none; border-bottom-color: rgba(255,255,255,.22); }
 body.has-hero-nav.hero-nav-light .site-header { border-bottom-color: rgba(34,32,28,.12); }
 body.has-hero-nav .site-header .brand,
-body.has-hero-nav .site-header .nav-links a { color: var(--nav-fg, #fff); }
+body.has-hero-nav .site-header .nav-links > li > a { color: var(--nav-fg, #fff); }
 body.has-hero-nav .site-header .nav-links a.nav-cta,
 body.has-hero-nav .site-header .nav-links a.nav-cta:hover { background: var(--c-accent); color: #fff; }
 /* hover 展开 mega 面板时，该项文字改深色（面板是象牙白实底） */
 body.has-hero-nav .site-header .nav-links > li.has-mega:hover > a,
 body.has-hero-nav .site-header .nav-links > li.has-mega:focus-within > a { color: var(--c-ink); }
+/* mega 打开时整条导航转象牙白实底 + 深色字（对标 Ling），透明导航下也保证可读 */
+body.has-hero-nav .site-header.mega-open { background: var(--c-bg); border-bottom-color: var(--c-line); }
+body.has-hero-nav .site-header.mega-open .brand,
+body.has-hero-nav .site-header.mega-open .nav-links > li > a { color: var(--c-body); }
+body.has-hero-nav .site-header.mega-open .nav-links > li.has-mega:hover > a,
+body.has-hero-nav .site-header.mega-open .nav-links > li.has-mega:focus-within > a { color: var(--c-ink); }
+body.has-hero-nav .site-header.mega-open .nav-links a.nav-cta { background: var(--c-accent); color: #fff; }
 /* 滚出 hero 后恢复实底，保证后续内容可读 */
 body.has-hero-nav.scrolled-past-hero .site-header { background: var(--c-bg); backdrop-filter: none; border-bottom-color: var(--c-line); }
 body.has-hero-nav.scrolled-past-hero .site-header .brand,
-body.has-hero-nav.scrolled-past-hero .site-header .nav-links a { color: var(--c-body); }
+body.has-hero-nav.scrolled-past-hero .site-header .nav-links > li > a { color: var(--c-body); }
 body.has-hero-nav.scrolled-past-hero .site-header .nav-links a.nav-cta { background: var(--c-accent); color: #fff; }
 body.has-hero-nav .hero-banner { padding-top: 72px; }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
@@ -187,12 +194,12 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
 }
 .has-mega:hover > .mega-panel,
 .has-mega:focus-within > .mega-panel { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
-.mega-inner { display: flex; gap: clamp(28px, 4vw, 64px); padding: 34px clamp(28px, 5vw, 72px) 38px; }
+.mega-inner { display: flex; gap: clamp(24px, 3vw, 48px); padding: 22px clamp(28px, 5vw, 72px) 26px; }
 .mega-col { flex: 1 1 0; min-width: 0; }
-.mega-h { margin: 0 0 16px; font-family: var(--font-serif); font-size: 16px; font-weight: 600; color: var(--c-ink); letter-spacing: .01em; }
+.mega-h { margin: 0 0 10px; font-family: var(--font-serif); font-size: 14.5px; font-weight: 600; color: var(--c-ink); letter-spacing: .01em; }
 .mega-col ul { list-style: none; margin: 0; padding: 0; }
-.mega-col li { margin: 0 0 9px; }
-.mega-col li a { display: inline-block; font-size: 13.5px; line-height: 1.35; color: var(--c-body); text-decoration: none; transition: color .15s ease; }
+.mega-col li { margin: 0 0 3px; }
+.mega-col li a { display: inline-block; font-size: 13px; line-height: 1.3; padding: 2px 0; color: var(--c-body); text-decoration: none; transition: color .15s ease; }
 .mega-col li a:hover { color: var(--c-accent); }
 .mega-promo { flex: 0 0 260px; align-self: stretch; }
 .mega-promo a { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--c-ink); }
@@ -211,7 +218,7 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
 .swatch-pill:hover .swatch-bars i { transform: translateY(-2px); }
 .swatch-name { font-size: 13px; line-height: 1.3; color: var(--c-body); transition: color .15s ease; }
 .swatch-pill:hover .swatch-name { color: var(--c-accent); }
-.mega-all { display: inline-block; margin-top: 24px; font-size: 13px; color: var(--c-accent); text-decoration: none; }
+.mega-all { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--c-accent); text-decoration: none; }
 @media(max-width: 1100px) { .swatch-grid { grid-template-columns: repeat(4, 1fr); } }
 @media(max-width: 960px) { .mega-panel { display: none; } .nav-links > li.has-mega > a { padding-bottom: 0; } }
 

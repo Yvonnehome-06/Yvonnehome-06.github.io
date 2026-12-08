@@ -128,6 +128,27 @@ function buildMegaMenu() {
     panel.className = "mega-panel";
     panel.innerHTML = '<div class="mega-inner">' + cols + promo + '</div>';
     li.appendChild(panel);
+
+    // mega 打开时让整条导航转象牙白实底 + 深字（首页透明导航下保证可读，对标 Ling）
+    var header = li.closest(".site-header");
+    if (header) {
+      var logoImg = header.querySelector(".brand-logo");
+      var logoSrc0 = logoImg ? logoImg.getAttribute("src") : null;
+      var openMega = function () {
+        header.classList.add("mega-open");
+        if (logoImg && logoSrc0 && document.body.classList.contains("has-hero-nav")) {
+          logoImg.setAttribute("src", prefix + "assets/img/logo-evonne.png");
+        }
+      };
+      var closeMega = function () {
+        header.classList.remove("mega-open");
+        if (logoImg && logoSrc0) logoImg.setAttribute("src", logoSrc0);
+      };
+      li.addEventListener("mouseenter", openMega);
+      li.addEventListener("mouseleave", closeMega);
+      li.addEventListener("focusin", openMega);
+      li.addEventListener("focusout", closeMega);
+    }
   });
 }
 

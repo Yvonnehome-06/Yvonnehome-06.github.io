@@ -1,0 +1,18 @@
+2026-12-08 04:26:45.487: [INFO] CurrentProfilePath: D:\软件\workbuddy-1\2026-11-03-19-53-06\homegoods-b2b-site\tools\_edge_tmp3\Default
+2026-12-08 04:26:45.487: [INFO] Profiles total count: 1
+2026-12-08 04:26:45.487: [INFO] Profile: name=用户配置 1 path=D:\软件\workbuddy-1\2026-11-03-19-53-06\homegoods-b2b-site\tools\_edge_tmp3\Default lastActive=2026-12-08T04:26:45.476Z
+2026-12-08 04:26:45.487: [INFO] LastUsedProfileDir: D:\软件\workbuddy-1\2026-11-03-19-53-06\homegoods-b2b-site\tools\_edge_tmp3\Default
+2026-12-08 04:26:45.487: [INFO] MostRecentlyActiveProfile: name=用户配置 1 path=D:\软件\workbuddy-1\2026-11-03-19-53-06\homegoods-b2b-site\tools\_edge_tmp3\Default lastActive=2026-12-08T04:26:45.476Z
+2026-12-08 04:26:45.487: [INFO] OnDoneLoading sync enabled: 0
+2026-12-08 04:26:45.487: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-08 04:26:45.487: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-08 04:26:45.487: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-08 04:26:45.547: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-08 04:26:45.646: [INFO] VisibilityChanged: 0
+2026-12-08 04:26:46.598: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-08 04:26:46.603: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-08 04:26:46.604: [INFO] Primary account changed.
+2026-12-08 04:26:46.604: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2026-12-08 04:26:46.613: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-08 04:26:46.622: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-08 04:26:49.812: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
