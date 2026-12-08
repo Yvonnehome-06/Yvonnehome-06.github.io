@@ -154,7 +154,7 @@ body.has-hero-nav .site-header .nav-links a.nav-cta:hover { background: var(--c-
 body.has-hero-nav .site-header .nav-links > li.has-mega:hover > a,
 body.has-hero-nav .site-header .nav-links > li.has-mega:focus-within > a { color: var(--c-ink); }
 /* 滚出 hero 后恢复实底，保证后续内容可读 */
-body.has-hero-nav.scrolled-past-hero .site-header { background: rgba(247,244,238,.96); backdrop-filter: saturate(140%) blur(10px); border-bottom-color: var(--c-line); }
+body.has-hero-nav.scrolled-past-hero .site-header { background: var(--c-bg); backdrop-filter: none; border-bottom-color: var(--c-line); }
 body.has-hero-nav.scrolled-past-hero .site-header .brand,
 body.has-hero-nav.scrolled-past-hero .site-header .nav-links a { color: var(--c-body); }
 body.has-hero-nav.scrolled-past-hero .site-header .nav-links a.nav-cta { background: var(--c-accent); color: #fff; }

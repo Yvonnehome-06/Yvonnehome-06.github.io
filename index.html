@@ -360,8 +360,11 @@
     if (!reduce) { autoT = setInterval(function () { go(i + 1); }, 8000); }
     // 首页启用透明导航；滚出首图后恢复实底
     document.body.classList.add("has-hero-nav");
+    var navLogo = document.getElementById("navLogoLight");
     function onScroll() {
-      document.body.classList.toggle("scrolled-past-hero", window.scrollY > hero.offsetHeight - 90);
+      var past = window.scrollY > hero.offsetHeight - 90;
+      document.body.classList.toggle("scrolled-past-hero", past);
+      if (navLogo) navLogo.src = past ? "assets/img/logo-evonne.png" : "assets/img/logo-evonne-light.png";
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
