@@ -141,7 +141,24 @@ p { margin: 0 0 1.1em; }
   position: sticky; top: 0; z-index: 50;
   background: rgba(247,244,238,.94); backdrop-filter: saturate(140%) blur(10px);
   border-bottom: 1px solid var(--c-line);
+  transition: background .45s ease, border-color .45s ease, color .45s ease;
 }
+/* 首页：透明导航浮在首图上，颜色随 slide 变化（对标 Ling）。仅 .has-hero-nav 生效，其他页面不变 */
+body.has-hero-nav .site-header { position: fixed; left: 0; right: 0; background: var(--nav-bg, transparent); backdrop-filter: none; border-bottom-color: rgba(255,255,255,.22); }
+body.has-hero-nav.hero-nav-light .site-header { border-bottom-color: rgba(34,32,28,.12); }
+body.has-hero-nav .site-header .brand,
+body.has-hero-nav .site-header .nav-links a { color: var(--nav-fg, #fff); }
+body.has-hero-nav .site-header .nav-links a.nav-cta,
+body.has-hero-nav .site-header .nav-links a.nav-cta:hover { background: var(--c-accent); color: #fff; }
+/* hover 展开 mega 面板时，该项文字改深色（面板是象牙白实底） */
+body.has-hero-nav .site-header .nav-links > li.has-mega:hover > a,
+body.has-hero-nav .site-header .nav-links > li.has-mega:focus-within > a { color: var(--c-ink); }
+/* 滚出 hero 后恢复实底，保证后续内容可读 */
+body.has-hero-nav.scrolled-past-hero .site-header { background: rgba(247,244,238,.96); backdrop-filter: saturate(140%) blur(10px); border-bottom-color: var(--c-line); }
+body.has-hero-nav.scrolled-past-hero .site-header .brand,
+body.has-hero-nav.scrolled-past-hero .site-header .nav-links a { color: var(--c-body); }
+body.has-hero-nav.scrolled-past-hero .site-header .nav-links a.nav-cta { background: var(--c-accent); color: #fff; }
+body.has-hero-nav .hero-banner { padding-top: 72px; }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-weight: 700; color: var(--c-ink); font-size: 22px; letter-spacing: 0; }
 .brand .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c-accent); display: inline-block; }

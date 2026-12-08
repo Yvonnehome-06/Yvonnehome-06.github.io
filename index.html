@@ -96,7 +96,7 @@
 
   <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/logo-evonne.png" alt="Evonne Flora Co."></a>
+      <a class="brand" href="index.html"><img class="brand-logo" id="navLogoLight" src="assets/img/logo-evonne-light.png" alt="Evonne Flora Co."></a>
       <nav>
         <ul class="nav-links" id="navLinks">
           <li><a href="products.html">Collections</a></li>
@@ -308,22 +308,22 @@
         desc: "Blushed pinks and old rose tones gathered in a charcoal vessel — a palette with just enough contrast to feel considered, never loud.",
         dots: [["Blush pink", "#CFBDAD"], ["Dusty rose", "#A5674D"], ["Noir vase", "#2C2A28"]],
         color: "pink", scene: "wedding",
-        img: "assets/img/hero/hero-dusty-rose.jpg", cap: "Pink & blush · table arrangement" },
+        navBg: "rgba(64,48,36,.52)", img: "assets/img/hero/hero-dusty-rose.jpg", cap: "Pink & blush · table arrangement" },
       { kicker: "Colour story · Pink, Lilac & Green", title: "A Pastel Garden Ceremony",
         desc: "Blush, lilac, butter yellow and fresh greenery spilling over an outdoor frame — the soft, full look that photographs like a garden in May.",
         dots: [["Blush pink", "#BD948B"], ["Lilac", "#8E7BA6"], ["Butter yellow", "#BAB584"], ["Fresh green", "#71865A"], ["Powder blue", "#7C8AA0"]],
         color: "multi", scene: "wedding", dark: true,
-        img: "assets/img/hero/hero-garden-pastel.jpg", cap: "Mixed pastels · garden ceremony" },
+        navBg: "rgba(38,42,26,.42)", img: "assets/img/hero/hero-garden-pastel.jpg", cap: "Mixed pastels · garden ceremony" },
       { kicker: "Colour story · Ivory & Olive", title: "The Hanging Garden Table",
         desc: "Ivory drapery, trailing foliage and a fruit-laden dessert table — a full, gathered look where the greenery does most of the talking.",
         dots: [["Green & Foliage", "#6B7A5E"], ["White & Ivory", "#F2EFE7"], ["Yellow & Gold", "#D8AC4C"]],
         color: "green", scene: "wedding",
-        img: "assets/img/hero/hero-green-aisle.jpg", cap: "Ivory & olive · dessert display" },
+        navBg: "rgba(74,66,48,.46)", img: "assets/img/hero/hero-green-aisle.jpg", cap: "Ivory & olive · dessert display" },
       { kicker: "Colour story · Black & Noir", title: "Ivory After Dark",
         desc: "White blooms against a candlelit, shadowed room — the kind of evening setup where light and depth do the work, and the flowers hold their own.",
         dots: [["Black & Noir", "#2C2A28"], ["White & Ivory", "#F2EFE7"]],
         color: "black", scene: "wedding", dark: true,
-        img: "assets/img/hero/hero-ivory-candle.jpg", cap: "Noir & ivory · evening table" }
+        navBg: "rgba(12,12,10,.5)", img: "assets/img/hero/hero-ivory-candle.jpg", cap: "Noir & ivory · evening table" }
     ];
     var i = 0, fadeT, autoT;
     var hero = document.getElementById("heroLook");
@@ -339,6 +339,8 @@
       }).join("");
       document.getElementById("lookCta").href = "onsite.html?color=" + s.color + "&scene=" + s.scene;
       hero.classList.toggle("hero-dark", !!s.dark);
+      // 导航背景随首图色调变化（对标 Ling）
+      document.body.style.setProperty("--nav-bg", s.navBg || "transparent");
       var img = document.getElementById("lookImg");
       img.src = s.img; img.alt = s.title + " — colour story by Evonne Flora Co.";
     }
@@ -356,6 +358,13 @@
       autoT = setInterval(function () { go(i + 1); }, 8000);
     }
     if (!reduce) { autoT = setInterval(function () { go(i + 1); }, 8000); }
+    // 首页启用透明导航；滚出首图后恢复实底
+    document.body.classList.add("has-hero-nav");
+    function onScroll() {
+      document.body.classList.toggle("scrolled-past-hero", window.scrollY > hero.offsetHeight - 90);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
     apply(SLIDES[0]);
   })();
   </script>
