@@ -498,3 +498,17 @@ p { margin: 0 0 1.1em; }
   .hb-cap { display: none; }
   .hero-banner .hb-controls .container { justify-content: center; }
 }
+
+/* 深色场景 slide：渐变遮罩 + 白字（对标 Ling 全场景首图） */
+.hb-shade { display: none; }
+.hero-banner.hero-dark .hb-shade { display: block; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(30,32,26,.66) 0%, rgba(30,32,26,.44) 32%, rgba(30,32,26,0) 62%); }
+.hero-banner.hero-dark .hb-copy .eyebrow,
+.hero-banner.hero-dark .hb-copy h1 { color: #fff; }
+.hero-banner.hero-dark .hb-copy h1 { text-shadow: 0 2px 18px rgba(0,0,0,.28); }
+.hero-banner.hero-dark .hb-copy .lead { color: rgba(255,255,255,.92); }
+.hero-banner.hero-dark .hb-copy .btn-primary { background: #fff; color: var(--c-ink); border-color: #fff; }
+.hero-banner.hero-dark .hb-copy .btn-ghost { color: #fff; border-color: rgba(255,255,255,.75); }
+.hero-banner.hero-dark .hb-copy .look-dot { border-color: rgba(255,255,255,.5); }
+@media (max-width: 640px) {
+  .hero-banner.hero-dark .hb-shade { background: linear-gradient(180deg, rgba(30,32,26,.6) 0%, rgba(30,32,26,.42) 60%, rgba(30,32,26,0) 100%); }
+}

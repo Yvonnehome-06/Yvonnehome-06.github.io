@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://yvonnehome-06.github.io/" />
   <meta property="og:image" content="https://yvonnehome-06.github.io/assets/img/og-brand.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="assets/css/style.css?v=6" />
+  <link rel="stylesheet" href="assets/css/style.css?v=7" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
@@ -58,6 +58,7 @@
 
   <section class="hero-banner" id="heroLook">
     <img class="hb-bg" id="lookImg" src="assets/img/hero/hero-lily-ivory.jpg" alt="White lily and candleholder table setting — Evonne Flora Co." fetchpriority="high" />
+    <div class="hb-shade" aria-hidden="true"></div>
     <div class="container hb-inner">
       <div class="hb-copy look-swap" id="lookSwap">
         <p class="eyebrow" id="lookKicker">Colour story · White &amp; Ivory</p>
@@ -328,7 +329,7 @@
       { kicker: "Colour story · Pink, Lilac & Green", title: "A Pastel Garden Ceremony",
         desc: "Blush, lilac, butter yellow and fresh greenery spilling over an outdoor frame — the soft, full look that photographs like a garden in May.",
         dots: [["Pink & Blush", "#D9A3A6"], ["Purple & Lavender", "#8E7BA6"], ["Green & Foliage", "#6B7A5E"]],
-        color: "multi", scene: "wedding",
+        color: "multi", scene: "wedding", dark: true,
         img: "assets/img/hero/hero-garden-pastel.jpg", cap: "Mixed pastels · garden ceremony" },
       { kicker: "Colour story · Green & Foliage", title: "The Green Aisle",
         desc: "White drapery, trailing foliage and petals scattered down the aisle — an outdoor ceremony that lets the garden do most of the talking.",
@@ -354,6 +355,7 @@
         return '<span class="look-dot" style="background:' + d[1] + '" title="' + d[0] + '"></span>';
       }).join("");
       document.getElementById("lookCta").href = "onsite.html?color=" + s.color + "&scene=" + s.scene;
+      hero.classList.toggle("hero-dark", !!s.dark);
       var img = document.getElementById("lookImg");
       img.src = s.img; img.alt = s.title + " — colour story by Evonne Flora Co.";
       document.getElementById("lookCap").textContent = s.cap;
