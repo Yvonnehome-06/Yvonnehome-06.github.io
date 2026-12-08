@@ -13,8 +13,82 @@ var SOCIAL_LINKS = [
     icon: "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" }
 ];
 
+/* Mega menu — hover 展开详细分类。一处配置，注入到所有页面的导航。
+   href 均为站内现成深链（?group= / ?q= / #slug / ?scene= / ?color=）。 */
+var MEGA_MENU = [
+  { nav: "Collections", cols: [
+      { h: "Flowers & Greenery", links: [
+          ["Roses", "products.html?group=flora#roses"], ["Hydrangeas", "products.html?group=flora#hydrangeas"],
+          ["Peonies", "products.html?group=flora#peonies"], ["Lilies", "products.html?group=flora#lilies"],
+          ["Orchids", "products.html?group=flora#orchids"], ["Chrysanthemums", "products.html?group=flora#chrysanthemums"],
+          ["Baby's Breath", "products.html?group=flora#babys-breath"], ["Greenery & Leaves", "products.html?group=flora#greenery"],
+          ["Garlands & Vines", "products.html?group=flora#garlands"], ["Other Blooms", "products.html?group=flora#others"]
+      ]},
+      { h: "Ceremony & Event Decor", links: [
+          ["Candle Holders", "decor.html#candelabra"], ["Pillar Candles", "decor.html#candles"],
+          ["Table Runners", "decor.html#runners"], ["Chair Decor", "decor.html#chair"],
+          ["Dessert & Display", "decor.html#dessert"], ["Arches & Frames", "decor.html#frames"],
+          ["Drapery & Backdrops", "decor.html#drapery"], ["Sheers & Tulle", "decor.html#sheers"],
+          ["Ribbons & Accents", "decor.html#accents"], ["All decor →", "decor.html"]
+      ]},
+      { h: "Seasonal & Holiday", links: [
+          ["Halloween Picks", "products.html?group=seasonal"], ["Valentine's Day", "products.html?holiday=valentine"],
+          ["Christmas", "products.html?holiday=christmas"], ["Browse all seasons →", "seasonal.html"]
+      ]}
+    ], promo: { img: "assets/img/flowers/roses/roses-096.jpg", kicker: "The colour edit", title: "Roses in every tone", href: "products.html?group=flora#roses" } },
+  { nav: "On-Site Gallery", cols: [
+      { h: "By Setting", links: [
+          ["Weddings", "onsite.html?scene=wedding"], ["Parties", "onsite.html?scene=party"],
+          ["Store & Display", "onsite.html?scene=store"], ["All on-site looks →", "onsite.html"]
+      ]},
+      { h: "By Colour", links: [
+          ["White & Ivory", "onsite.html?color=white"], ["Green & Foliage", "onsite.html?color=green"],
+          ["Pink & Blush", "onsite.html?color=pink"], ["Purple & Lavender", "onsite.html?color=purple"],
+          ["Yellow & Gold", "onsite.html?color=yellow"], ["Black & Noir", "onsite.html?color=black"]
+      ]}
+    ], promo: { img: "assets/img/hero/hero-dusty-rose.jpg", kicker: "Real installations", title: "See the looks on site", href: "onsite.html" } },
+  { nav: "Studio", cols: [
+      { h: "About the Studio", links: [
+          ["Our story", "about.html"], ["How we verify quality", "quality.html"],
+          ["Request a quote", "contact.html"], ["Contact us", "contact.html"]
+      ]}
+    ] },
+  { nav: "Journal", cols: [
+      { h: "Read", links: [
+          ["All notes", "blog/index.html"], ["Colour guides", "blog/index.html"],
+          ["Styling ideas", "blog/index.html"]
+      ]}
+    ] }
+];
+
+function buildMegaMenu() {
+  var nav = document.getElementById("navLinks");
+  if (!nav) return;
+  MEGA_MENU.forEach(function (m) {
+    var li = Array.prototype.find.call(nav.querySelectorAll(":scope > li"), function (x) {
+      var a = x.querySelector(":scope > a");
+      return a && a.textContent.trim() === m.nav;
+    });
+    if (!li) return;
+    li.classList.add("has-mega");
+    var cols = m.cols.map(function (c) {
+      return '<div class="mega-col"><p class="mega-h">' + c.h + '</p><ul>' +
+        c.links.map(function (l) { return '<li><a href="' + l[1] + '">' + l[0] + '</a></li>'; }).join("") +
+        '</ul></div>';
+    }).join("");
+    var promo = m.promo
+      ? '<div class="mega-promo"><a href="' + m.promo.href + '"><img src="' + m.promo.img + '" alt="" loading="lazy"><span class="mega-promo-body"><span class="mega-promo-k">' + m.promo.kicker + '</span><strong>' + m.promo.title + '</strong><span class="mega-promo-cta">Explore →</span></span></a></div>'
+      : "";
+    var panel = document.createElement("div");
+    panel.className = "mega-panel";
+    panel.innerHTML = '<div class="mega-inner">' + cols + promo + '</div>';
+    li.appendChild(panel);
+  });
+}
+
 // Current year in footer
 document.addEventListener("DOMContentLoaded", function () {
+  buildMegaMenu();
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 
