@@ -18,23 +18,78 @@
   <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <style>
-    /* Palette-first entry: colour-led selection, matching the lookbook approach */
-    .palette-strip { margin-top:30px; padding:24px 26px 22px; background:var(--c-bg-soft); border:1px solid var(--c-line); border-radius:4px; }
-    .palette-head { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:18px; }
-    .palette-head h3 { font-family:"Playfair Display",Georgia,serif; font-size:26px; margin:4px 0 0; }
-    .palette-head > p { margin:0; max-width:420px; font-size:14px; color:var(--c-body); }
-    .palette-row { display:flex; gap:10px; overflow-x:auto; padding-bottom:8px; scrollbar-width:thin; }
-    .palette-item { flex:0 0 auto; width:118px; text-align:center; text-decoration:none; color:inherit; }
-    .palette-swatch { display:block; height:38px; border-radius:3px; border:1px solid rgba(34,32,28,.16); box-shadow:inset 0 0 0 1px rgba(255,255,255,.45); transition:transform .3s ease; }
-    .palette-item:hover .palette-swatch { transform:translateY(-3px); }
-    .palette-name { display:block; margin-top:9px; font-size:12px; font-weight:600; line-height:1.3; }
-    .palette-count { display:block; margin-top:3px; font-size:11px; color:var(--c-body); opacity:.75; }
-    .scene-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:20px; padding-top:16px; border-top:1px solid var(--c-line); }
-    .scene-row > span { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--c-body); margin-right:4px; }
-    .scene-link { font-size:13px; text-decoration:none; color:var(--c-ink); border:1px solid var(--c-line); border-radius:999px; padding:6px 13px; background:#fff; }
-    .scene-link:hover { border-color:var(--c-accent); color:var(--c-accent); }
-    .scene-link span { opacity:.6; margin-left:3px; }
-    @media(max-width:720px){ .palette-strip{ padding:18px 16px; } .palette-head h3{ font-size:22px; } }
+    /* ===== Ling-style home: trust → colour → look → occasion → collection ===== */
+    .section-intro { margin: 18px 0 30px; max-width: 68ch; font-size: 15.5px; line-height: 1.75; color: var(--c-body); }
+
+    /* Trust strip */
+    .trust-strip { background: var(--c-bg-deep); color: #EDE8DC; }
+    .trust-grid { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: clamp(20px, 3vw, 44px); padding-top: clamp(34px, 4vw, 52px); padding-bottom: clamp(34px, 4vw, 52px); }
+    .trust-lead .eyebrow { color: #A9B49A; margin: 0 0 10px; }
+    .trust-line { margin: 0; font-family: var(--font-serif); font-size: clamp(19px, 2.1vw, 27px); line-height: 1.35; max-width: 20ch; }
+    .trust-point { border-left: 1px solid rgba(237,232,220,.22); padding-left: 20px; }
+    .trust-ic { display: block; font-size: 20px; color: #A9B49A; line-height: 1; margin-bottom: 12px; }
+    .trust-point h4 { margin: 0 0 7px; font-family: var(--font-serif); font-size: 16px; font-weight: 600; color: #F7F4EE; }
+    .trust-point p { margin: 0; font-size: 13px; line-height: 1.65; color: #B9BCAE; }
+
+    /* Colour stories */
+    .story-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; grid-template-rows: 230px 230px; gap: 16px; }
+    .story-card { position: relative; display: block; overflow: hidden; border-radius: var(--radius); text-decoration: none; background: var(--c-bg-soft); }
+    .story-card.story-tall { grid-column: 1; grid-row: span 2; }
+    .story-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2,.6,.2,1); }
+    .story-card:hover img { transform: scale(1.045); }
+    .story-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,24,20,0) 30%, rgba(24,24,20,.82) 100%); }
+    .story-label { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 18px; color: #fff; }
+    .story-label .eyebrow { color: #D8DEC9; margin: 0 0 6px; }
+    .story-card:not(.story-tall) .story-label h3 { display: none; }
+    .story-label h3 { margin: 0 0 8px; font-family: var(--font-serif); font-size: clamp(18px, 1.7vw, 23px); font-weight: 500; line-height: 1.2; text-shadow: 0 1px 6px rgba(0,0,0,.4); }
+    .story-tall .story-label h3 { font-size: clamp(22px, 2.2vw, 30px); text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .story-tall::after { background: linear-gradient(180deg, rgba(24,24,20,0) 20%, rgba(24,24,20,.88) 100%) !important; }
+    .story-count { display: block; margin-top: 7px; font-size: 12px; letter-spacing: .08em; opacity: .9; }
+    .story-label .eyebrow { display: block; }
+    .story-more { margin: 16px 0 0; font-size: 13px; }
+
+    /* Shop the look */
+    .look-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .look-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: #fff; border: 1px solid var(--c-line); border-radius: var(--radius); overflow: hidden; transition: box-shadow .25s ease, transform .25s ease; }
+    .look-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .look-card figure { margin: 0; overflow: hidden; }
+    .look-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; transition: transform .6s ease; }
+    .look-card:hover img { transform: scale(1.03); }
+    .look-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+    .look-body .eyebrow { margin: 0 0 9px; }
+    .look-body h3 { margin: 0 0 7px; font-family: var(--font-serif); font-size: 21px; font-weight: 600; }
+    .look-body p { margin: 0 0 18px; font-size: 13.5px; line-height: 1.6; color: var(--c-body); flex: 1; }
+    .look-cta { font-size: 13px; font-weight: 600; color: var(--c-accent); }
+
+    /* By occasion */
+    .occasion-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .occasion-card { position: relative; display: block; overflow: hidden; border-radius: var(--radius); text-decoration: none; min-height: 380px; background: var(--c-ink); }
+    .occasion-card img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; transition: transform .7s cubic-bezier(.2,.6,.2,1); }
+    .occasion-card:hover img { transform: scale(1.045); }
+    .occasion-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,24,20,.05) 30%, rgba(24,24,20,.8) 100%); }
+    .occasion-label { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: 22px; color: #fff; }
+    .occasion-label h3 { margin: 0 0 7px; font-family: var(--font-serif); font-size: clamp(20px, 1.9vw, 25px); font-weight: 600; }
+    .occasion-label p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.5; color: #E7E4DA; }
+    .occasion-label span { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; color: #D8DEC9; }
+
+    @media(max-width: 900px) {
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-lead { grid-column: 1 / -1; }
+      .story-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; grid-auto-rows: 220px; }
+      .look-grid, .occasion-grid { grid-template-columns: 1fr; }
+      .occasion-card { min-height: 300px; }
+    }
+    @media(max-width: 600px) {
+      .section-head h2 { font-size: 25px; overflow-wrap: break-word; }
+      .trust-point h4 { font-size: 14px; letter-spacing: .02em; }
+      .trust-grid { grid-template-columns: 1fr; gap: 22px; }
+      .trust-point { padding-left: 16px; }
+      .story-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 200px; gap: 10px; }
+      .story-card.story-tall { grid-row: span 2; }
+      .story-label { left: 13px; right: 13px; bottom: 12px; }
+      .story-label h3 { font-size: 15px; }
+      .story-tall .story-label h3 { font-size: 19px; }
+    }
   </style>
 </head>
 <body>
@@ -83,190 +138,131 @@
     </div>
   </section>
 
-  <section class="statement-band">
-    <div class="container statement-inner">
-      <p class="statement">Every stem we send out is <em>colour verified</em>, checked and packed so it arrives the way it was described.</p>
-      <p class="statement-meta">Colour verification · Sample inspection · Transit-safe packing</p>
+  <!-- 2. TRUST STRIP — Ling 式信任条，一句话说清我们凭什么值得询盘 -->
+  <section class="trust-strip">
+    <div class="container trust-grid">
+      <div class="trust-lead">
+        <p class="eyebrow">Why work with us</p>
+        <p class="trust-line">Colour verified. Sample checked. Packed for the journey.</p>
+      </div>
+      <div class="trust-point"><span class="trust-ic">◈</span><h4>Colour, batch to batch</h4><p>Shades matched along the line, so one order looks like the last.</p></div>
+      <div class="trust-point"><span class="trust-ic">◇</span><h4>Checked in person</h4><p>Samples inspected before a line joins the collection.</p></div>
+      <div class="trust-point"><span class="trust-ic">□</span><h4>Ships worldwide</h4><p>Transit-safe packing, from our studio to your venue.</p></div>
     </div>
   </section>
 
+  <!-- 3. COLOUR STORIES — Ling 的核心：按色系选，不按品类选。色点升级为场景大图 -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Colour inspiration</p>
+          <h2>Start with a colour story</h2>
+        </div>
+        <a class="link-arrow" href="onsite.html">Browse all looks</a>
+      </div>
+      <p class="section-intro reveal">Every look below is a real installation, grouped by the palette it uses. Open one to see the exact flowers and accents behind it — then send us the scene and we'll build a shortlist around it.</p>
+      <div class="story-grid reveal">
+        <a class="story-card story-tall" href="onsite.html?color=white">
+          <img loading="lazy" src="assets/img/onsite/gallery/thumb/case-003.jpg" alt="White and ivory wedding arch" />
+          <div class="story-label"><span class="eyebrow">White &amp; Ivory</span><h3>Quiet, luminous whites</h3><span class="story-count">31 looks →</span></div>
+        </a>
+        <a class="story-card" href="onsite.html?color=green">
+          <img loading="lazy" src="assets/img/onsite/gallery/thumb/case-061.jpg" alt="Green and white outdoor wedding arch" />
+          <div class="story-label"><span class="eyebrow">Green &amp; Foliage</span><h3>Garden-led greenery</h3><span class="story-count">28 looks →</span></div>
+        </a>
+        <a class="story-card" href="onsite.html?color=pink">
+          <img loading="lazy" src="assets/img/onsite/gallery/thumb/case-004.jpg" alt="Blush pink floral wall" />
+          <div class="story-label"><span class="eyebrow">Pink &amp; Blush</span><h3>Soft romantic pinks</h3><span class="story-count">16 looks →</span></div>
+        </a>
+        <a class="story-card" href="onsite.html?color=purple">
+          <img loading="lazy" src="assets/img/onsite/gallery/thumb/case-002.jpg" alt="Purple and lilac shopfront florals" />
+          <div class="story-label"><span class="eyebrow">Purple &amp; Lavender</span><h3>Lilac and dusk tones</h3><span class="story-count">11 looks →</span></div>
+        </a>
+        <a class="story-card" href="onsite.html?color=yellow">
+          <img loading="lazy" src="assets/img/onsite/gallery/thumb/case-083.jpg" alt="Yellow floral shopfront arch" />
+          <div class="story-label"><span class="eyebrow">Yellow &amp; Gold</span><h3>Warm golden accents</h3><span class="story-count">14 looks →</span></div>
+        </a>
+      </div>
+      <p class="story-more muted">Also in the gallery: Orange &amp; Autumn, Blue, Black &amp; Noir, Red &amp; Burgundy and Mixed Palette.</p>
+    </div>
+  </section>
+
+  <!-- 4. SHOP THE LOOK — 我们自己的成套承接，对标 Ling's Brides / shop the look -->
   <section class="section">
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <p class="eyebrow">On site</p>
-          <h2>Made for real venues</h2>
+          <p class="eyebrow">Shop the look</p>
+          <h2>A full scene, down to the last stem</h2>
         </div>
-        <a class="link-arrow" href="onsite.html">View the gallery</a>
+        <a class="link-arrow" href="look.html">All complete looks</a>
       </div>
-      <div class="palette-strip reveal">
-        <div class="palette-head">
-          <div><p class="eyebrow">Start with a look</p><h3>Choose a colour story first.</h3></div>
-          <p>Real installations, grouped by the palette they use. Open one to see the florals behind it.</p>
-        </div>
-        <div class="palette-row">
-        <a class="palette-item" href="onsite.html?color=white" title="See White & Ivory installations">
-          <span class="palette-swatch" style="background:#F2EFE7"></span>
-          <span class="palette-name">White & Ivory</span>
-          <span class="palette-count">31 looks</span>
-</a>
-        <a class="palette-item" href="onsite.html?color=green" title="See Green & Foliage installations">
-          <span class="palette-swatch" style="background:#6B7A5E"></span>
-          <span class="palette-name">Green & Foliage</span>
-          <span class="palette-count">28 looks</span>
-</a>
-        <a class="palette-item" href="onsite.html?color=pink" title="See Pink & Blush installations">
-          <span class="palette-swatch" style="background:#D9A3A6"></span>
-          <span class="palette-name">Pink & Blush</span>
-          <span class="palette-count">16 looks</span>
-</a>
-        <a class="palette-item" href="onsite.html?color=purple" title="See Purple & Lavender installations">
-          <span class="palette-swatch" style="background:#8E7BA6"></span>
-          <span class="palette-name">Purple & Lavender</span>
-          <span class="palette-count">11 looks</span>
-</a>
-        <a class="palette-item" href="onsite.html?color=yellow" title="See Yellow & Gold installations">
-          <span class="palette-swatch" style="background:#D8AC4C"></span>
-          <span class="palette-name">Yellow & Gold</span>
-          <span class="palette-count">14 looks</span>
-</a>
-        <a class="palette-item" href="onsite.html?color=orange" title="See Orange & Autumn installations">
-          <span class="palette-swatch" style="background:#C1713E"></span>
-          <span class="palette-name">Orange & Autumn</span>
-          <span class="palette-count">4 looks</span>
-</a>
-        <a class="palette-item" href="onsite.html?color=blue" title="See Blue installations">
-          <span class="palette-swatch" style="background:#7C9BB5"></span>
-          <span class="palette-name">Blue</span>
-          <span class="palette-count">8 looks</span>
-</a>
-        <a class="palette-item" href="onsite.html?color=black" title="See Black & Noir installations">
-          <span class="palette-swatch" style="background:#2C2A28"></span>
-          <span class="palette-name">Black & Noir</span>
-          <span class="palette-count">1 looks</span>
-</a>
-        <a class="palette-item" href="onsite.html?color=red" title="See Red & Burgundy installations">
-          <span class="palette-swatch" style="background:#9E4A4A"></span>
-          <span class="palette-name">Red & Burgundy</span>
-          <span class="palette-count">1 looks</span>
-</a>
-        <a class="palette-item" href="onsite.html?color=multi" title="See Mixed Palette installations">
-          <span class="palette-swatch" style="background:#B8A38B"></span>
-          <span class="palette-name">Mixed Palette</span>
-          <span class="palette-count">3 looks</span>
-</a>
-        </div>
-        <div class="scene-row">
-          <span>Browse by venue</span>
-        <a class="scene-link" href="onsite.html?scene=wedding">Weddings & Ceremonies <span>19</span></a>
-        <a class="scene-link" href="onsite.html?scene=party">Parties & Celebrations <span>11</span></a>
-        <a class="scene-link" href="onsite.html?scene=store">Store & Window Displays <span>22</span></a>
-        </div>
-      </div>
-    </div>
-    <div class="rail-wrap reveal">
-      <div class="rail">
-        <a class="rail-item" href="onsite.html">
-          <figure><img loading="lazy" src="assets/img/onsite/gallery/thumb/case-003.jpg" alt="Ivory and green floral arch framing a castle doorway at a wedding" /></figure>
-          <h4>Castle Entrance Floral Arch</h4>
-          <span>Weddings</span>
+      <p class="section-intro reveal">Pick a finished installation and see every flower, greenery and accent that goes into it — with the quantity and role each one plays. Send us the set and we'll quote the whole thing.</p>
+      <div class="look-grid reveal">
+        <a class="look-card" href="look.html?case=3">
+          <figure><img loading="lazy" src="assets/img/onsite/gallery/thumb/case-003.jpg" alt="Castle entrance floral arch in white and green" /></figure>
+          <div class="look-body"><span class="eyebrow">Wedding · White &amp; Green</span><h3>Castle Entrance Arch</h3><p>Full arch, altar backing and aisle accents.</p><span class="look-cta">See the full set →</span></div>
         </a>
-        <a class="rail-item" href="onsite.html">
-          <figure><img loading="lazy" src="assets/img/onsite/gallery/thumb/case-061.jpg" alt="White and green floral arch on an open lawn" /></figure>
-          <h4>Outdoor Wedding Arch</h4>
-          <span>Weddings</span>
+        <a class="look-card" href="look.html?case=1">
+          <figure><img loading="lazy" src="assets/img/onsite/gallery/thumb/case-001.jpg" alt="Twin floral columns in white and green" /></figure>
+          <div class="look-body"><span class="eyebrow">Store &amp; display · White &amp; Green</span><h3>Twin Column Display</h3><p>Two columns, greenery, lavender and white blooms.</p><span class="look-cta">See the full set →</span></div>
         </a>
-        <a class="rail-item" href="onsite.html">
-          <figure><img loading="lazy" src="assets/img/onsite/gallery/thumb/case-006.jpg" alt="Full height floral landscape installation inside a venue" /></figure>
-          <h4>Indoor Floral Landscape</h4>
-          <span>Parties &amp; celebrations</span>
-        </a>
-        <a class="rail-item" href="onsite.html">
-          <figure><img loading="lazy" src="assets/img/onsite/gallery/thumb/case-014.jpg" alt="Ivory flowers and greenery cladding a venue column" /></figure>
-          <h4>Interior Floral Column</h4>
-          <span>Parties &amp; celebrations</span>
-        </a>
-        <a class="rail-item" href="onsite.html">
-          <figure><img loading="lazy" src="assets/img/onsite/gallery/thumb/case-083.jpg" alt="Yellow floral arch over a shop doorway" /></figure>
-          <h4>Yellow Shopfront Arch</h4>
-          <span>Store &amp; window displays</span>
-        </a>
-        <a class="rail-item" href="onsite.html">
+        <a class="look-card" href="look.html?case=80">
           <figure><img loading="lazy" src="assets/img/onsite/gallery/thumb/case-080.jpg" alt="Bright yellow window display with florals" /></figure>
-          <h4>Golden Window Display</h4>
-          <span>Store &amp; window displays</span>
+          <div class="look-body"><span class="eyebrow">Store &amp; display · Yellow &amp; Green</span><h3>Golden Window Display</h3><p>Frontage garland, foliage and bright accents.</p><span class="look-cta">See the full set →</span></div>
         </a>
       </div>
     </div>
-    <div class="container"><p class="rail-note">Scroll sideways for more — or open the gallery to browse 83 real installations by scene and colour, and see the full material breakdown behind any look.</p></div>
   </section>
 
+  <!-- 5. BY OCCASION — 按用途选，对标 Ling 的 Shop by Categories -->
   <section class="section section-soft">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">By occasion</p>
+          <h2>Where are you dressing?</h2>
+        </div>
+        <a class="link-arrow" href="onsite.html">See all installations</a>
+      </div>
+      <div class="occasion-grid reveal">
+        <a class="occasion-card" href="onsite.html?scene=wedding">
+          <img loading="lazy" src="assets/img/onsite/gallery/thumb/case-061.jpg" alt="Outdoor wedding ceremony florals" />
+          <div class="occasion-label"><h3>Weddings &amp; Ceremonies</h3><p>Arches, aisles, centrepieces and bouquets</p><span>19 looks →</span></div>
+        </a>
+        <a class="occasion-card" href="onsite.html?scene=party">
+          <img loading="lazy" src="assets/img/onsite/gallery/thumb/case-006.jpg" alt="Full height floral installation at an event" />
+          <div class="occasion-label"><h3>Parties &amp; Celebrations</h3><p>Feature walls, columns and table styling</p><span>11 looks →</span></div>
+        </a>
+        <a class="occasion-card" href="onsite.html?scene=store">
+          <img loading="lazy" src="assets/img/onsite/gallery/thumb/case-083.jpg" alt="Yellow floral arch over a shop entrance" />
+          <div class="occasion-label"><h3>Store &amp; Window Displays</h3><p>Shopfronts, window schemes and retail scenes</p><span>22 looks →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. THE COLLECTION — 品类入口，从 4 张精简为 3 张大类 -->
+  <section class="section">
     <div class="container">
       <div class="section-head reveal">
         <div>
           <p class="eyebrow">The collection</p>
-          <h2>Flowers, greenery &amp; ceremony accents</h2>
+          <h2>Then find the materials</h2>
         </div>
         <a class="link-arrow" href="products.html">See all products</a>
       </div>
-      <div class="cat-grid cat-grid-four" id="homeCats">
-        <a class="cat cat-block" href="products.html?group=flowers"><img src="assets/img/flowers/roses/roses-096.jpg" alt="Artificial flowers" /><div class="cat-label"><h3>Artificial Flowers</h3><span>Roses, peonies, hydrangeas &amp; more</span></div></a>
-        <a class="cat cat-block" href="products.html?group=greenery"><img src="assets/img/flowers/greenery/greenery-054.jpg" alt="Artificial greenery" /><div class="cat-label"><h3>Artificial Greenery</h3><span>Leaves, foliage &amp; hanging vines</span></div></a>
-        <a class="cat cat-block" href="seasonal.html"><img src="assets/img/newitems/halloween-998.jpg" alt="Seasonal and holiday florals" /><div class="cat-label"><h3>Seasonal &amp; Holiday</h3><span>Halloween, Valentine's &amp; Christmas picks</span></div></a>
-        <a class="cat cat-block" href="decor.html"><img src="assets/img/decor/ribbons/wedding-sash-scene.jpg" alt="Ceremony and event decor" /><div class="cat-label"><h3>Ceremony Decor</h3><span>Candelabra, drapery, ribbons &amp; table styling</span></div></a>
+      <p class="section-intro reveal">Once you know the look and the palette, shop the stems and accents that build it — 436 styles across flowers, greenery, ceremony decor and holiday picks.</p>
+      <div class="cat-grid">
+        <a class="cat cat-block" href="products.html?group=flora"><img src="assets/img/flowers/roses/roses-096.jpg" alt="Artificial flowers and greenery" /><div class="cat-label"><h3>Flowers &amp; Greenery</h3><span>Roses, peonies, lilies, foliage &amp; vines</span></div></a>
+        <a class="cat cat-block" href="decor.html"><img src="assets/img/decor/ribbons/wedding-sash-scene.jpg" alt="Ceremony and event decor" /><div class="cat-label"><h3>Ceremony &amp; Event Decor</h3><span>Drapery, candles, arches, ribbons &amp; table styling</span></div></a>
+        <a class="cat cat-block" href="seasonal.html"><img src="assets/img/newitems/halloween-998.jpg" alt="Seasonal and holiday picks" /><div class="cat-label"><h3>Seasonal &amp; Holiday</h3><span>Halloween, Valentine's &amp; Christmas</span></div></a>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container studio-split">
-      <figure class="reveal">
-        <img loading="lazy" src="assets/img/flowers/hydrangeas/hydrangeas-023.jpg" alt="Detail of a selected hydrangea head from the studio collection" />
-        <figcaption>Hydrangea, one of our studio selections — one head, one shade, every batch.</figcaption>
-      </figure>
-      <div>
-        <p class="eyebrow">How we choose</p>
-        <h2>How each line is chosen and checked</h2>
-        <div class="numlist">
-          <div class="numlist-item">
-            <span class="n">01</span>
-            <div><h3>Colour, all the way down the line</h3><p>Shade is verified along the entire production line before a line goes on our list, so the same colour comes out of every batch — no drift between one order and the next.</p></div>
-          </div>
-          <div class="numlist-item">
-            <span class="n">02</span>
-            <div><h3>Shaped like the real thing</h3><p>We only list blooms whose petals and leaves follow the plant they copy, and we check samples in person before anything joins the collection.</p></div>
-          </div>
-          <div class="numlist-item">
-            <span class="n">03</span>
-            <div><h3>Materials, dyes and components</h3><p>We ask for material, dye and component testing on every line we list, so nothing harmful ends up in your venue or in your client's hands.</p></div>
-          </div>
-          <div class="numlist-item">
-            <span class="n">04</span>
-            <div><h3>Packed for the journey</h3><p>Each shipment is packed to protect heads and stems from bending and damage on the way to you, however far it travels.</p></div>
-          </div>
-        </div>
-        <p style="margin-top:26px;"><a class="link-arrow" href="quality.html">How we check every order</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-soft">
-    <div class="container studio-split">
-      <div>
-        <p class="eyebrow">The studio</p>
-        <h2>One studio, one standard</h2>
-        <p class="lead" style="font-size:18px;color:var(--c-body);">Evonne Flora Co. began with one pair of hands and one stubborn idea: an artificial flower should hold up in a real venue — under warm lights, in close-up photos, at the back of a hall where nobody is looking at it.</p>
-        <p class="muted">Today the studio selects and supplies for wedding planners and event and exhibition decorators in several countries, and works the same way it always has: colour verified along the line, samples checked in person, packed properly for the journey.</p>
-        <p style="margin-top:26px;"><a class="link-arrow" href="about.html">Read the studio story</a></p>
-      </div>
-      <figure class="reveal">
-        <img loading="lazy" src="assets/img/flowers/roses/roses-001.jpg" alt="Green roses from the studio collection" />
-        <figcaption>Green roses, matched along the line so a palette holds together.</figcaption>
-      </figure>
-    </div>
-  </section>
-
+  <!-- 7. CTA — 保留询价承接 -->
   <section class="cta-band">
     <div class="container">
       <p class="eyebrow" style="color:#C3CBB4;">Start a project</p>
