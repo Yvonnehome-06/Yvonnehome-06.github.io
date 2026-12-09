@@ -49,6 +49,18 @@
     .set-link em { font-style: normal; }
     .set-link-off { color: var(--c-muted); }
     .set-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+    /* colour match — part 2: palettes that build this style */
+    .set-colours { padding: 52px 0 8px; }
+    .set-cintro { font-size: 13.5px; color: var(--c-body); max-width: 62ch; margin: 4px 0 20px; }
+    .colour-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .colour-card { display: block; text-decoration: none; color: var(--c-ink); background: #fff; border: 1px solid var(--c-line); border-radius: var(--radius); padding: 18px 18px 16px; transition: box-shadow .22s ease, border-color .22s ease, transform .22s ease; }
+    .colour-card:hover { border-color: var(--c-accent); box-shadow: var(--shadow-sm); transform: translateY(-2px); }
+    .cc-bars { display: flex; margin-bottom: 12px; }
+    .cc-bars i { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--c-bg); }
+    .cc-bars i + i { margin-left: -10px; }
+    .cc-role { display: block; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--c-muted); margin-bottom: 6px; }
+    .colour-card h3 { font-size: 16.5px; margin: 0 0 7px; }
+    .colour-card p { font-size: 12.5px; line-height: 1.6; color: var(--c-body); margin: 0 0 12px; }
     .set-rel { text-decoration: none; color: var(--c-ink); }
     .set-rel img { width: 100%; aspect-ratio: 4/3.4; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--c-line); transition: border-color .2s ease; }
     .set-rel:hover img { border-color: var(--c-accent); }
@@ -107,7 +119,9 @@
   <script src="assets/js/onsite-data.js" defer></script>
   <script src="assets/js/onsite-products.js" defer></script>
   <script src="assets/js/look-links.js" defer></script>
-  <script src="assets/js/look.js?v=1" defer></script>
+  <script src="assets/js/products-aggregated.js" defer></script>
+  <script src="assets/js/colour-map.js" defer></script>
+  <script src="assets/js/look.js?v=2" defer></script>
   <script src="assets/js/main.js?v=4"></script>
 </body>
 </html>

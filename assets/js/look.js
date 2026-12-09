@@ -55,6 +55,47 @@
   groups.forEach(function (g) { total += g.items.length; });
   var shots = (x.images && x.images.length) ? x.images : [x.img];
 
+  /* ---------- colour match (part 2: palettes that build this style) ---------- */
+  var CM = window.COLOUR_MAP;
+  var COLOUR_COUNTS = (CM && window.PRODUCT_AGG) ? CM.countByFamily(window.PRODUCT_AGG) : {};
+  var COLOUR_BLURBS = {
+    white:  "Ivory and cream carry the overall tone — hydrangea, garden roses and peonies in every white from snow to champagne.",
+    green:  "The foliage base — eucalyptus, ruscus and grasses that give the set its structure and depth.",
+    pink:   "Blush and rose tones for softness — as the lead colour, or as a gentle accent against ivory.",
+    purple: "Lavender to grey-lilac — a quiet contrast that sits beautifully beside white blooms.",
+    yellow: "Butter and gold tones — warm accents that lift ivory and cream palettes.",
+    orange: "Terracotta and autumn shades for warm, seasonal styling.",
+    blue:   "Dusty and powder blues — a cool counterpoint to cream and green.",
+    black:  "Near-black and coffee tones for dramatic, moody installations.",
+    red:    "Wine and burgundy depth — the classic register for winter and holiday sets.",
+    multi:  "Colour-shift and blended tones for playful, layered looks."
+  };
+  var colourCards = (x.colors || []).map(function (slug, i) {
+    var fam = CM ? CM.bySlug(slug) : null;
+    if (!fam) return "";
+    var cnt = COLOUR_COUNTS[slug] || 0;
+    return '<a class="colour-card" href="products.html?color=' + esc(slug) + '">' +
+      '<span class="cc-bars">' +
+        '<i style="background:' + esc(fam.sw ? fam.sw[0] : "#ccc") + '"></i>' +
+        '<i style="background:' + esc(fam.sw ? fam.sw[1] : "#bbb") + '"></i>' +
+        '<i style="background:' + esc(fam.sw ? fam.sw[2] : "#ddd") + '"></i>' +
+      '</span>' +
+      '<span class="cc-role">' + (i === 0 ? "Main palette" : "Accent") + '</span>' +
+      '<h3>' + esc(fam.name) + '</h3>' +
+      '<p>' + esc(COLOUR_BLURBS[slug] || "") + '</p>' +
+      '<span class="set-link">' + (cnt ? "Shop " + cnt + " styles" : "Shop this colour") + ' <em>→</em></span>' +
+    '</a>';
+  }).join("");
+  var colourSection = colourCards
+    ? '<section class="container set-colours">' +
+      '<div class="section-head"><div><p class="eyebrow">Colour match</p>' +
+      '<h2>Palettes that build this style</h2></div>' +
+      '<span class="set-total">' + (x.colors || []).length + ' palettes</span></div>' +
+      '<p class="set-cintro">Recreate this installation or restyle it — each palette below maps to a ready-to-shop colour family in our catalog.</p>' +
+      '<div class="colour-cards">' + colourCards + '</div>' +
+    '</section>'
+    : "";
+
   /* ---------- hero ---------- */
   var dots = (x.colors || []).map(function (slug) {
     var c = bySlug(COLORS, slug);
@@ -116,6 +157,8 @@
         '</div>';
       }).join("") +
     '</section>' +
+
+    colourSection +
 
     '<section class="section section-soft"><div class="container">' +
       '<div class="section-head"><div><p class="eyebrow">Keep browsing</p><h2>More looks in this palette</h2></div>' +
