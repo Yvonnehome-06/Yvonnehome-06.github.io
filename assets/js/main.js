@@ -25,7 +25,7 @@ var COLOUR_FAMILIES = [
   { slug: "yellow", name: "Yellow & Gold", sw: ["#C5952B", "#D8AC4C", "#E1BF75"] },
   { slug: "orange", name: "Orange & Autumn", sw: ["#9A5A31", "#C1713E", "#CD8D64"] },
   { slug: "blue", name: "Blue", sw: ["#5B82A2", "#7C9BB5", "#9CB3C7"] },
-  { slug: "black", name: "Black & Noir", sw: ["#201E1D", "#2C2A28", "#464340"] },
+  { slug: "black", name: "Black & Brown", sw: ["#201E1D", "#2C2A28", "#464340"] },
   { slug: "red", name: "Red & Burgundy", sw: ["#7B3939", "#9E4A4A", "#B66464"] },
   { slug: "multi", name: "Mixed Palette", sw: ["#A4896B", "#B8A38B", "#CBBCAA"] }
 ];
@@ -109,7 +109,7 @@ function buildMegaMenu() {
       // 色块 pill 网格（对齐 Ling：每个色系 3 阶色条 + 名称）
       var pills = COLOUR_FAMILIES.map(function (c) {
         var bars = c.sw.map(function (h) { return '<i style="background:' + h + '"></i>'; }).join("");
-        return '<a class="swatch-pill" href="' + href("onsite.html?color=" + c.slug) + '">' +
+        return '<a class="swatch-pill" href="' + href("products.html?color=" + c.slug) + '">' +
           '<span class="swatch-bars">' + bars + '</span><span class="swatch-name">' + c.name + '</span></a>';
       }).join("");
       cols = '<div class="mega-colour"><p class="mega-h">Shop by colour</p><div class="swatch-grid">' + pills + '</div>' +

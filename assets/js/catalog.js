@@ -15,6 +15,62 @@
   };
   var GROUP_NAMES = { flora:"Flowers & Greenery", flowers:"Artificial Flowers", greenery:"Artificial Greenery", seasonal:"Seasonal & Holiday" };
   var HOLIDAYS = { valentine:["valentine","情人"], christmas:["christmas","圣诞"] };
+
+  /* --- colour family engine (slugs/labels shared with main.js COLOUR_FAMILIES) --- */
+  var COLOR_FAMILIES = window.COLOUR_FAMILIES || [
+    { slug:"white", name:"White & Ivory", sw:["#E0D8C5","#F2EFE7","#F7F6F1"] },
+    { slug:"green", name:"Green & Foliage", sw:["#515D47","#6B7A5E","#849575"] },
+    { slug:"pink", name:"Pink & Blush", sw:["#CA7E83","#D9A3A6","#E7C7C8"] },
+    { slug:"purple", name:"Purple & Lavender", sw:["#745F8E","#8E7BA6","#A899BA"] },
+    { slug:"yellow", name:"Yellow & Gold", sw:["#C5952B","#D8AC4C","#E1BF75"] },
+    { slug:"orange", name:"Orange & Autumn", sw:["#9A5A31","#C1713E","#CD8D64"] },
+    { slug:"blue", name:"Blue", sw:["#5B82A2","#7C9BB5","#9CB3C7"] },
+    { slug:"black", name:"Black & Brown", sw:["#201E1D","#2C2A28","#464340"] },
+    { slug:"red", name:"Red & Burgundy", sw:["#7B3939","#9E4A4A","#B66464"] },
+    { slug:"multi", name:"Mixed Palette", sw:["#A4896B","#B8A38B","#CBBCAA"] }
+  ];
+  /* token -> family; longer tokens win, ties resolved by insertion order below */
+  var COLOR_TOKENS = [];
+  (function () {
+    var W = {
+      green:  ["绿"],
+      pink:   ["粉", "玫红", "豆沙", "夕"],
+      purple: ["紫"],
+      orange: ["桔", "橙", "橘"],
+      blue:   ["蓝", "藏青"],
+      black:  ["黑", "咖", "褐", "灰"],
+      red:    ["红", "酒红"],
+      yellow: ["黄", "金"],
+      white:  ["白", "米", "乳", "香槟", "槟"],
+      multi:  ["三色", "炫彩", "混色"]
+    };
+    Object.keys(W).forEach(function (slug) {
+      W[slug].forEach(function (t) { COLOR_TOKENS.push([t, slug]); });
+    });
+    COLOR_TOKENS.sort(function (a, b) { return b[0].length - a[0].length; });
+  })();
+  function famOf(s) {
+    s = String(s || "");
+    for (var i = 0; i < COLOR_TOKENS.length; i++) {
+      if (s.indexOf(COLOR_TOKENS[i][0]) >= 0) return COLOR_TOKENS[i][1];
+    }
+    return "";
+  }
+  function famsOf(item) {
+    var set = {};
+    (item.variants || []).forEach(function (v) {
+      var f = famOf(v.color) || famOf(v.cn) || famOf(v.name);
+      if (f) set[f] = 1;
+    });
+    if (!Object.keys(set).length) {
+      var f = famOf(item.base) || famOf(item.name);
+      if (f) { set[f] = 1; }
+      else if (item.cat === "greenery" || item.cat === "garlands") { set.green = 1; }
+    }
+    return set;
+  }
+  var activeColor = "";
+  DATA.forEach(function (x) { x._fams = famsOf(x); });
   var activeGroup = "";
   var filtered = DATA.slice();
   var io = null;
@@ -107,10 +163,36 @@
       b.classList.add("active");
       var cat = b.dataset.cat || "all";
       activeGroup = b.dataset.group || "";
-      var q = (elSearch && elSearch.value || "").trim().toLowerCase();
-      filtered = applyFilter(cat, q);
-      render(true);
+      refilter();
       if (cat !== "all" && !activeGroup) { var t = document.getElementById(cat); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
+  }
+
+  /* one re-filter path shared by chips, search and colour dots */
+  function refilter() {
+    var cat = elChips ? ((elChips.querySelector(".chip.active") || {}).dataset || {}).cat || "all" : "all";
+    filtered = applyFilter(cat, (elSearch && elSearch.value || "").trim().toLowerCase());
+    render(true);
+  }
+
+  /* --- colour dots row (Ling-style shop-by-colour) --- */
+  var elColorDots = document.getElementById("colorDots");
+  if (elColorDots) {
+    var cCounts = {};
+    DATA.forEach(function (x) { Object.keys(x._fams || {}).forEach(function (f) { cCounts[f] = (cCounts[f] || 0) + 1; }); });
+    var cHtml = '<button type="button" class="cdot-reset active" data-cf="">All colours</button>';
+    COLOR_FAMILIES.forEach(function (f) {
+      if (!cCounts[f.slug]) return;
+      cHtml += '<button type="button" class="cdot" data-cf="' + esc(f.slug) + '" title="' + esc(f.name) + ' (' + cCounts[f.slug] + ' styles)" aria-label="' + esc(f.name) + '" style="background:' + (f.sw ? f.sw[1] : f.hex || "#ccc") + '"></button>';
+    });
+    elColorDots.innerHTML = cHtml;
+    elColorDots.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-cf]"); if (!b) return;
+      activeColor = b.dataset.cf || "";
+      elColorDots.querySelectorAll("[data-cf]").forEach(function (x) {
+        x.classList.toggle("active", (x.dataset.cf || "") === activeColor);
+      });
+      refilter();
     });
   }
 
@@ -119,6 +201,7 @@
       var okCat = cat === "all" || x.cat === cat;
       if (!okCat) return false;
       if (activeGroup && GROUP_CATS[activeGroup] && GROUP_CATS[activeGroup].indexOf(x.cat) < 0) return false;
+      if (activeColor && (!x._fams || !x._fams[activeColor])) return false;
       if (!q) return true;
       var hay = x.name + " " + x.base + " " + x.catCn + " " + x.catEn +
         x.variants.map(function (v) { return v.name + " " + v.cn + " " + v.color + " " + v.sku; }).join(" ");
@@ -131,9 +214,7 @@
     elSearch.addEventListener("input", function () {
       clearTimeout(timer);
       timer = setTimeout(function () {
-        var activeCat = elChips ? (elChips.querySelector(".chip.active") || {}).dataset.cat : "all";
-        filtered = applyFilter(activeCat || "all", elSearch.value.trim().toLowerCase());
-        render(true);
+        refilter();
       }, 180);
     });
   }
@@ -253,8 +334,16 @@
       var b = elChips ? elChips.querySelector('[data-cat="' + location.hash.slice(1) + '"]') : null;
       if (b) b.click();
     }
+    var gc = params.get("color") || "";
+    if (gc) {
+      activeColor = gc;
+      if (elColorDots) elColorDots.querySelectorAll("[data-cf]").forEach(function (x) {
+        x.classList.toggle("active", (x.dataset.cf || "") === gc);
+      });
+      refilter();
+    }
     // 带筛选参数进入 = 用户只想看产品：隐藏部门卡/横幅，直接定位到商品区
-    if (gs || hd || qs) {
+    if (gs || hd || qs || gc) {
       document.body.classList.add("deep-link");
       var jumpToProducts = function () {
         var jump = document.querySelector(".catalog-toolbar");

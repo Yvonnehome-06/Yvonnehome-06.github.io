@@ -19,6 +19,13 @@
     .catalog-search { flex:1; min-width:220px; padding:11px 15px; border:1.5px solid var(--c-line); border-radius:999px; font:inherit; font-size:14px; }
     .catalog-search:focus { outline:none; border-color:var(--c-accent); }
     .catalog-count { font-size:13px; color:var(--c-muted); white-space:nowrap; }
+    /* colour dots — Ling-style shop-by-colour */
+    .color-dots { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:12px 0 0; }
+    .cdot { width:24px; height:24px; border-radius:50%; border:1px solid rgba(34,32,28,.16); padding:0; cursor:pointer; transition:transform .15s ease; }
+    .cdot:hover { transform:scale(1.15); }
+    .cdot.active { box-shadow:0 0 0 2px var(--c-bg), 0 0 0 3.5px var(--c-ink); }
+    .cdot-reset { font:inherit; font-size:12.5px; letter-spacing:.02em; color:var(--c-muted); background:none; border:none; padding:0; margin-right:4px; cursor:pointer; }
+    .cdot-reset.active { color:var(--c-ink); text-decoration:underline; text-underline-offset:3px; }
     .cat-section { scroll-margin-top:80px; margin-top:44px; }
     .cat-section h2 { display:flex; align-items:baseline; gap:10px; }
     .cat-section h2 small { font-size:13px; color:var(--c-muted); font-weight:500; }
@@ -121,6 +128,7 @@
         <span class="catalog-count" id="catCount">436 styles</span>
       </div>
       <div class="chips" id="catChips"></div>
+      <div class="color-dots" id="colorDots"></div>
       <div id="catalog"></div>
       <button class="btn btn-ghost btn-lg load-more" id="loadMore">Load more</button>
       <p class="muted center" id="noResult" style="display:none;margin-top:30px;">No match. Try another keyword or <a href="contact.html">ask our team</a>.</p>
@@ -182,7 +190,7 @@
   {"@context":"https://schema.org","@type":"CollectionPage","name":"Evonne Flora Co. Artificial Flower Catalog","url":"https://yvonnehome-06.github.io/products.html","description":"436 artificial flower and greenery styles in 11 categories, with 1,275 colours, for wedding and event decorators."}
   </script>
   <script src="assets/js/products-aggregated.js" defer></script>
-  <script src="assets/js/catalog.js?v=4" defer></script>
-  <script src="assets/js/main.js?v=3"></script>
+  <script src="assets/js/catalog.js?v=5" defer></script>
+  <script src="assets/js/main.js?v=4"></script>
 </body>
 </html>
