@@ -196,5 +196,27 @@
   /* ---------- document title for sharing ---------- */
   document.title = x.title + " — Set Breakdown | Evonne Flora Co.";
   var meta = document.querySelector('meta[name="description"]');
-  if (meta) meta.setAttribute("content", x.desc || (x.title + " — the full set of flowers, greenery and ceremony accents used in this installation by Evonne Flora Co."));
+  var desc = x.desc || (x.title + " — the full set of flowers, greenery and ceremony accents used in this installation by Evonne Flora Co.");
+  if (meta) meta.setAttribute("content", desc);
+
+  /* ---------- per-case Article schema (SEO / AI crawlers) ---------- */
+  (function () {
+    var old = document.getElementById("lookArticleSchema");
+    if (old) old.parentNode.removeChild(old);
+    var img = shots && shots[0] ? shots[0] : (x.img || "");
+    var s = document.createElement("script");
+    s.type = "application/ld+json";
+    s.id = "lookArticleSchema";
+    s.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": x.title,
+      "description": desc,
+      "image": /^https?:\/\//.test(img) ? img : new URL(img, location.href).href,
+      "mainEntityOfPage": location.href,
+      "author": { "@type": "Organization", "name": "Evonne Flora Co." },
+      "publisher": { "@type": "Organization", "name": "Evonne Flora Co." }
+    });
+    document.head.appendChild(s);
+  })();
 })();
