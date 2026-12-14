@@ -4,12 +4,12 @@
    on-site case panel). Filters, search and batched rendering preserved. */
 (function () {
   "use strict";
-  var DATA = window.PRODUCT_AGG || [];
-  var CATS = window.PRODUCT_CATS || [];
+  var DATA = (window.PRODUCT_AGG || []).concat(window.ACCESSORY_AGG || []);
+  var CATS = (window.PRODUCT_CATS || []).concat(window.ACCESSORY_CATS || []);
   var PAGE = 60, shown = PAGE;
   var GROUP_CATS = {
-    flora: ["roses","hydrangeas","peonies","lilies","orchids","chrysanthemums","babys-breath","others","greenery","garlands"],
-    flowers: ["roses","hydrangeas","peonies","lilies","orchids","chrysanthemums","babys-breath","others"],
+    flora: ["roses","hydrangeas","peonies","lilies","orchids","chrysanthemums","babys-breath","others","greenery","garlands","boutonnieres","bouquets"],
+    flowers: ["roses","hydrangeas","peonies","lilies","orchids","chrysanthemums","babys-breath","others","boutonnieres","bouquets"],
     greenery: ["greenery","garlands"],
     seasonal: ["halloween"]
   };
