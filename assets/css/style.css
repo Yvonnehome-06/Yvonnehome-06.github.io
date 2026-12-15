@@ -587,3 +587,25 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
 @media (max-width: 640px) {
   .hero-banner.hero-dark .hb-shade { background: linear-gradient(180deg, rgba(30,32,26,.6) 0%, rgba(30,32,26,.42) 60%, rgba(30,32,26,0) 100%); }
 }
+
+/* --- admin inline-edit mode（仅本机后台开启时出现，访客不可见） --- */
+.prod { position: relative; }
+.admin-ed {
+  position: absolute; top: 8px; right: 8px; z-index: 5;
+  background: rgba(34,32,28,.85); color: #fff; border: 0; border-radius: 99px;
+  padding: 5px 13px; font-size: 12px; cursor: pointer; font-family: inherit;
+  opacity: 0; transition: opacity .15s ease;
+}
+.prod:hover .admin-ed, .admin-ed:focus { opacity: 1; }
+.admin-ed:hover { background: #6B7A5E; }
+.admin-bar {
+  position: fixed; bottom: 18px; right: 18px; z-index: 60;
+  background: #22201C; color: #F7F4EE; border-radius: 99px;
+  padding: 11px 20px; font-size: 13px; display: flex; gap: 14px; align-items: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,.28);
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+.admin-bar-dot { width: 8px; height: 8px; border-radius: 50%; background: #9FC98E; box-shadow: 0 0 0 3px rgba(159,201,142,.25); }
+.admin-bar a { color: #9FC98E; text-decoration: none; font-weight: 600; }
+.admin-bar a:hover { text-decoration: underline; }
+.admin-bar button { background: none; border: 0; color: #8A8578; cursor: pointer; font-size: 14px; padding: 0; }

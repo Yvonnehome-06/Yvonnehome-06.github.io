@@ -63,7 +63,7 @@
     var count = item.count || 1;
     var extra = [item.heads, item.material].filter(Boolean).join(" · ");
     return '' +
-      '<div class="prod" data-card="' + i + '">' +
+      '<div class="prod" data-card="' + i + '" data-pid="' + esc(item.id || "") + '">' +
         '<div class="thumb">' +
           '<img data-src="' + esc(item.thumb) + '" alt="' + esc(item.name) + '" loading="lazy" />' +
           (count > 1 ? '<span class="style-count">' + count + ' colours</span>' : '') +
