@@ -379,6 +379,9 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
   }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 10px 0; width: 100%; }
+  /* 手机菜单展开：白底必须配深色字（覆盖首页 has-hero-nav 的白字规则） */
+  body.has-hero-nav .site-header .nav-links.open > li > a,
+  .site-header .nav-links.open > li > a { color: var(--c-body) !important; }
   .nav-toggle { display: block; }
   .nav-cta { display: none; }
   .grid-2, .grid-3, .grid-4, .prod-grid, .cat-grid, .post-grid, .footer-grid { grid-template-columns: 1fr; }
