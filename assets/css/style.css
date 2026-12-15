@@ -593,7 +593,7 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
 .admin-ed {
   position: absolute; top: 8px; right: 8px; z-index: 5;
   background: rgba(34,32,28,.85); color: #fff; border: 0; border-radius: 99px;
-  padding: 5px 13px; font-size: 12px; cursor: pointer; font-family: inherit;
+  padding: 5px 13px; font-size: 12px; cursor: pointer; font-family: inherit; text-decoration: none; white-space: nowrap;
   opacity: 0; transition: opacity .15s ease;
 }
 .prod:hover .admin-ed, .admin-ed:focus { opacity: 1; }
@@ -609,3 +609,5 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
 .admin-bar a { color: #9FC98E; text-decoration: none; font-weight: 600; }
 .admin-bar a:hover { text-decoration: underline; }
 .admin-bar button { background: none; border: 0; color: #8A8578; cursor: pointer; font-size: 14px; padding: 0; }
+
+.admin-bar-main { background: var(--c-olive, #6B7A5E); color: #fff !important; padding: 5px 12px; border-radius: 99px; }

@@ -31,6 +31,7 @@
     bar.innerHTML =
       '<span class="admin-bar-dot"></span>' +
       '<span>后台已连接 · 悬浮商品卡可编辑</span>' +
+      '<a class="admin-bar-main" href="' + ADMIN + '/" target="_blank" rel="noopener">⚙ 进入后台</a>' +
       '<a href="' + ADMIN + '/?new=1" target="_blank" rel="noopener">＋ 新增</a>' +
       '<button type="button" class="admin-bar-x" aria-label="隐藏">✕</button>';
     bar.querySelector(".admin-bar-x").addEventListener("click", function () {
@@ -45,17 +46,15 @@
     function decorate() {
       catalog.querySelectorAll(".prod[data-pid]").forEach(function (cardEl) {
         if (!cardEl.dataset.pid || cardEl.querySelector(".admin-ed")) return;
-        var b = document.createElement("button");
-        b.type = "button";
+        /* 用普通 <a> 链接，避免内置浏览器拦截 window.open；只阻止冒泡以免同时打开灯箱 */
+        var b = document.createElement("a");
         b.className = "admin-ed";
+        b.href = ADMIN + "/?edit=" + encodeURIComponent(cardEl.dataset.pid);
+        b.target = "_blank";
+        b.rel = "noopener";
         b.textContent = "✎ 编辑";
         b.title = "在后台编辑此商品";
-        /* 按钮自身的 listener 先于卡片冒泡 listener 执行，阻止冒泡避免同时打开灯箱 */
-        b.addEventListener("click", function (ev) {
-          ev.preventDefault();
-          ev.stopPropagation();
-          window.open(ADMIN + "/?edit=" + encodeURIComponent(cardEl.dataset.pid), "_blank");
-        });
+        b.addEventListener("click", function (ev) { ev.stopPropagation(); });
         cardEl.appendChild(b);
       });
     }
