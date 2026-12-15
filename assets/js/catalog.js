@@ -4,8 +4,10 @@
    on-site case panel). Filters, search and batched rendering preserved. */
 (function () {
   "use strict";
-  var DATA = (window.PRODUCT_AGG || []).concat(window.ACCESSORY_AGG || []);
-  var CATS = (window.PRODUCT_CATS || []).concat(window.ACCESSORY_CATS || []);
+  /* 后台发布的数据（admin-data.js）优先；未发布/加载失败时用打包数据兜底 */
+  var AC = window.ADMIN_CATALOG;
+  var DATA = AC ? AC.products : (window.PRODUCT_AGG || []).concat(window.ACCESSORY_AGG || []);
+  var CATS = AC ? AC.cats : (window.PRODUCT_CATS || []).concat(window.ACCESSORY_CATS || []);
   var PAGE = 60, shown = PAGE;
   var GROUP_CATS = {
     flora: ["roses","hydrangeas","peonies","lilies","orchids","chrysanthemums","babys-breath","others","greenery","garlands","boutonnieres","bouquets"],
@@ -14,6 +16,12 @@
     seasonal: ["halloween"]
   };
   var GROUP_NAMES = { flora:"Flowers & Greenery", flowers:"Artificial Flowers", greenery:"Artificial Greenery", seasonal:"Seasonal & Holiday" };
+  if (AC) {
+    var adminSlugs = [];
+    var seen = {};
+    CATS.forEach(function (c) { if (!seen[c.slug]) { seen[c.slug] = 1; if (GROUP_CATS.flora.indexOf(c.slug) < 0 && GROUP_CATS.greenery.indexOf(c.slug) < 0) adminSlugs.push(c.slug); } });
+    if (adminSlugs.length) { GROUP_CATS.decor = adminSlugs; GROUP_NAMES.decor = "Wedding Decor & Accents"; }
+  }
   var HOLIDAYS = { valentine:["valentine","情人"], christmas:["christmas","圣诞"] };
 
   /* --- colour family engine — shared source: assets/js/colour-map.js --- */
@@ -53,6 +61,7 @@
 
   function card(item, i) {
     var count = item.count || 1;
+    var extra = [item.heads, item.material].filter(Boolean).join(" · ");
     return '' +
       '<div class="prod" data-card="' + i + '">' +
         '<div class="thumb">' +
@@ -62,7 +71,7 @@
         '<div class="body">' +
           '<h3>' + esc(item.name) + '</h3>' +
           '<p class="meta">' + esc(item.catCn) + (count > 1 ? ' · ' + count + ' options' : '') + '</p>' +
-          '<div class="tags"><span class="tag">' + esc(item.base) + '</span></div>' +
+          '<div class="tags"><span class="tag">' + esc(item.base) + '</span>' + (extra ? '<span class="tag">' + esc(extra) + '</span>' : '') + '</div>' +
         '</div>' +
       '</div>';
   }
