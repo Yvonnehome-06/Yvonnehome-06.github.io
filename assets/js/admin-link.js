@@ -20,7 +20,12 @@
     } catch (e) { return Promise.resolve(false); }
   }
 
-  ping().then(function (ok) { if (ok) enable(); });
+  /* 浏览器禁止公网 HTTPS 页面探测 localhost，所以主入口用 ?admin=1 显式开启；
+     保留 ping 作为本地 http 调试环境的自动兜底。 */
+  try {
+    if (new URLSearchParams(location.search).get("admin") === "1") enable();
+    else ping().then(function (ok) { if (ok) enable(); });
+  } catch (e) { ping().then(function (ok) { if (ok) enable(); }); }
 
   function enable() {
     document.body.classList.add("admin-live");
