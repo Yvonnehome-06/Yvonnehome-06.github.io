@@ -7,7 +7,7 @@
 
   /* ============================ CONFIG — edit here ============================ */
   var CONFIG = {
-    WEBSITE_ID: '',                       // ← 注册 Umami 后把 Website ID 填进引号里
+    WEBSITE_ID: 'f95665c5-9094-4e27-adcb-f3056607099f', // Evonne Flora Co. — Umami website id
     UMAMI_SCRIPT: 'https://cloud.umami.is/script.js',
     WA_NUMBER: '8618707746742'            // 与页脚一致：+86 187 0774 6742
   };
