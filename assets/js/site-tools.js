@@ -281,6 +281,13 @@
 
   /* ============================ WhatsApp + lang dock ======================== */
   var LANG_LABEL = { en: 'EN', zh: '中', fr: 'FR', es: 'ES' };
+  var LANG_TITLE = { en: 'Select your language', zh: '选择语言', fr: 'Choisissez votre langue', es: 'Seleccione su idioma' };
+  var LANG_SUB = {
+    en: 'Choose how this website is displayed to you.',
+    zh: '选择网站的显示语言。',
+    fr: 'Choisissez la langue d’affichage de ce site.',
+    es: 'Elija el idioma de visualización de este sitio.'
+  };
   var WA_PRE = {
     en: "Hello Evonne Flora Co., I'd like to ask about your artificial flowers and greenery.",
     zh: "你好 Evonne Flora Co.，我想咨询你们的人造花与绿植。",
@@ -288,6 +295,7 @@
     es: "Hola Evonne Flora Co., me gustaría consultar sobre sus flores artificiales."
   };
   var dockEl = null;
+  var langModal = null;
   function waHref() {
     return 'https://wa.me/' + CONFIG.WA_NUMBER + '?text=' + encodeURIComponent(WA_PRE[lang] || WA_PRE.en);
   }
@@ -297,38 +305,80 @@
     if (lab) lab.textContent = LANG_LABEL[lang];
     var wa = dockEl.querySelector('.ev-wa');
     if (wa) wa.setAttribute('href', waHref());
-    dockEl.querySelectorAll('.ev-lang-opt').forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    if (langModal) {
+      langModal.querySelectorAll('.ev-lang-opt').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      });
+      var t = langModal.querySelector('.ev-lang-modal-title');
+      if (t) t.textContent = LANG_TITLE[lang] || LANG_TITLE.en;
+      var s = langModal.querySelector('.ev-lang-modal-sub');
+      if (s) s.textContent = LANG_SUB[lang] || LANG_SUB.en;
+      // close button label stays localised
+      var c = langModal.querySelector('.ev-lang-modal-close');
+      if (c) c.textContent = lang === 'zh' ? '关闭' : (lang === 'fr' ? 'Fermer' : (lang === 'es' ? 'Cerrar' : 'Close'));
+    }
+  }
+  function buildLangModal() {
+    langModal = document.createElement('div');
+    langModal.className = 'ev-lang-modal';
+    langModal.setAttribute('data-no-i18n', '');
+    langModal.style.display = 'none';
+    var opts = [['en', 'English', 'EN'], ['zh', '中文', '中'], ['fr', 'Français', 'FR'], ['es', 'Español', 'ES']].map(function (o) {
+      return '<button type="button" class="ev-lang-opt" data-lang="' + o[0] + '">' +
+        '<span class="ev-lang-flag">' + o[2] + '</span>' +
+        '<span class="ev-lang-name">' + o[1] + '</span>' +
+        '<span class="ev-lang-check">✓</span>' +
+      '</button>';
+    }).join('');
+    langModal.innerHTML =
+      '<div class="ev-lang-modal-card" role="dialog" aria-modal="true" aria-label="Language">' +
+        '<button type="button" class="ev-lang-modal-close" aria-label="Close">✕</button>' +
+        '<div class="ev-lang-modal-eyebrow">Evonne Flora Co.</div>' +
+        '<div class="ev-lang-modal-title">Select your language</div>' +
+        '<div class="ev-lang-modal-sub">Choose how this website is displayed to you.</div>' +
+        '<div class="ev-lang-modal-opts">' + opts + '</div>' +
+      '</div>';
+    document.body.appendChild(langModal);
+    // backdrop click to close
+    langModal.addEventListener('click', function (e) {
+      if (e.target === langModal) langModal.style.display = 'none';
+    });
+    langModal.querySelector('.ev-lang-modal-close').addEventListener('click', function () {
+      langModal.style.display = 'none';
+    });
+    langModal.querySelectorAll('.ev-lang-opt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        setLang(b.getAttribute('data-lang'));
+        langModal.style.display = 'none';
+        try { document.dispatchEvent(new CustomEvent('evlangchange', { detail: { lang: b.getAttribute('data-lang') } })); } catch (e) {}
+      });
     });
   }
   function buildDock() {
     dockEl = document.createElement('div');
     dockEl.className = 'ev-dock';
     dockEl.setAttribute('data-no-i18n', '');
-    var opts = [['en', 'English'], ['zh', '中文'], ['fr', 'Français'], ['es', 'Español']].map(function (o) {
-      return '<button type="button" class="ev-lang-opt" data-lang="' + o[0] + '">' + o[1] + '</button>';
-    }).join('');
     dockEl.innerHTML =
-      '<div class="ev-lang-wrap">' +
-        '<div class="ev-lang-menu">' + opts + '</div>' +
-        '<button type="button" class="ev-lang-btn" aria-label="Change language"><span class="ev-lang-current">EN</span> ▾</button>' +
-      '</div>' +
+      '<button type="button" class="ev-lang-btn" aria-label="Change language" title="Change language">' +
+        '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#6B7A5E" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" fill="none" stroke="#6B7A5E" stroke-width="1.4"/></svg>' +
+        '<span class="ev-lang-current">EN</span>' +
+      '</button>' +
       '<a class="ev-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">' +
         '<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16.04 3C8.83 3 3 8.82 3 16.02c0 2.3.6 4.55 1.75 6.52L3 29l6.6-1.72A12.9 12.9 0 0 0 16.04 29C23.25 29 29 23.18 29 16.02 29 8.82 23.25 3 16.04 3zm0 23.4c-2.1 0-4.16-.57-5.96-1.64l-.43-.26-3.9 1.02 1.04-3.8-.28-.44A10.7 10.7 0 0 1 5.2 16.02C5.2 9.96 9.98 5.2 16.04 5.2s10.84 4.76 10.84 10.82S22.1 26.4 16.04 26.4zm5.94-8.1c-.33-.17-1.94-.96-2.24-1.07-.3-.11-.51-.17-.73.17-.22.33-.83 1.07-1.02 1.29-.19.22-.38.25-.71.08-.33-.17-1.39-.51-2.65-1.63-.98-.88-1.64-1.96-1.83-2.29-.19-.33-.02-.5.14-.67.15-.15.33-.38.5-.58.17-.19.22-.33.33-.55.11-.22.06-.42-.03-.58-.08-.17-.73-1.75-1-2.39-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.58.08-.89.42-.3.33-1.14 1.12-1.14 2.72s1.17 3.15 1.33 3.37c.17.22 2.3 3.5 5.57 4.92.78.33 1.38.53 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.94-.79 2.22-1.56.27-.77.27-1.43.19-1.56-.08-.14-.3-.22-.63-.39z"/></svg>' +
       '</a>' +
       '<button type="button" class="ev-privacy" aria-label="Privacy settings" title="Privacy settings">⚙</button>';
     document.body.appendChild(dockEl);
 
+    buildLangModal();
     var langBtn = dockEl.querySelector('.ev-lang-btn');
-    var langMenu = dockEl.querySelector('.ev-lang-menu');
-    langBtn.addEventListener('click', function (e) { e.stopPropagation(); langMenu.classList.toggle('open'); });
-    document.addEventListener('click', function () { langMenu.classList.remove('open'); });
-    dockEl.querySelectorAll('.ev-lang-opt').forEach(function (b) {
-      b.addEventListener('click', function (e) {
-        e.stopPropagation();
-        setLang(b.getAttribute('data-lang'));
-        langMenu.classList.remove('open');
-      });
+    langBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      langModal.style.display = 'flex';
+      track('lang_modal_open', {});
+    });
+    // ESC to close
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && langModal && langModal.style.display === 'flex') langModal.style.display = 'none';
     });
     dockEl.querySelector('.ev-wa').addEventListener('click', function () { track('whatsapp_click', {}); });
     dockEl.querySelector('.ev-privacy').addEventListener('click', function (e) {
@@ -371,18 +421,35 @@
       '.ev-wa{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#25D366;' +
         'box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .2s;}' +
       '.ev-wa:hover{transform:scale(1.06);}' +
-      '.ev-lang-wrap{position:relative;}' +
-      '.ev-lang-btn{cursor:pointer;background:#F7F4EE;color:#22201C;border:1px solid #E3DCCB;border-radius:999px;' +
-        'padding:8px 12px;font:inherit;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);}' +
-      '.ev-lang-menu{position:absolute;right:0;bottom:44px;display:none;flex-direction:column;min-width:120px;' +
-        'background:#F7F4EE;border:1px solid #E3DCCB;border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.16);}' +
-      '.ev-lang-menu.open{display:flex;}' +
-      '.ev-lang-opt{cursor:pointer;background:transparent;border:0;text-align:left;padding:10px 14px;font:inherit;font-size:13px;color:#22201C;}' +
-      '.ev-lang-opt:hover{background:#efe9dc;}' +
-      '.ev-lang-opt.active{font-weight:700;color:#6B7A5E;}' +
+      '.ev-lang-btn{cursor:pointer;display:flex;align-items:center;gap:7px;background:#F7F4EE;color:#22201C;border:1px solid #E3DCCB;border-radius:999px;' +
+        'padding:10px 15px;font:inherit;font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .2s;}' +
+      '.ev-lang-btn:hover{transform:scale(1.05);}' +
+      '.ev-lang-modal{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;padding:20px;' +
+        'background:rgba(34,32,28,.55);backdrop-filter:blur(3px);}' +
+      '.ev-lang-modal-card{position:relative;width:min(420px,100%);background:#F7F4EE;border:1px solid #E3DCCB;border-radius:14px;' +
+        'padding:34px 32px 28px;box-shadow:0 20px 60px rgba(0,0,0,.28);font:14px/1.5 Inter,system-ui,Arial,sans-serif;color:#22201C;' +
+        'transform:translateY(0);animation:evIn .22s ease;}' +
+      '@keyframes evIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}' +
+      '.ev-lang-modal-close{position:absolute;top:14px;right:16px;cursor:pointer;background:transparent;border:0;' +
+        'font-size:17px;color:#6b675e;line-height:1;}' +
+      '.ev-lang-modal-eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6B7A5E;margin-bottom:8px;}' +
+      '.ev-lang-modal-title{font-family:"Playfair Display",Georgia,serif;font-size:27px;line-height:1.15;margin:0 0 6px;color:#22201C;}' +
+      '.ev-lang-modal-sub{font-size:13px;color:#6b675e;margin:0 0 22px;}' +
+      '.ev-lang-modal-opts{display:flex;flex-direction:column;gap:10px;}' +
+      '.ev-lang-opt{cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;padding:13px 15px;text-align:left;' +
+        'background:#fff;border:1px solid #E3DCCB;border-radius:9px;font:inherit;font-size:15px;color:#22201C;transition:border-color .15s,background .15s;}' +
+      '.ev-lang-opt:hover{border-color:#6B7A5E;background:#faf8f3;}' +
+      '.ev-lang-opt.active{border-color:#6B7A5E;background:#eef1e9;}' +
+      '.ev-lang-flag{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;' +
+        'border-radius:50%;background:#6B7A5E;color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em;}' +
+      '.ev-lang-opt.active .ev-lang-flag{background:#22201C;}' +
+      '.ev-lang-name{flex:1;font-weight:500;}' +
+      '.ev-lang-check{color:#6B7A5E;font-size:16px;opacity:0;}' +
+      '.ev-lang-opt.active .ev-lang-check{opacity:1;}' +
       '.ev-privacy{cursor:pointer;width:30px;height:30px;border-radius:50%;border:1px solid #E3DCCB;background:#F7F4EE;' +
         'color:#6b675e;font-size:14px;box-shadow:0 3px 10px rgba(0,0,0,.1);}' +
-      '@media(max-width:640px){.ev-consent{padding:12px 16px;gap:10px;}.ev-dock{right:14px;bottom:14px;}.ev-wa{width:50px;height:50px;}}';
+      '@media(max-width:640px){.ev-consent{padding:12px 16px;gap:10px;}.ev-dock{right:14px;bottom:14px;}.ev-wa{width:50px;height:50px;}' +
+        '.ev-lang-btn{padding:9px 12px;}.ev-lang-modal-card{padding:30px 22px 22px;}.ev-lang-modal-title{font-size:24px;}}';
     var st = document.createElement('style');
     st.setAttribute('data-no-i18n', '');
     st.appendChild(document.createTextNode(css));
