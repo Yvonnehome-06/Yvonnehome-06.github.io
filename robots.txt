@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yvonnehome-06.github.io/sitemap.xml
+Sitemap: https://evonneflora.com/sitemap.xml
