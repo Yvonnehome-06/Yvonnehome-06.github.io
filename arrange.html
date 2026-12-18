@@ -66,6 +66,8 @@
     .flower-chip .add{position:absolute;right:3px;bottom:3px;width:17px;height:17px;border-radius:50%;background:var(--c-accent);color:#fff;font-size:12px;line-height:17px;text-align:center;opacity:0;transition:.15s;}
     .flower-chip:hover .add{opacity:1;}
     .palette-tip{font-size:11px;color:var(--c-muted);padding:0 12px 12px;line-height:1.5;}
+    .view-tag{position:absolute;left:4px;top:4px;font-size:9px;padding:2px 6px;border-radius:8px;background:rgba(34,32,28,.72);color:#fff;letter-spacing:.03em;}
+    .view-tabs{display:flex;gap:6px;padding:0 12px 8px;}
 
     .canvas-panel .panel-hd{flex-wrap:wrap;gap:8px;}
     .canvas-tools{display:flex;flex-wrap:wrap;gap:6px;}
@@ -171,6 +173,7 @@
         <div class="panel">
           <div class="panel-hd"><h3>Flowers</h3><span class="hint" id="flowerCount">—</span></div>
           <div class="cat-tabs" id="catTabs"></div>
+          <div class="view-tabs" id="viewTabs"></div>
           <div class="flower-grid" id="flowerGrid"></div>
           <div class="palette-tip">Click a flower to add it, or drag it onto the canvas. Every flower is a real style from our collection.</div>
         </div>
@@ -302,9 +305,25 @@
     var grid=document.getElementById('flowerGrid'), tabs=document.getElementById('catTabs');
     var floatCtl=document.getElementById('floatCtl'), sizeRange=document.getElementById('sizeRange'), rotRange=document.getElementById('rotRange');
     var toastEl=document.getElementById('toast');
-    var items=[], zTop=10, selected=null, activeCat='all', uid=0, toastTimer;
+    var items=[], zTop=10, selected=null, activeCat='all', activeView='all', uid=0, toastTimer;
 
     document.getElementById('flowerCount').textContent = F.length + ' flowers';
+
+    /* 机位筛选（波比 12-18：花材图有俯拍/平视之分，俯拍团簇插进平视花瓶会不自然） */
+    (function(){
+      var views=[['all','All views'],['eye','Eye-level'],['top','Top view']];
+      views.forEach(function(v,i){
+        var b=document.createElement('button');
+        b.className='cat-tab'+(i===0?' active':''); b.dataset.view=v[0];
+        b.textContent=v[1]; b.title = v[0]==='top' ? 'Blooms photographed from above — best used as loose crowns above the vase' : (v[0]==='eye' ? 'Photographed from the side — drops into a vase naturally' : '');
+        b.addEventListener('click',function(){
+          activeView=v[0];
+          document.querySelectorAll('[data-view]').forEach(function(x){x.classList.toggle('active',x.dataset.view===v[0]);});
+          renderPalette();
+        });
+        document.getElementById('viewTabs').appendChild(b);
+      });
+    })();
 
     // 分类 tab
     var cats=['all'].concat(Object.keys(CATS).filter(function(c){return F.some(function(f){return f.cat===c;});}));
@@ -321,12 +340,16 @@
     });
 
     function renderPalette(){
-      var list = activeCat==='all' ? F : F.filter(function(f){return f.cat===activeCat;});
+      var list = F;
+      if(activeCat!=='all') list = list.filter(function(f){return f.cat===activeCat;});
+      if(activeView!=='all') list = list.filter(function(f){return (f.view||'eye')===activeView;});
       grid.innerHTML='';
       list.forEach(function(f){
         var el=document.createElement('div'); el.className='flower-chip'; el.draggable=true;
-        el.title=f.name;
-        el.innerHTML='<img src="'+f.img+'" alt="'+f.name+'" loading="lazy" draggable="false" /><span class="add">+</span>';
+        el.title=f.name + (f.view==='top' ? ' — top view' : '');
+        el.innerHTML='<img src="'+f.img+'" alt="'+f.name+'" loading="lazy" draggable="false" />'
+          + (f.view==='top' ? '<span class="view-tag">TOP</span>' : '')
+          + '<span class="add">+</span>';
         el.addEventListener('click',function(){ addFlower(f); });
         el.addEventListener('dragstart',function(e){
           try{e.dataTransfer.setData('text/plain',f.id);e.dataTransfer.effectAllowed='copy';}catch(err){}

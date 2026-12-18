@@ -12,7 +12,8 @@ window.ARRANGE_FLOWERS = [
   "cat": "roses",
   "name": "9-Head Diamond Rose Bunch - Dark Pink",
   "cn": "9头把束钻石玫-深粉",
-  "img": "assets/img/arrange/f004.png"
+  "img": "assets/img/arrange/f004.png",
+  "view": "top"
  },
  {
   "id": "f005",
@@ -40,7 +41,8 @@ window.ARRANGE_FLOWERS = [
   "cat": "peonies",
   "name": "Chinese-Style Peony - White",
   "cn": "国潮牡丹-白",
-  "img": "assets/img/arrange/f008.png"
+  "img": "assets/img/arrange/f008.png",
+  "view": "top"
  },
  {
   "id": "f009",
@@ -54,21 +56,24 @@ window.ARRANGE_FLOWERS = [
   "cat": "peonies",
   "name": "5-Head Peony - Purple",
   "cn": "5头牡丹-紫",
-  "img": "assets/img/arrange/f010.png"
+  "img": "assets/img/arrange/f010.png",
+  "view": "top"
  },
  {
   "id": "f011",
   "cat": "peonies",
   "name": "6-Head Peony - Coffee",
   "cn": "6头牡丹-咖色",
-  "img": "assets/img/arrange/f011.png"
+  "img": "assets/img/arrange/f011.png",
+  "view": "top"
  },
  {
   "id": "f012",
   "cat": "peonies",
   "name": "6-Head Peony - Red",
   "cn": "6头牡丹-红",
-  "img": "assets/img/arrange/f012.png"
+  "img": "assets/img/arrange/f012.png",
+  "view": "top"
  },
  {
   "id": "f013",
