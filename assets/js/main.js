@@ -13,6 +13,13 @@ var SOCIAL_LINKS = [
     icon: "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" }
 ];
 
+/* Company address — 一处配置，注入所有页面页脚（波比 2026-12-18 提供）。
+   中文原文：广东省佛山市禅城区石湾镇街道跃进路148号厂内第13幢首层2室102单元 */
+var COMPANY_ADDRESS = {
+  en: "Unit 102, Room 2, 1/F, Building 13, No. 148 Yuejin Road, Shiwan, Chancheng District, Foshan, Guangdong, P.R. China",
+  cn: "广东省佛山市禅城区石湾镇街道跃进路148号厂内第13幢首层2室102单元"
+};
+
 /* Mega menu — hover 展开详细分类。一处配置，注入到所有页面的导航。
    href 均为站内现成深链（?group= / ?q= / #slug / ?scene= / ?color=）。 */
 /* Colour Family — 色系选项（对齐 Ling 的 COLOR FAMILY 面板）
@@ -161,6 +168,12 @@ document.addEventListener("DOMContentLoaded", function () {
   // Footer social icons — 从 SOCIAL_LINKS 一处配置渲染到所有页面
   var social = document.querySelector(".footer-social");
   if (social) {
+    // Company address — 一处配置渲染到所有页面页脚（波比 2026-12-18 提供）
+    var addr = document.createElement("p");
+    addr.className = "footer-address";
+    addr.innerHTML = '<span class="addr-label">Address</span><span>' + COMPANY_ADDRESS.en + '</span>';
+    social.parentNode.insertBefore(addr, social);
+
     social.innerHTML = SOCIAL_LINKS.map(function (s) {
       return '<a class="social-link" href="' + s.url + '" target="_blank" rel="noopener noreferrer" aria-label="' + s.name + '" title="' + s.name + '">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + s.icon + '"></path></svg></a>';

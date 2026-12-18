@@ -335,6 +335,8 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
 .founder-avatar { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(145deg, #9AA88A, #5F6B54); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Great Vibes', cursive; font-size: 42px; margin-bottom: 12px; border: 3px solid rgba(255,255,255,.28); box-shadow: 0 6px 18px rgba(0,0,0,.18); } /* 创始人照片位备用样式（页脚暂未启用） */
 .founder-name { font-size: 14px; color: #EFEDE3; }
 .founder-name span { display: block; font-size: 12px; color: #A9A596; margin-top: 3px; letter-spacing: .04em; }
+.footer-address { font-size: 13px; line-height: 1.65; color: #A9A596; margin: 0 0 4px; max-width: 34ch; }
+.footer-address .addr-label { display: block; color: #EFEDE3; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 3px; }
 .footer-social { display: flex; gap: 10px; margin-top: 16px; }
 .site-footer .social-link { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.24); border-radius: 50%; color: #D6D0C0; transition: color .2s, border-color .2s, background .2s, transform .2s; }
 .site-footer .social-link:hover { color: #fff; border-color: #9AA88A; background: rgba(154,168,138,.18); transform: translateY(-2px); }
