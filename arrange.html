@@ -292,11 +292,11 @@
     /* 容器 = 网站真实花瓶产品（波比 2026-12-18：用网站已有花瓶产品作插花容器）。
        图片为商品图 AI 抠图的透明底版本；url 为站内产品深链。 */
     var VASE_PRODUCTS = {
-      'vase-209':  { name: 'Art Vase',                  img: 'assets/img/arrange-vases/vase-209.png',   url: 'products.html?q=Art Vase' },
-      'vase-215':  { name: 'Pleated Vase',              img: 'assets/img/arrange-vases/vase-215.png',   url: 'products.html?q=Vase' },
-      'vase-216':  { name: 'Column Pleated Vase',       img: 'assets/img/arrange-vases/vase-216.png',   url: 'products.html?q=Vase' },
-      'trumpet-set':{ name: 'Silver Trumpet Vase',  img: 'assets/img/arrange-vases/trumpet-set.png', url: 'products.html?q=Trumpet Vase' },
-      'roman-pot': { name: 'Roman Column Flower Pot',   img: 'assets/img/arrange-vases/roman-pot.png',  url: 'products.html?q=Roman Column Flower Pot' }
+      'vase-209':  { name: 'Art Vase',                  img: 'assets/img/arrange-vases/vase-209.png',   url: 'products.html?q=Art Vase', mouth: 22 },
+      'vase-215':  { name: 'Pleated Vase',              img: 'assets/img/arrange-vases/vase-215.png',   url: 'products.html?q=Vase', mouth: 26 },
+      'vase-216':  { name: 'Column Pleated Vase',       img: 'assets/img/arrange-vases/vase-216.png',   url: 'products.html?q=Vase', mouth: 24 },
+      'trumpet-set':{ name: 'Silver Trumpet Vase',  img: 'assets/img/arrange-vases/trumpet-set.png', url: 'products.html?q=Trumpet Vase', mouth: 18 },
+      'roman-pot': { name: 'Roman Column Flower Pot',   img: 'assets/img/arrange-vases/roman-pot.png',  url: 'products.html?q=Roman Column Flower Pot', mouth: 20 }
     };
     var stage=document.getElementById('stage'), hint=document.getElementById('stageHint');
     var grid=document.getElementById('flowerGrid'), tabs=document.getElementById('catTabs');
@@ -428,7 +428,7 @@
     var VASE_KEY='evVases';
     var vaseBack=document.getElementById('vaseBack'), vaseFront=document.getElementById('vaseFront');
     var vaseCtl=document.getElementById('vaseCtl'), vaseSizeRange=document.getElementById('vaseSizeRange');
-    var vaseState={src:'',vname:'',vurl:'',x:0,y:0,h:300,cover:false,dragging:false,sx:0,sy:0,ox:0,oy:0};
+    var vaseState={src:'',vname:'',vurl:'',x:0,y:0,h:300,mouth:25,cover:false,dragging:false,sx:0,sy:0,ox:0,oy:0};
     var uploadBtn=document.getElementById('vaseUploadBtn');
     var coverBtn=document.getElementById('vaseCoverBtn');
 
@@ -440,7 +440,7 @@
       clearVesselActive();
       var btn=document.querySelector('.vessel-btn[data-vprod="'+key+'"]');
       if(btn)btn.classList.add('active');
-      placeVaseImage(p.img,p.name,p.url);
+      placeVaseImage(p.img,p.name,p.url,p.mouth);
       vaseCtl.classList.add('show');
     }
     document.querySelectorAll('.vessel-btn[data-vprod]').forEach(function(b){
@@ -464,11 +464,16 @@
         el.style.height=vaseState.h+'px';
         el.style.transform='translate(-50%,-50%)';
       });
+      // 前层只保留瓶口区域（波比 12-18：盖茎只盖面向自己的瓶口，别把瓶身旁边伸过来的花也盖掉）
+      var m=(typeof vaseState.mouth==='number')?vaseState.mouth:25;
+      vaseFront.style.clipPath='inset(0 0 '+(100-m)+'% 0)';
+      vaseFront.style.webkitClipPath='inset(0 0 '+(100-m)+'% 0)';
     }
-    function placeVaseImage(dataUrl,name,url){
+    function placeVaseImage(dataUrl,name,url,mouth){
       select(null);
       stage.classList.add('vessel-on');
       vaseState.src=dataUrl; vaseState.vname=name||''; vaseState.vurl=url||'';
+      vaseState.mouth=(typeof mouth==='number')?mouth:25;
       var link=document.getElementById('vaseLink');
       if(link){ if(vaseState.vurl){link.href=vaseState.vurl;link.style.display='inline-block';} else {link.style.display='none';} }
       // 默认 45% 画布高，底部对齐（波比 12-18：还是过大）
@@ -526,7 +531,7 @@
       vaseState.cover=!vaseState.cover;
       vaseFront.style.display=vaseState.cover?'block':'none';
       this.textContent=vaseState.cover?'Covering stems ✓':'Cover stems';
-      toast(vaseState.cover?'Front half now covers flower stems':'Vase behind flowers');
+      toast(vaseState.cover?'Stems now tucked behind the vase mouth':'Vase behind flowers');
     });
     document.getElementById('vaseRemoveBtn').addEventListener('click',function(){
       hideCustomVase(); clearVesselActive();
