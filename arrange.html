@@ -215,7 +215,7 @@
               <button id="delBtn">Remove</button>
             </div>
             <div class="float-ctl" id="vaseCtl" style="bottom:64px;">
-              <label>Size <input type="range" id="vaseSizeRange" min="40" max="260" value="100" /></label>
+              <label>Size <input type="range" id="vaseSizeRange" min="40" max="160" value="100" /></label>
               <button id="vaseCoverBtn">Cover stems</button>
               <a id="vaseLink" href="#" target="_blank" rel="noopener" style="display:none;text-decoration:none;">View product ↗</a>
               <button id="vaseSaveBtn">Save to My vases</button>
@@ -408,7 +408,13 @@
       selected.z=minZ-1; selected.el.style.zIndex=selected.z;
     });
     document.getElementById('delBtn').addEventListener('click',function(){if(selected)removeItem(selected);});
-    stage.addEventListener('pointerdown',function(e){if(e.target===stage||e.target===hint)select(null);});
+    stage.addEventListener('pointerdown',function(e){
+      if(e.target===stage||e.target===hint){
+        select(null);
+        vaseBack.classList.remove('sel');
+        vaseCtl.classList.remove('show');
+      }
+    });
 
     stage.addEventListener('dragover',function(e){e.preventDefault();e.dataTransfer.dropEffect='copy';});
     stage.addEventListener('drop',function(e){
@@ -465,9 +471,10 @@
       vaseState.src=dataUrl; vaseState.vname=name||''; vaseState.vurl=url||'';
       var link=document.getElementById('vaseLink');
       if(link){ if(vaseState.vurl){link.href=vaseState.vurl;link.style.display='inline-block';} else {link.style.display='none';} }
-      // 按高度定尺寸：高瘦瓶/矮胖瓶都不会溢出画布（波比 12-18 纠正）
-      vaseState.h=Math.round(stage.clientHeight*0.62);
-      vaseState.x=stage.clientWidth/2; vaseState.y=stage.clientHeight*0.66;
+      // 默认 45% 画布高，底部对齐（波比 12-18：还是过大）
+      vaseState.h=Math.round(stage.clientHeight*0.45);
+      vaseState.x=stage.clientWidth/2;
+      vaseState.y=Math.round(stage.clientHeight - vaseState.h/2 - 14);
       vaseState.cover=false;
       vaseBack.src=dataUrl; vaseFront.src=dataUrl;
       vaseBack.style.display='block';
@@ -488,6 +495,9 @@
     function bindVaseDrag(el){
       el.addEventListener('pointerdown',function(e){
         e.preventDefault(); e.stopPropagation();
+        select(null); el.classList.add('sel');
+        vaseCtl.classList.add('show');
+        vaseSizeRange.value=Math.round(vaseState.h/(stage.clientHeight*0.45)*100);
         vaseState.dragging=true;
         vaseState.sx=e.clientX; vaseState.sy=e.clientY;
         vaseState.ox=vaseState.x; vaseState.oy=vaseState.y;
@@ -507,7 +517,7 @@
     bindVaseDrag(vaseBack);
 
     vaseSizeRange.addEventListener('input',function(){
-      var base=Math.round(stage.clientHeight*0.62);
+      var base=Math.round(stage.clientHeight*0.45);
       vaseState.h=Math.round(base*(parseInt(this.value,10)/100));
       drawVase();
     });
