@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Arrangement Studio — DIY Faux Flower Styling | Evonne Flora Co.</title>
-  <meta name="description" content="A free online styling tool for florists and event decorators. Drag lifelike faux flowers onto a canvas, preview a wedding arrangement, and turn your design into a quote request in one click." />
+  <meta name="description" content="A free online styling tool for florists and event decorators. Drag lifelike faux flowers onto a canvas, upload your own vase or stand photo, lock layers, and turn your design into a quote request in one click." />
   <link rel="canonical" href="https://evonneflora.com/arrange.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:title" content="Arrangement Studio | Evonne Flora Co." />
@@ -32,6 +32,8 @@
       {"@type":"Question","name":"Is the Arrangement Studio free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is a free styling tool for florists, wedding planners and event decorators. Drag flowers onto the canvas, try colour combinations, and send us the finished design for a quote."}},
       {"@type":"Question","name":"Can I order the exact flowers I use in my design?","acceptedAnswer":{"@type":"Answer","text":"Yes. When you finish, click Get a quote for this design. The tool lists every flower you used and opens our inquiry form with the list filled in, so we can confirm availability, colours and volume."}},
       {"@type":"Question","name":"Are the flowers real or faux?","acceptedAnswer":{"@type":"Answer","text":"All flowers in the studio are lifelike faux flowers, selected for weddings and events. They do not wilt, and can be kept or reused after the event."}},
+      {"@type":"Question","name":"Can I use a photo of my own vase or stand in the Arrangement Studio?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click the plus button under Container to upload a photo of your own vase, stand or backdrop. A plain background is removed automatically so you can style flowers in your own pieces, and a Cover stems option tucks stems behind the front of the vase. Saved vases stay in this browser only."}},
+      {"@type":"Question","name":"Can I lock flowers in the Arrangement Studio?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select a flower and click the lock icon to freeze it in place while you arrange the rest, then unlock it any time."}},
       {"@type":"Question","name":"Can you match a specific colour palette?","acceptedAnswer":{"@type":"Answer","text":"Send us a swatch, Pantone reference or inspiration photo with your design. We will select the closest match from our range and confirm it with a sample before a bulk order."}}
     ]
   }
@@ -74,6 +76,26 @@
     .vessel-btn{width:34px;height:34px;border:1px solid var(--c-line);border-radius:8px;background:var(--c-bg);cursor:pointer;padding:3px;display:flex;align-items:center;justify-content:center;}
     .vessel-btn.active{border-color:var(--c-accent);background:var(--c-accent-soft);}
     .vessel-btn svg{width:100%;height:100%;}
+    .vessel-btn.upload{border-style:dashed;color:var(--c-accent);font-size:16px;line-height:1;}
+    .vase-lib-btn{border:1px solid var(--c-line);background:#fff;color:var(--c-body);font-size:11px;padding:6px 10px;border-radius:8px;cursor:pointer;}
+    .vase-lib-btn:hover{border-color:var(--c-accent);color:var(--c-accent);}
+    .vessel-bar{position:relative;}
+    .vase-lib{position:absolute;top:46px;left:14px;z-index:1200;background:#fff;border:1px solid var(--c-line);border-radius:12px;box-shadow:var(--shadow-sm);padding:12px;width:300px;display:none;}
+    .vase-lib.show{display:block;}
+    .vase-lib h4{font-family:var(--font-serif);font-size:14px;margin:0 0 8px;}
+    .vase-lib .lib-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+    .vase-lib .lib-item{position:relative;aspect-ratio:1;border:1px solid var(--c-line-soft);border-radius:8px;background:var(--c-bg);cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+    .vase-lib .lib-item img{width:92%;height:92%;object-fit:contain;}
+    .vase-lib .lib-item .x{position:absolute;top:1px;right:2px;font-size:12px;color:#b4553f;line-height:1;}
+    .vase-lib .lib-note{font-size:11px;color:var(--c-muted);line-height:1.5;margin-top:8px;}
+    .vase-photo{position:absolute;transform-origin:center center;user-select:none;-webkit-user-select:none;touch-action:none;}
+    .vase-photo.back{z-index:1;cursor:grab;}
+    .vase-photo.front{z-index:997;pointer-events:none;}
+    .vase-photo.sel{outline:2px dashed var(--c-accent);outline-offset:3px;}
+    .placed .lock{position:absolute;top:-9px;left:-9px;width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid var(--c-line);color:var(--c-muted);font-size:12px;line-height:20px;text-align:center;cursor:pointer;display:none;box-shadow:0 2px 6px rgba(0,0,0,.14);}
+    .placed.selected .lock,.placed.locked .lock{display:block;}
+    .placed.locked .lock{background:var(--c-accent);color:#fff;border-color:var(--c-accent);}
+    .placed.locked{cursor:not-allowed;outline:1px solid var(--c-accent);outline-offset:3px;}
     .stage{position:relative;height:560px;background:radial-gradient(circle at 50% 40%,#fffdf8 0%,var(--c-bg) 78%);overflow:hidden;touch-action:none;}
     @media(max-width:820px){.stage{height:460px;}}
     .stage.vessel-on{background:linear-gradient(180deg,#fbf8f1 0%,#efe9dd 100%);}
@@ -167,6 +189,14 @@
             <button class="vessel-btn" data-vessel="v1" title="Tall vase"><svg viewBox="0 0 40 40"><path d="M16 5h8l-2 7c6 3 8 9 7 16-1 6-6 8-9 8s-8-2-9-8c-1-7 1-13 7-16z" fill="#E7EBDD" stroke="#6B7A5E"/></svg></button>
             <button class="vessel-btn" data-vessel="v2" title="Round vase"><svg viewBox="0 0 40 40"><path d="M17 7h6l1 6c6 2 9 8 9 14 0 7-6 10-13 10S7 34 7 27c0-6 3-12 9-14z" fill="#EDE7DA" stroke="#8A8275"/></svg></button>
             <button class="vessel-btn" data-vessel="v3" title="Bud vase"><svg viewBox="0 0 40 40"><path d="M18 5h4v9c4 3 5 8 5 13 0 6-3 9-7 9s-7-3-7-9c0-5 1-10 5-13z" fill="#E7EBDD" stroke="#6B7A5E"/></svg></button>
+            <button class="vessel-btn upload" id="vaseUploadBtn" title="Upload your own vase or stand photo">＋</button>
+            <button class="vase-lib-btn" id="vaseLibBtn">My vases</button>
+            <input type="file" id="vaseFile" accept="image/*" style="display:none" />
+            <div class="vase-lib" id="vaseLib">
+              <h4>My vases</h4>
+              <div class="lib-grid" id="vaseLibGrid"></div>
+              <p class="lib-note">Your own vase or stand photos, saved in this browser only. Tip: shoot against a plain background for the cleanest cut-out.</p>
+            </div>
           </div>
           <div class="stage" id="stage">
             <div class="stage-hint" id="stageHint">
@@ -174,11 +204,20 @@
               <div class="sm">Pick one from the left, then drag, resize and rotate it to build your look. Layers are free — there's no wrong way.</div>
             </div>
             <svg class="vessel-svg" id="vesselSvg" viewBox="0 0 200 300" style="display:none;" xmlns="http://www.w3.org/2000/svg"></svg>
+            <img class="vase-photo back" id="vaseBack" alt="Your vase" style="display:none;" draggable="false" />
+            <img class="vase-photo front" id="vaseFront" alt="" style="display:none;" draggable="false" />
             <div class="float-ctl" id="floatCtl">
               <label>Size <input type="range" id="sizeRange" min="40" max="220" value="100" /></label>
               <label>Turn <input type="range" id="rotRange" min="-180" max="180" value="0" /></label>
+              <button id="lockBtn" title="Lock layer">🔓 Lock</button>
               <button id="frontBtn">Bring front</button>
               <button id="delBtn">Remove</button>
+            </div>
+            <div class="float-ctl" id="vaseCtl" style="bottom:64px;">
+              <label>Size <input type="range" id="vaseSizeRange" min="40" max="260" value="100" /></label>
+              <button id="vaseCoverBtn">Cover stems</button>
+              <button id="vaseSaveBtn">Save to My vases</button>
+              <button id="vaseRemoveBtn">Remove</button>
             </div>
           </div>
         </div>
@@ -213,6 +252,8 @@
       <div class="faq-item"><h3>Is the Arrangement Studio free?</h3><p>Yes. It's a free styling tool for florists, wedding planners and event decorators. Preview combinations and send us the finished design for a quote.</p></div>
       <div class="faq-item"><h3>Can I order the exact flowers I use?</h3><p>Yes. Click "Get a quote for this design" and the list of every flower in your design is filled into our inquiry form, so we can confirm availability, colours and volume.</p></div>
       <div class="faq-item"><h3>Are these real or faux flowers?</h3><p>All flowers here are lifelike faux flowers selected for weddings and events. They don't wilt and can be kept or reused afterwards.</p></div>
+      <div class="faq-item"><h3>Can I use a photo of my own vase or stand?</h3><p>Yes. Click the ＋ under Container to upload a photo of your own vase, stand or backdrop. We remove a plain background automatically, so you can style flowers in your own pieces. Use "Cover stems" to tuck flower stems behind the front of the vase. Saved vases stay in this browser only.</p></div>
+      <div class="faq-item"><h3>Can I lock flowers I've already placed?</h3><p>Yes. Select a flower and click the lock icon to freeze it in place, so it won't move while you arrange the rest. Locked layers can be unlocked any time.</p></div>
       <div class="faq-item"><h3>Can you match my colour palette?</h3><p>Send a swatch, Pantone reference or inspiration photo with your design. We will select the closest match and confirm it with a sample before a bulk order.</p></div>
     </div>
   </section>
@@ -284,11 +325,11 @@
 
     function addFlower(f,x,y){
       var el=document.createElement('div'); el.className='placed';
-      el.innerHTML='<img src="'+f.img+'" alt="'+f.name+'" draggable="false" /><div class="del">×</div>';
+      el.innerHTML='<img src="'+f.img+'" alt="'+f.name+'" draggable="false" /><div class="del">×</div><div class="lock" title="Lock / unlock layer">🔓</div>';
       el.style.width='190px';
       var px = (x!=null) ? x : stage.clientWidth*(0.3+Math.random()*0.4);
       var py = (y!=null) ? y : stage.clientHeight*(0.3+Math.random()*0.4);
-      var item={id:'p'+(++uid),fid:f.id,name:f.name,img:f.img,x:px,y:py,scale:1,rot:0,z:++zTop,el:el};
+      var item={id:'p'+(++uid),fid:f.id,name:f.name,img:f.img,x:px,y:py,scale:1,rot:0,z:++zTop,locked:false,el:el};
       el.style.zIndex=item.z;
       draw(item); stage.appendChild(el); items.push(item); bindItem(item); select(item);
       hint.classList.add('hidden'); renderSummary();
@@ -298,9 +339,11 @@
     function bindItem(it){
       var dragging=false,sx=0,sy=0,ox=0,oy=0;
       it.el.addEventListener('pointerdown',function(e){
-        if(e.target.classList.contains('del'))return;
+        if(e.target.classList.contains('del')||e.target.classList.contains('lock'))return;
         e.preventDefault(); e.stopPropagation();
-        select(it); dragging=true;
+        select(it);
+        if(it.locked)return;
+        dragging=true;
         sx=e.clientX; sy=e.clientY; ox=it.x; oy=it.y;
         try{it.el.setPointerCapture(e.pointerId);}catch(err){}
       });
@@ -313,12 +356,20 @@
         try{it.el.releasePointerCapture(e.pointerId);}catch(err){}
       });
       it.el.querySelector('.del').addEventListener('click',function(e){e.stopPropagation();removeItem(it);});
+      it.el.querySelector('.lock').addEventListener('click',function(e){
+        e.stopPropagation();
+        it.locked=!it.locked;
+        it.el.classList.toggle('locked',it.locked);
+        this.textContent=it.locked?'🔒':'🔓';
+        this.title=it.locked?'Unlock layer':'Lock layer';
+        if(it.locked&&selected===it)select(null);
+      });
     }
 
     function select(it){
       if(selected) selected.el.classList.remove('selected');
       selected=it;
-      if(it){it.el.classList.add('selected');floatCtl.classList.add('show');sizeRange.value=Math.round(it.scale*100);rotRange.value=it.rot;}
+      if(it){it.el.classList.add('selected');floatCtl.classList.add('show');document.getElementById('vaseCtl').classList.remove('show');sizeRange.value=Math.round(it.scale*100);rotRange.value=it.rot;}
       else floatCtl.classList.remove('show');
     }
     function removeItem(it){
@@ -344,15 +395,172 @@
       if(f){var r=stage.getBoundingClientRect();addFlower(f,e.clientX-r.left,e.clientY-r.top);}
     });
 
-    // 容器 SVG
-    document.querySelectorAll('.vessel-btn').forEach(function(b){
+    // ---------- 容器 SVG + 自定义花器 ----------
+    var VASE_KEY='evVases';
+    var vaseBack=document.getElementById('vaseBack'), vaseFront=document.getElementById('vaseFront');
+    var vaseCtl=document.getElementById('vaseCtl'), vaseSizeRange=document.getElementById('vaseSizeRange');
+    var vaseState={src:'',x:0,y:0,w:220,cover:false,dragging:false,sx:0,sy:0,ox:0,oy:0};
+    var uploadBtn=document.getElementById('vaseUploadBtn');
+    var coverBtn=document.getElementById('vaseCoverBtn');
+
+    function clearVesselActive(){
+      document.querySelectorAll('.vessel-btn').forEach(function(x){x.classList.remove('active');});
+    }
+    document.querySelectorAll('.vessel-btn[data-vessel]').forEach(function(b){
       b.addEventListener('click',function(){
-        document.querySelectorAll('.vessel-btn').forEach(function(x){x.classList.remove('active');});
-        b.classList.add('active');
+        clearVesselActive(); b.classList.add('active');
+        hideCustomVase();
         var v=b.dataset.vessel;
         if(v==='none'){vesselSvg.style.display='none';stage.classList.remove('vessel-on');}
         else{vesselSvg.innerHTML=VESSELS[v]||'';vesselSvg.style.display='block';stage.classList.add('vessel-on');}
       });
+    });
+
+    function hideCustomVase(){
+      vaseBack.style.display='none'; vaseFront.style.display='none';
+      vaseBack.classList.remove('sel'); vaseCtl.classList.remove('show');
+      vesselSvg.style.display='none';
+    }
+    function drawVase(){
+      [vaseBack,vaseFront].forEach(function(el){
+        el.style.left=vaseState.x+'px'; el.style.top=vaseState.y+'px';
+        el.style.width=vaseState.w+'px';
+        el.style.transform='translate(-50%,-50%)';
+      });
+    }
+    function loadVaseIntoStage(dataUrl){
+      select(null);
+      clearVesselActive(); uploadBtn.classList.add('active');
+      vesselSvg.style.display='none'; stage.classList.add('vessel-on');
+      vaseState.src=dataUrl;
+      vaseState.w=Math.round(stage.clientHeight*0.52);
+      vaseState.x=stage.clientWidth/2; vaseState.y=stage.clientHeight*0.68;
+      vaseState.cover=false;
+      vaseBack.src=dataUrl; vaseFront.src=dataUrl;
+      vaseBack.style.display='block';
+      vaseFront.style.display='none';
+      vaseBack.classList.add('sel');
+      coverBtn.textContent='Cover stems';
+      vaseSizeRange.value=100;
+      drawVase(); vaseCtl.classList.add('show');
+      toast('Vase placed — drag to position');
+    }
+    function bindVaseDrag(el){
+      el.addEventListener('pointerdown',function(e){
+        e.preventDefault(); e.stopPropagation();
+        vaseState.dragging=true;
+        vaseState.sx=e.clientX; vaseState.sy=e.clientY;
+        vaseState.ox=vaseState.x; vaseState.oy=vaseState.y;
+        try{el.setPointerCapture(e.pointerId);}catch(err){}
+      });
+      el.addEventListener('pointermove',function(e){
+        if(!vaseState.dragging)return;
+        vaseState.x=vaseState.ox+(e.clientX-vaseState.sx);
+        vaseState.y=vaseState.oy+(e.clientY-vaseState.sy);
+        drawVase();
+      });
+      el.addEventListener('pointerup',function(e){
+        vaseState.dragging=false;
+        try{el.releasePointerCapture(e.pointerId);}catch(err){}
+      });
+    }
+    bindVaseDrag(vaseBack);
+
+    vaseSizeRange.addEventListener('input',function(){
+      var base=Math.round(stage.clientHeight*0.52);
+      vaseState.w=Math.round(base*(parseInt(this.value,10)/100));
+      drawVase();
+    });
+    coverBtn.addEventListener('click',function(){
+      if(!vaseState.src){toast('Upload a vase first');return;}
+      vaseState.cover=!vaseState.cover;
+      vaseFront.style.display=vaseState.cover?'block':'none';
+      this.textContent=vaseState.cover?'Covering stems ✓':'Cover stems';
+      toast(vaseState.cover?'Front half now covers flower stems':'Vase behind flowers');
+    });
+    document.getElementById('vaseRemoveBtn').addEventListener('click',function(){
+      hideCustomVase(); clearVesselActive();
+      document.querySelector('.vessel-btn[data-vessel="none"]').classList.add('active');
+      stage.classList.remove('vessel-on'); toast('Vase removed');
+    });
+
+    // 纯色背景移除（绿幕式）：采样四角，按容差把近似背景的像素变透明
+    function cutoutSolidBackground(img,cb){
+      try{
+        var c=document.createElement('canvas');
+        var maxSide=900, w=img.naturalWidth||img.width, h=img.naturalHeight||img.height;
+        var s=Math.min(1,maxSide/Math.max(w,h));
+        c.width=Math.max(1,Math.round(w*s)); c.height=Math.max(1,Math.round(h*s));
+        var ctx=c.getContext('2d'); ctx.drawImage(img,0,0,c.width,c.height);
+        var d=ctx.getImageData(0,0,c.width,c.height), p=d.data;
+        // 已是透明底（用户用 AI 工具抠好的 PNG）→ 直接返回，避免二次去背破坏边缘
+        var alphaEdge=0;
+        for(var a=3;a<p.length;a+=4){ if(p[a]<250){ alphaEdge++; if(alphaEdge>30)break; } }
+        if(alphaEdge>30){ cb(c.toDataURL('image/png')); return; }
+        function pix(x,y){var i=(y*c.width+x)*4;return [p[i],p[i+1],p[i+2]];}
+        var corners=[pix(1,1),pix(c.width-2,1),pix(1,c.height-2),pix(c.width-2,c.height-2)];
+        var bg=[0,1,2].map(function(k){return Math.round((corners[0][k]+corners[1][k]+corners[2][k]+corners[3][k])/4);});
+        var tol=42;
+        for(var i=0;i<p.length;i+=4){
+          var dr=p[i]-bg[0], dg=p[i+1]-bg[1], db=p[i+2]-bg[2];
+          if(dr*dr+dg*dg+db*db < tol*tol){ p[i+3]=0; }
+        }
+        ctx.putImageData(d,0,0);
+        cb(c.toDataURL('image/png'));
+      }catch(err){ cb((img.src||'')); }
+    }
+
+    uploadBtn.addEventListener('click',function(){document.getElementById('vaseFile').click();});
+    document.getElementById('vaseFile').addEventListener('change',function(){
+      var f=this.files&&this.files[0]; if(!f)return;
+      if(!/^image\//.test(f.type)){toast('Please choose an image');return;}
+      var rd=new FileReader();
+      rd.onload=function(){
+        var im=new Image();
+        im.onload=function(){
+          cutoutSolidBackground(im,function(dataUrl){
+            loadVaseIntoStage(dataUrl);
+            toast('Photo added. Plain background removed — use Cover stems to place flowers inside.');
+          });
+        };
+        im.src=rd.result;
+      };
+      rd.readAsDataURL(f);
+      this.value='';
+    });
+
+    // 本地素材库
+    function getVases(){try{return JSON.parse(localStorage.getItem(VASE_KEY)||'[]');}catch(err){return [];}}
+    function setVases(v){try{localStorage.setItem(VASE_KEY,JSON.stringify(v));return true;}catch(err){toast('Storage full — remove an old vase');return false;}}
+    function renderVaseLib(){
+      var grid=document.getElementById('vaseLibGrid'), list=getVases();
+      if(!list.length){grid.innerHTML='<div class="lib-note" style="grid-column:1/-1;">No saved vases yet. Upload a photo and click “Save to My vases”.</div>';return;}
+      grid.innerHTML=list.map(function(v,i){
+        return '<div class="lib-item" data-i="'+i+'" title="'+v.name+'"><img src="'+v.data+'" alt="'+v.name+'"/><span class="x" data-del="'+i+'">×</span></div>';
+      }).join('');
+      Array.prototype.forEach.call(grid.querySelectorAll('.lib-item'),function(el){
+        el.addEventListener('click',function(e){
+          if(e.target.getAttribute('data-del')!=null){
+            var list2=getVases(); list2.splice(parseInt(e.target.getAttribute('data-del'),10),1); setVases(list2); renderVaseLib(); return;
+          }
+          var v=getVases()[parseInt(el.getAttribute('data-i'),10)];
+          if(v){loadVaseIntoStage(v.data);document.getElementById('vaseLib').classList.remove('show');}
+        });
+      });
+    }
+    document.getElementById('vaseLibBtn').addEventListener('click',function(e){
+      e.stopPropagation(); renderVaseLib(); document.getElementById('vaseLib').classList.toggle('show');
+    });
+    document.addEventListener('click',function(e){
+      var lib=document.getElementById('vaseLib');
+      if(lib.classList.contains('show')&&!lib.contains(e.target)&&e.target.id!=='vaseLibBtn')lib.classList.remove('show');
+    });
+    document.getElementById('vaseSaveBtn').addEventListener('click',function(){
+      if(!vaseState.src){toast('Upload a vase first');return;}
+      var list=getVases();
+      if(list.length>=12){toast('My vases is full (12). Remove one first.');return;}
+      list.unshift({name:'My vase '+(list.length+1),data:vaseState.src});
+      if(setVases(list)){renderVaseLib();toast('Saved to My vases (this browser only)');}
     });
 
     function getCounts(){
