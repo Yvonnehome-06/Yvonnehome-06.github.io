@@ -34,7 +34,8 @@
       {"@type":"Question","name":"Are the flowers real or faux?","acceptedAnswer":{"@type":"Answer","text":"All flowers in the studio are lifelike faux flowers, selected for weddings and events. They do not wilt, and can be kept or reused after the event."}},
       {"@type":"Question","name":"Can I use a photo of my own vase or stand in the Arrangement Studio?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click the plus button under Container to upload a photo of your own vase, stand or backdrop. A plain background is removed automatically so you can style flowers in your own pieces, and a Cover stems option tucks stems behind the front of the vase. Saved vases stay in this browser only."}},
       {"@type":"Question","name":"Can I lock flowers in the Arrangement Studio?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select a flower and click the lock icon to freeze it in place while you arrange the rest, then unlock it any time."}},
-      {"@type":"Question","name":"Can you match a specific colour palette?","acceptedAnswer":{"@type":"Answer","text":"Send us a swatch, Pantone reference or inspiration photo with your design. We will select the closest match from our range and confirm it with a sample before a bulk order."}}
+      {"@type":"Question","name":"Can you match a specific colour palette?","acceptedAnswer":{"@type":"Answer","text":"Send us a swatch, Pantone reference or inspiration photo with your design. We will select the closest match from our range and confirm it with a sample before a bulk order."}},
+      {"@type":"Question","name":"I have a reference photo of a look I love - can you match it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Send us a photo of the on-site effect you want (a real photo of a real installation, not an AI mock-up) and tell us the size of your venue or stage area. We will put together the full flower selection for you and keep refining it until you are satisfied - nothing ships before that."}}
     ]
   }
   </script>
@@ -210,6 +211,7 @@
               <label>Turn <input type="range" id="rotRange" min="-180" max="180" value="0" /></label>
               <button id="lockBtn" title="Lock layer">🔓 Lock</button>
               <button id="frontBtn">Bring front</button>
+              <button id="backBtn">Send back</button>
               <button id="delBtn">Remove</button>
             </div>
             <div class="float-ctl" id="vaseCtl" style="bottom:64px;">
@@ -244,6 +246,16 @@
     </div>
   </section>
 
+  <section class="section" style="padding-top:0;">
+    <div class="container" style="max-width:900px;">
+      <div style="border:1px solid var(--c-line);border-radius:16px;padding:30px 32px;background:#fff;">
+        <p class="eyebrow">Our promise</p>
+        <h2 style="font-family:var(--font-serif);margin:6px 0 10px;">Have a look you love, but not sure how to build it?</h2>
+        <p style="color:var(--c-body);">Send us a photo of the on-site effect you want — a real photo of a real installation, not an AI mock-up — and tell us the size of your venue or stage area. We will select and match every flower for you, and keep refining the combination until you are satisfied. <strong>Nothing ships until you say it's right.</strong> That is our standard, and we don't move from it.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container" style="max-width:900px;">
       <p class="eyebrow">FAQ</p>
@@ -254,6 +266,7 @@
       <div class="faq-item"><h3>Can I use a photo of my own vase or stand?</h3><p>Yes. Click the ＋ under Container to upload a photo of your own vase, stand or backdrop. We remove a plain background automatically, so you can style flowers in your own pieces. Use "Cover stems" to tuck flower stems behind the front of the vase. Saved vases stay in this browser only.</p></div>
       <div class="faq-item"><h3>Can I lock flowers I've already placed?</h3><p>Yes. Select a flower and click the lock icon to freeze it in place, so it won't move while you arrange the rest. Locked layers can be unlocked any time.</p></div>
       <div class="faq-item"><h3>Can you match my colour palette?</h3><p>Send a swatch, Pantone reference or inspiration photo with your design. We will select the closest match and confirm it with a sample before a bulk order.</p></div>
+      <div class="faq-item"><h3>I have a reference photo of a look I love — can you match it?</h3><p>Yes. Send us a photo of the on-site effect you want (a real photo of a real installation, not an AI mock-up) and tell us the size of your venue or stage area. We will put together the full flower selection for you and keep refining it until you are satisfied — nothing ships before that.</p></div>
     </div>
   </section>
 
@@ -383,6 +396,12 @@
     sizeRange.addEventListener('input',function(){if(selected){selected.scale=parseInt(this.value,10)/100;draw(selected);}});
     rotRange.addEventListener('input',function(){if(selected){selected.rot=parseInt(this.value,10);draw(selected);}});
     document.getElementById('frontBtn').addEventListener('click',function(){if(selected){selected.z=++zTop;selected.el.style.zIndex=selected.z;}});
+    document.getElementById('backBtn').addEventListener('click',function(){
+      if(!selected)return;
+      var minZ=selected.z;
+      items.forEach(function(i){if(i!==selected&&i.z<minZ)minZ=i.z;});
+      selected.z=minZ-1; selected.el.style.zIndex=selected.z;
+    });
     document.getElementById('delBtn').addEventListener('click',function(){if(selected)removeItem(selected);});
     stage.addEventListener('pointerdown',function(e){if(e.target===stage||e.target===hint)select(null);});
 
