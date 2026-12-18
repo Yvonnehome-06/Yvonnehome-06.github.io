@@ -386,7 +386,7 @@
     function select(it){
       if(selected) selected.el.classList.remove('selected');
       selected=it;
-      if(it){it.el.classList.add('selected');floatCtl.classList.add('show');document.getElementById('vaseCtl').classList.remove('show');sizeRange.value=Math.round(it.scale*100);rotRange.value=it.rot;}
+      if(it){it.el.classList.add('selected');floatCtl.classList.add('show');document.getElementById('vaseCtl').classList.remove('show');vaseBack.classList.remove('sel');sizeRange.value=Math.round(it.scale*100);rotRange.value=it.rot;}
       else floatCtl.classList.remove('show');
     }
     function removeItem(it){
