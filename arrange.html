@@ -188,7 +188,7 @@
             <button class="vessel-btn active" data-vprod="vase-209" title="Art Vase — from our range"><img src="assets/img/arrange-vases/vase-209.png" alt="Art Vase" draggable="false" /></button>
             <button class="vessel-btn" data-vprod="vase-215" title="Pleated vase — from our range"><img src="assets/img/arrange-vases/vase-215.png" alt="Vase" draggable="false" /></button>
             <button class="vessel-btn" data-vprod="vase-216" title="Column vase — from our range"><img src="assets/img/arrange-vases/vase-216.png" alt="Vase" draggable="false" /></button>
-            <button class="vessel-btn" data-vprod="trumpet-set" title="Trumpet vase set — from our range"><img src="assets/img/arrange-vases/trumpet-set.png" alt="Trumpet Vase 3-Piece Set" draggable="false" /></button>
+            <button class="vessel-btn" data-vprod="trumpet-set" title="Silver trumpet vase — from our range"><img src="assets/img/arrange-vases/trumpet-set.png" alt="Silver Trumpet Vase" draggable="false" /></button>
             <button class="vessel-btn" data-vprod="roman-pot" title="Roman column flower pot — from our range"><img src="assets/img/arrange-vases/roman-pot.png" alt="Roman Column Flower Pot" draggable="false" /></button>
             <button class="vessel-btn upload" id="vaseUploadBtn" title="Upload your own vase or stand photo">＋</button>
             <button class="vase-lib-btn" id="vaseLibBtn">My vases</button>
@@ -295,7 +295,7 @@
       'vase-209':  { name: 'Art Vase',                  img: 'assets/img/arrange-vases/vase-209.png',   url: 'products.html?q=Art Vase' },
       'vase-215':  { name: 'Pleated Vase',              img: 'assets/img/arrange-vases/vase-215.png',   url: 'products.html?q=Vase' },
       'vase-216':  { name: 'Column Pleated Vase',       img: 'assets/img/arrange-vases/vase-216.png',   url: 'products.html?q=Vase' },
-      'trumpet-set':{ name: 'Trumpet Vase 3-Piece Set',  img: 'assets/img/arrange-vases/trumpet-set.png', url: 'products.html?q=Trumpet Vase' },
+      'trumpet-set':{ name: 'Silver Trumpet Vase',  img: 'assets/img/arrange-vases/trumpet-set.png', url: 'products.html?q=Trumpet Vase' },
       'roman-pot': { name: 'Roman Column Flower Pot',   img: 'assets/img/arrange-vases/roman-pot.png',  url: 'products.html?q=Roman Column Flower Pot' }
     };
     var stage=document.getElementById('stage'), hint=document.getElementById('stageHint');
@@ -422,7 +422,7 @@
     var VASE_KEY='evVases';
     var vaseBack=document.getElementById('vaseBack'), vaseFront=document.getElementById('vaseFront');
     var vaseCtl=document.getElementById('vaseCtl'), vaseSizeRange=document.getElementById('vaseSizeRange');
-    var vaseState={src:'',vname:'',vurl:'',x:0,y:0,w:220,cover:false,dragging:false,sx:0,sy:0,ox:0,oy:0};
+    var vaseState={src:'',vname:'',vurl:'',x:0,y:0,h:300,cover:false,dragging:false,sx:0,sy:0,ox:0,oy:0};
     var uploadBtn=document.getElementById('vaseUploadBtn');
     var coverBtn=document.getElementById('vaseCoverBtn');
 
@@ -454,7 +454,8 @@
     function drawVase(){
       [vaseBack,vaseFront].forEach(function(el){
         el.style.left=vaseState.x+'px'; el.style.top=vaseState.y+'px';
-        el.style.width=vaseState.w+'px';
+        el.style.width='auto';
+        el.style.height=vaseState.h+'px';
         el.style.transform='translate(-50%,-50%)';
       });
     }
@@ -464,8 +465,9 @@
       vaseState.src=dataUrl; vaseState.vname=name||''; vaseState.vurl=url||'';
       var link=document.getElementById('vaseLink');
       if(link){ if(vaseState.vurl){link.href=vaseState.vurl;link.style.display='inline-block';} else {link.style.display='none';} }
-      vaseState.w=Math.round(stage.clientHeight*0.52);
-      vaseState.x=stage.clientWidth/2; vaseState.y=stage.clientHeight*0.68;
+      // 按高度定尺寸：高瘦瓶/矮胖瓶都不会溢出画布（波比 12-18 纠正）
+      vaseState.h=Math.round(stage.clientHeight*0.62);
+      vaseState.x=stage.clientWidth/2; vaseState.y=stage.clientHeight*0.66;
       vaseState.cover=false;
       vaseBack.src=dataUrl; vaseFront.src=dataUrl;
       vaseBack.style.display='block';
@@ -505,8 +507,8 @@
     bindVaseDrag(vaseBack);
 
     vaseSizeRange.addEventListener('input',function(){
-      var base=Math.round(stage.clientHeight*0.52);
-      vaseState.w=Math.round(base*(parseInt(this.value,10)/100));
+      var base=Math.round(stage.clientHeight*0.62);
+      vaseState.h=Math.round(base*(parseInt(this.value,10)/100));
       drawVase();
     });
     coverBtn.addEventListener('click',function(){
