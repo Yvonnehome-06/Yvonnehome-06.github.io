@@ -1,0 +1,346 @@
+// FLOWER CUTOUTS FOR DIY STUDIO
+window.ARRANGE_FLOWERS = [
+ {
+  "id": "f000",
+  "cat": "roses",
+  "name": "3-Head Austin Rose",
+  "cn": "3头奥斯汀",
+  "img": "assets/img/arrange/f000.png"
+ },
+ {
+  "id": "f004",
+  "cat": "roses",
+  "name": "9-Head Diamond Rose Bunch - Dark Pink",
+  "cn": "9头把束钻石玫-深粉",
+  "img": "assets/img/arrange/f004.png"
+ },
+ {
+  "id": "f005",
+  "cat": "roses",
+  "name": "Core-Diamond Rose - Purple",
+  "cn": "包芯钻石玫瑰-紫",
+  "img": "assets/img/arrange/f005.png"
+ },
+ {
+  "id": "f006",
+  "cat": "roses",
+  "name": "Carlo Rose - Red",
+  "cn": "卡洛玫-红",
+  "img": "assets/img/arrange/f006.png"
+ },
+ {
+  "id": "f007",
+  "cat": "roses",
+  "name": "Curled-Edge Rose - Red",
+  "cn": "卷边玫-红",
+  "img": "assets/img/arrange/f007.png"
+ },
+ {
+  "id": "f008",
+  "cat": "peonies",
+  "name": "Chinese-Style Peony - White",
+  "cn": "国潮牡丹-白",
+  "img": "assets/img/arrange/f008.png"
+ },
+ {
+  "id": "f009",
+  "cat": "peonies",
+  "name": "4-Head Peony - Yellow",
+  "cn": "4头牡丹-黄",
+  "img": "assets/img/arrange/f009.png"
+ },
+ {
+  "id": "f010",
+  "cat": "peonies",
+  "name": "5-Head Peony - Purple",
+  "cn": "5头牡丹-紫",
+  "img": "assets/img/arrange/f010.png"
+ },
+ {
+  "id": "f011",
+  "cat": "peonies",
+  "name": "6-Head Peony - Coffee",
+  "cn": "6头牡丹-咖色",
+  "img": "assets/img/arrange/f011.png"
+ },
+ {
+  "id": "f012",
+  "cat": "peonies",
+  "name": "6-Head Peony - Red",
+  "cn": "6头牡丹-红",
+  "img": "assets/img/arrange/f012.png"
+ },
+ {
+  "id": "f013",
+  "cat": "peonies",
+  "name": "Layered Peony - Pink",
+  "cn": "千层牡丹-粉",
+  "img": "assets/img/arrange/f013.png"
+ },
+ {
+  "id": "f014",
+  "cat": "hydrangeas",
+  "name": "126-Petal Hydrangea - Coffee",
+  "cn": "126瓣绣球-咖色",
+  "img": "assets/img/arrange/f014.png"
+ },
+ {
+  "id": "f015",
+  "cat": "hydrangeas",
+  "name": "126-Petal Hydrangea - Dark Green",
+  "cn": "126瓣绣球-深绿",
+  "img": "assets/img/arrange/f015.png"
+ },
+ {
+  "id": "f016",
+  "cat": "hydrangeas",
+  "name": "126-Petal Hydrangea - Blue",
+  "cn": "126瓣绣球-蓝",
+  "img": "assets/img/arrange/f016.png"
+ },
+ {
+  "id": "f017",
+  "cat": "hydrangeas",
+  "name": "135-Petal 5-Head Hydrangea Bunch - Pink",
+  "cn": "135瓣5头绣球把束-粉",
+  "img": "assets/img/arrange/f017.png"
+ },
+ {
+  "id": "f018",
+  "cat": "hydrangeas",
+  "name": "320-Petal 5-Head Hydrangea Bunch - Light Purple",
+  "cn": "320瓣5头绣球把束-浅紫",
+  "img": "assets/img/arrange/f018.png"
+ },
+ {
+  "id": "f019",
+  "cat": "hydrangeas",
+  "name": "320-Petal 5-Head Hydrangea Bunch - Red",
+  "cn": "320瓣5头绣球把束-红",
+  "img": "assets/img/arrange/f019.png"
+ },
+ {
+  "id": "f020",
+  "cat": "greenery",
+  "name": "Lucky Bamboo",
+  "cn": "百合竹",
+  "img": "assets/img/arrange/f020.png"
+ },
+ {
+  "id": "f021",
+  "cat": "greenery",
+  "name": "Hanging Rice Grass - White",
+  "cn": "吊米-白",
+  "img": "assets/img/arrange/f021.png"
+ },
+ {
+  "id": "f022",
+  "cat": "greenery",
+  "name": "Bunched Cypress Leaf - Blue",
+  "cn": "把束大柏叶-蓝",
+  "img": "assets/img/arrange/f022.png"
+ },
+ {
+  "id": "f023",
+  "cat": "greenery",
+  "name": "Bunched Oak Leaf - Blue",
+  "cn": "把束橡树叶-蓝",
+  "img": "assets/img/arrange/f023.png"
+ },
+ {
+  "id": "f024",
+  "cat": "greenery",
+  "name": "Reed Grass",
+  "cn": "芦苇草",
+  "img": "assets/img/arrange/f024.png"
+ },
+ {
+  "id": "f026",
+  "cat": "greenery",
+  "name": "Tall Oak Leaf - White",
+  "cn": "高枝橡树叶-白",
+  "img": "assets/img/arrange/f026.png"
+ },
+ {
+  "id": "f027",
+  "cat": "greenery",
+  "name": "Tall Bread Leaf - Red",
+  "cn": "高枝面包叶-红",
+  "img": "assets/img/arrange/f027.png"
+ },
+ {
+  "id": "f028",
+  "cat": "greenery",
+  "name": "Layered Grass - Light Green",
+  "cn": "千层草-浅绿",
+  "img": "assets/img/arrange/f028.png"
+ },
+ {
+  "id": "f030",
+  "cat": "orchids",
+  "name": "2-Branch Larkspur - White",
+  "cn": "2叉飞燕-白",
+  "img": "assets/img/arrange/f030.png"
+ },
+ {
+  "id": "f031",
+  "cat": "orchids",
+  "name": "7-Head Flame Orchid - Red",
+  "cn": "7头火焰兰-红",
+  "img": "assets/img/arrange/f031.png"
+ },
+ {
+  "id": "f032",
+  "cat": "orchids",
+  "name": "9-Head Phalaenopsis Orchid - Red",
+  "cn": "9头蝴蝶兰-红",
+  "img": "assets/img/arrange/f032.png"
+ },
+ {
+  "id": "f033",
+  "cat": "orchids",
+  "name": "Danruo Orchid - White",
+  "cn": "丹若兰-白",
+  "img": "assets/img/arrange/f033.png"
+ },
+ {
+  "id": "f034",
+  "cat": "orchids",
+  "name": "Lanxi Orchid - White",
+  "cn": "兰夕-白",
+  "img": "assets/img/arrange/f034.png"
+ },
+ {
+  "id": "f035",
+  "cat": "lilies",
+  "name": "3D Flame Lily - White",
+  "cn": "3D火焰百合-白",
+  "img": "assets/img/arrange/f035.png"
+ },
+ {
+  "id": "f036",
+  "cat": "lilies",
+  "name": "3D Lily - White",
+  "cn": "3D百合-白",
+  "img": "assets/img/arrange/f036.png"
+ },
+ {
+  "id": "f037",
+  "cat": "lilies",
+  "name": "3D Lily - Blue",
+  "cn": "3D百合-蓝",
+  "img": "assets/img/arrange/f037.png"
+ },
+ {
+  "id": "f038",
+  "cat": "lilies",
+  "name": "4-Head Lily - Pink",
+  "cn": "4头百合-粉",
+  "img": "assets/img/arrange/f038.png"
+ },
+ {
+  "id": "f043",
+  "cat": "babys-breath",
+  "name": "Forget-Me-Not - Red",
+  "cn": "勿忘我-红",
+  "img": "assets/img/arrange/f043.png"
+ },
+ {
+  "id": "f044",
+  "cat": "chrysanthemums",
+  "name": "5-Head Ball Chrysanthemum - White",
+  "cn": "5头球菊-白",
+  "img": "assets/img/arrange/f044.png"
+ },
+ {
+  "id": "f045",
+  "cat": "chrysanthemums",
+  "name": "5-Head Ball Chrysanthemum - Red",
+  "cn": "5头球菊-红",
+  "img": "assets/img/arrange/f045.png"
+ },
+ {
+  "id": "f046",
+  "cat": "chrysanthemums",
+  "name": "Jumbo Pompon Mum - Coffee",
+  "cn": "大乒乓菊-咖色",
+  "img": "assets/img/arrange/f046.png"
+ },
+ {
+  "id": "f047",
+  "cat": "chrysanthemums",
+  "name": "Jumbo Pompon Mum - White",
+  "cn": "大乒乓菊-白",
+  "img": "assets/img/arrange/f047.png"
+ },
+ {
+  "id": "f048",
+  "cat": "chrysanthemums",
+  "name": "Jumbo Pompon Mum - Blue",
+  "cn": "大乒乓菊-蓝",
+  "img": "assets/img/arrange/f048.png"
+ },
+ {
+  "id": "f049",
+  "cat": "others",
+  "name": "3D Anthurium - Fuchsia",
+  "cn": "3D掌-玫红",
+  "img": "assets/img/arrange/f049.png"
+ },
+ {
+  "id": "f050",
+  "cat": "others",
+  "name": "Lilac - Purple",
+  "cn": "丁香-紫",
+  "img": "assets/img/arrange/f050.png"
+ },
+ {
+  "id": "f051",
+  "cat": "others",
+  "name": "Hanging Daffodil - Purple",
+  "cn": "吊顶水仙-紫",
+  "img": "assets/img/arrange/f051.png"
+ },
+ {
+  "id": "f054",
+  "cat": "others",
+  "name": "Cherry Blossom - Pink",
+  "cn": "樱花-粉",
+  "img": "assets/img/arrange/f054.png"
+ },
+ {
+  "id": "f049",
+  "cat": "roses",
+  "name": "4-Head Austin Rose - White",
+  "cn": "4头奥斯汀-白",
+  "img": "assets/img/arrange/f049.png"
+ },
+ {
+  "id": "f050",
+  "cat": "roses",
+  "name": "4-Head Austin Rose - Pink",
+  "cn": "4头奥斯汀-粉",
+  "img": "assets/img/arrange/f050.png"
+ },
+ {
+  "id": "f051",
+  "cat": "roses",
+  "name": "4-Head Austin Rose - Purple",
+  "cn": "4头奥斯汀-紫",
+  "img": "assets/img/arrange/f051.png"
+ },
+ {
+  "id": "f054",
+  "cat": "babys-breath",
+  "name": "Valentine Flower - Fuchsia",
+  "cn": "情人花-玫红",
+  "img": "assets/img/arrange/f054.png"
+ },
+ {
+  "id": "f055",
+  "cat": "babys-breath",
+  "name": "Valentine Flower - White",
+  "cn": "情人花-白",
+  "img": "assets/img/arrange/f055.png"
+ }
+];

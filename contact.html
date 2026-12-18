@@ -172,8 +172,28 @@
         "\n\nQuantities needed: \nDelivery country and date: ";
       ta.focus();
     }
-  })();
-  </script>
+  });
+
+  /* Prefill from Arrangement Studio DIY design (?from=studio) */
+  document.addEventListener("DOMContentLoaded", function () {
+    if (new URLSearchParams(location.search).get("from") !== "studio") return;
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem("evArrangement") || "null"); } catch (e) {}
+    var ta = document.getElementById("product");
+    if (raw && raw.text && ta && !ta.value) {
+      ta.value = "I designed this arrangement in your Arrangement Studio. Please quote the following flowers:\n\n"
+        + raw.text
+        + "\n\nTotal stems in design: " + (raw.total || "—")
+        + "\nQuantities needed (may differ from the design): \nDelivery country and date: ";
+      ta.focus();
+      try { localStorage.removeItem("evArrangement"); } catch (e) {}
+      var note = document.createElement("p");
+      note.className = "form-note";
+      note.style.cssText = "color:var(--c-accent);font-size:12px;margin-top:8px;";
+      note.textContent = "✓ Your design's flower list has been added below. Please add quantities and delivery details.";
+      ta.parentNode.appendChild(note);
+    }
+  });
   </script>
 </body>
 </html>
