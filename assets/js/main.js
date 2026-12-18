@@ -75,6 +75,7 @@ var MEGA_MENU = [
   { nav: "Studio", cols: [
       { h: "About the Studio", links: [
           ["Our story", "about.html"], ["How we verify quality", "quality.html"],
+          ["Arrangement Studio — design tool", "arrange.html"],
           ["Request a quote", "contact.html"], ["Contact us", "contact.html"]
       ]}
     ] },
@@ -108,6 +109,17 @@ function buildMegaMenu() {
         return a && a.textContent.trim() === "Collections";
       });
       nav.insertBefore(li, collections || nav.firstChild);
+    }
+    // Arrangement Studio 一级导航项（波比 2026-12-18：花材设计搭配功能放入导航），插在 Studio 之前
+    if (!nav.querySelector('[data-nav-arrange]')) {
+      var arrLi = document.createElement("li");
+      arrLi.setAttribute("data-nav-arrange", "1");
+      arrLi.innerHTML = '<a href="' + href("arrange.html") + '">Arrangement Studio</a>';
+      var studioAnchor = Array.prototype.find.call(nav.querySelectorAll(":scope > li"), function (x) {
+        var a = x.querySelector(":scope > a");
+        return a && a.textContent.trim() === "Studio";
+      });
+      nav.insertBefore(arrLi, studioAnchor || null);
     }
     if (!li) return;
     li.classList.add("has-mega");
