@@ -185,8 +185,7 @@
           </div>
           <div class="vessel-bar">
             <span class="lbl">Container</span>
-            <button class="vessel-btn active" data-vessel="none" title="No container"><svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="4" fill="none" stroke="#8A8275" stroke-dasharray="3 3"/></svg></button>
-            <button class="vessel-btn" data-vessel="v1" title="Tall vase"><svg viewBox="0 0 40 40"><path d="M16 5h8l-2 7c6 3 8 9 7 16-1 6-6 8-9 8s-8-2-9-8c-1-7 1-13 7-16z" fill="#E7EBDD" stroke="#6B7A5E"/></svg></button>
+            <button class="vessel-btn active" data-vessel="v1" title="Tall vase"><svg viewBox="0 0 40 40"><path d="M16 5h8l-2 7c6 3 8 9 7 16-1 6-6 8-9 8s-8-2-9-8c-1-7 1-13 7-16z" fill="#E7EBDD" stroke="#6B7A5E"/></svg></button>
             <button class="vessel-btn" data-vessel="v2" title="Round vase"><svg viewBox="0 0 40 40"><path d="M17 7h6l1 6c6 2 9 8 9 14 0 7-6 10-13 10S7 34 7 27c0-6 3-12 9-14z" fill="#EDE7DA" stroke="#8A8275"/></svg></button>
             <button class="vessel-btn" data-vessel="v3" title="Bud vase"><svg viewBox="0 0 40 40"><path d="M18 5h4v9c4 3 5 8 5 13 0 6-3 9-7 9s-7-3-7-9c0-5 1-10 5-13z" fill="#E7EBDD" stroke="#6B7A5E"/></svg></button>
             <button class="vessel-btn upload" id="vaseUploadBtn" title="Upload your own vase or stand photo">＋</button>
@@ -406,15 +405,20 @@
     function clearVesselActive(){
       document.querySelectorAll('.vessel-btn').forEach(function(x){x.classList.remove('active');});
     }
+    function showVessel(v){
+      vesselSvg.innerHTML=VESSELS[v]||'';
+      vesselSvg.style.display='block';
+      stage.classList.add('vessel-on');
+    }
     document.querySelectorAll('.vessel-btn[data-vessel]').forEach(function(b){
       b.addEventListener('click',function(){
         clearVesselActive(); b.classList.add('active');
         hideCustomVase();
-        var v=b.dataset.vessel;
-        if(v==='none'){vesselSvg.style.display='none';stage.classList.remove('vessel-on');}
-        else{vesselSvg.innerHTML=VESSELS[v]||'';vesselSvg.style.display='block';stage.classList.add('vessel-on');}
+        showVessel(b.dataset.vessel);
       });
     });
+    // 默认容器：打开工具即显示花瓶（波比 12-18：不要虚线空画布）
+    showVessel('v1');
 
     function hideCustomVase(){
       vaseBack.style.display='none'; vaseFront.style.display='none';
@@ -480,8 +484,9 @@
     });
     document.getElementById('vaseRemoveBtn').addEventListener('click',function(){
       hideCustomVase(); clearVesselActive();
-      document.querySelector('.vessel-btn[data-vessel="none"]').classList.add('active');
-      stage.classList.remove('vessel-on'); toast('Vase removed');
+      var first=document.querySelector('.vessel-btn[data-vessel="v1"]');
+      if(first){first.classList.add('active'); showVessel('v1');}
+      toast('Vase removed');
     });
 
     // 纯色背景移除（绿幕式）：采样四角，按容差把近似背景的像素变透明
