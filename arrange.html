@@ -32,6 +32,7 @@
       {"@type":"Question","name":"Is the Arrangement Studio free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is a free styling tool for florists, wedding planners and event decorators. Drag flowers onto the canvas, try colour combinations, and send us the finished design for a quote."}},
       {"@type":"Question","name":"Can I order the exact flowers I use in my design?","acceptedAnswer":{"@type":"Answer","text":"Yes. When you finish, click Get a quote for this design. The tool lists every flower you used and opens our inquiry form with the list filled in, so we can confirm availability, colours and volume."}},
       {"@type":"Question","name":"Are the flowers real or faux?","acceptedAnswer":{"@type":"Answer","text":"All flowers in the studio are lifelike faux flowers, selected for weddings and events. They do not wilt, and can be kept or reused after the event."}},
+      {"@type":"Question","name":"Can I switch between colours of the same flower in the Arrangement Studio?","acceptedAnswer":{"@type":"Answer","text":"Yes. When a style is available in more than one colour, its card shows a row of small colour dots. Click a dot to preview that colour, then click the card or drag it onto the canvas. The quote list records the exact colour you used."}},
       {"@type":"Question","name":"Can I use my own vase, flower stand, table or arch in the Arrangement Studio?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click the plus button in the Container bar to upload a photo of whatever you are arranging into - a vase, flower stand, table, arch or other prop. A plain background is removed automatically. Uploaded containers can be dragged and resized, and Cover stems tucks stems behind the front edge. Saved containers stay in this browser only."}},
       {"@type":"Question","name":"How do I rotate and trim flowers in the Arrangement Studio?","acceptedAnswer":{"@type":"Answer","text":"Select a flower and drag the round arrow handle above it to rotate by mouse, or drag the handle below it to trim the stem shorter. Sliders are also available for fine adjustment."}},
       {"@type":"Question","name":"Can I lock flowers in the Arrangement Studio?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select a flower and click the lock icon to freeze it in place while you arrange the rest, then unlock it any time."}},
@@ -64,8 +65,16 @@
     .flower-chip:hover{border-color:var(--c-accent);box-shadow:var(--shadow-sm);transform:translateY(-1px);}
     .flower-chip:active{cursor:grabbing;}
     .flower-chip img{width:88%;height:88%;object-fit:contain;pointer-events:none;}
+    .flower-chip.has-colors img{height:70%;width:84%;transform:translateY(-7px);}
     .flower-chip .add{position:absolute;right:3px;bottom:3px;width:17px;height:17px;border-radius:50%;background:var(--c-accent);color:#fff;font-size:12px;line-height:17px;text-align:center;opacity:0;transition:.15s;}
     .flower-chip:hover .add{opacity:1;}
+    .flower-chip.has-colors .add{right:3px;bottom:19px;}
+    .swatches{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:4px;z-index:3;}
+    .swatch{width:13px;height:13px;border-radius:50%;border:1px solid rgba(34,32,28,.24);cursor:pointer;padding:0;box-shadow:0 1px 2px rgba(0,0,0,.12);transition:.12s;}
+    .swatch:hover{transform:scale(1.18);}
+    .swatch.active{outline:2px solid var(--c-accent);outline-offset:1px;}
+    .chip-name{position:absolute;left:0;right:0;top:4px;text-align:center;font-size:9px;color:var(--c-muted);background:rgba(247,244,238,.82);border-radius:6px;line-height:14px;opacity:0;transition:.15s;pointer-events:none;}
+    .flower-chip:hover .chip-name{opacity:1;}
     .palette-tip{font-size:11px;color:var(--c-muted);padding:0 12px 12px;line-height:1.5;}
     .view-tag{position:absolute;left:4px;top:4px;font-size:9px;padding:2px 6px;border-radius:8px;background:rgba(34,32,28,.72);color:#fff;letter-spacing:.03em;}
     .view-tabs{display:flex;gap:6px;padding:0 12px 8px;}
@@ -183,7 +192,7 @@
           <div class="cat-tabs" id="catTabs"></div>
           <div class="view-tabs" id="viewTabs"></div>
           <div class="flower-grid" id="flowerGrid"></div>
-          <div class="palette-tip">Click a flower to add it, or drag it onto the canvas. Every flower is a real style from our collection.</div>
+          <div class="palette-tip">Click a flower to add it, or drag it onto the canvas. For styles with more than one colour, tap a colour dot below the image to switch before adding.</div>
         </div>
 
         <div class="panel canvas-panel">
@@ -271,6 +280,7 @@
       <div class="faq-item"><h3>Is the Arrangement Studio free?</h3><p>Yes. It's a free styling tool for florists, wedding planners and event decorators. Preview combinations and send us the finished design for a quote.</p></div>
       <div class="faq-item"><h3>Can I order the exact flowers I use?</h3><p>Yes. Click "Get a quote for this design" and the list of every flower in your design is filled into our inquiry form, so we can confirm availability, colours and volume.</p></div>
       <div class="faq-item"><h3>Are these real or faux flowers?</h3><p>All flowers here are lifelike faux flowers selected for weddings and events. They don't wilt and can be kept or reused afterwards.</p></div>
+      <div class="faq-item"><h3>Can I switch between colours of the same flower?</h3><p>Yes. If a style comes in more than one colour, its card shows small colour dots. Click a dot to preview that colour, then click the card or drag it onto the canvas — your quote list records the exact colour you used.</p></div>
       <div class="faq-item"><h3>Can I use my own vase, flower stand, table or arch?</h3><p>Yes. There are no preset containers — click the ＋ in the Container bar to upload a photo of whatever you're arranging into: a vase, flower stand, table, arch or other prop. A plain background is removed automatically. You can drag and resize the container, and use "Cover stems" to tuck stems behind its front edge. Saved containers stay in this browser only.</p></div>
       <div class="faq-item"><h3>How do I rotate a flower or trim its stem?</h3><p>Select a flower, then drag the round arrow handle above it to rotate with your mouse, or drag the handle below it to shorten the stem. The sliders stay available if you want finer control.</p></div>
       <div class="faq-item"><h3>Can I lock flowers I've already placed?</h3><p>Yes. Select a flower and click the lock icon to freeze it in place, so it won't move while you arrange the rest. Locked layers can be unlocked any time.</p></div>
@@ -304,7 +314,8 @@
     var toastEl=document.getElementById('toast');
     var items=[], zTop=10, selected=null, activeCat='all', activeView='all', uid=0, toastTimer;
 
-    document.getElementById('flowerCount').textContent = F.length + ' flowers';
+    var FLOWERS = F.filter(function(f){return !f.hidden;});
+    document.getElementById('flowerCount').textContent = FLOWERS.length + ' flowers';
 
     /* 机位筛选（波比 12-18：花材图有俯拍/平视之分，俯拍团簇插进平视花瓶会不自然） */
     (function(){
@@ -323,7 +334,7 @@
     })();
 
     // 分类 tab
-    var cats=['all'].concat(Object.keys(CATS).filter(function(c){return F.some(function(f){return f.cat===c;});}));
+    var cats=['all'].concat(Object.keys(CATS).filter(function(c){return FLOWERS.some(function(f){return f.cat===c;});}));
     cats.forEach(function(c){
       var b=document.createElement('button');
       b.className='cat-tab'+(c==='all'?' active':''); b.dataset.cat=c;
@@ -336,20 +347,49 @@
       tabs.appendChild(b);
     });
 
+    /* 同款多色：group 相同的花合并成一张卡，卡下方色点切换，点击/拖拽只添加当前选中的颜色 */
     function renderPalette(){
-      var list = F;
+      var list = FLOWERS;
       if(activeCat!=='all') list = list.filter(function(f){return f.cat===activeCat;});
       if(activeView!=='all') list = list.filter(function(f){return (f.view||'eye')===activeView;});
-      grid.innerHTML='';
+      var groups={}, order=[];
       list.forEach(function(f){
-        var el=document.createElement('div'); el.className='flower-chip'; el.draggable=true;
-        el.title=f.name + (f.view==='top' ? ' — top view' : '');
-        el.innerHTML='<img src="'+f.img+'" alt="'+f.name+'" loading="lazy" draggable="false" />'
-          + (f.view==='top' ? '<span class="view-tag">TOP</span>' : '')
-          + '<span class="add">+</span>';
-        el.addEventListener('click',function(){ addFlower(f); });
+        var key=f.group||f.cn;
+        if(!groups[key]){groups[key]=[];order.push(key);}
+        groups[key].push(f);
+      });
+      grid.innerHTML='';
+      order.forEach(function(key){
+        var variants=groups[key], chosen=variants[0];
+        var el=document.createElement('div'); el.className='flower-chip'+(variants.length>1?' has-colors':''); el.draggable=true;
+        var img=document.createElement('img'); img.src=chosen.img; img.alt=chosen.name; img.loading='lazy'; img.draggable=false;
+        el.appendChild(img);
+        if(chosen.view==='top'){var tag=document.createElement('span');tag.className='view-tag';tag.textContent='TOP';el.appendChild(tag);}
+        var nameTag=document.createElement('span'); nameTag.className='chip-name'; nameTag.textContent=key; el.appendChild(nameTag);
+        var add=document.createElement('span'); add.className='add'; add.textContent='+'; el.appendChild(add);
+        if(variants.length>1){
+          var wrap=document.createElement('div'); wrap.className='swatches';
+          variants.forEach(function(v,i){
+            var b=document.createElement('button');
+            b.type='button'; b.className='swatch'+(i===0?' active':'');
+            b.style.background=v.swatch||'#B8B0A2';
+            b.title=v.color||'Default'; b.setAttribute('aria-label',key+' '+(v.color||'default'));
+            b.addEventListener('click',function(e){
+              e.stopPropagation(); e.preventDefault();
+              chosen=v; img.src=v.img; img.alt=v.name;
+              el.title=v.name+(v.view==='top'?' — top view':'');
+              Array.prototype.forEach.call(wrap.children,function(x){x.classList.remove('active');});
+              b.classList.add('active');
+            });
+            b.addEventListener('dragstart',function(e){e.stopPropagation();});
+            wrap.appendChild(b);
+          });
+          el.appendChild(wrap);
+        }
+        el.title=chosen.name+(chosen.view==='top'?' — top view':'');
+        el.addEventListener('click',function(){ addFlower(chosen); });
         el.addEventListener('dragstart',function(e){
-          try{e.dataTransfer.setData('text/plain',f.id);e.dataTransfer.effectAllowed='copy';}catch(err){}
+          try{e.dataTransfer.setData('text/plain',chosen.id);e.dataTransfer.effectAllowed='copy';}catch(err){}
         });
         grid.appendChild(el);
       });
