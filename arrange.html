@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Arrangement Studio — DIY Faux Flower Styling | Evonne Flora Co.</title>
-  <meta name="description" content="A free online styling tool for florists and event decorators. Drag lifelike faux flowers onto a canvas, upload your own vase or stand photo, lock layers, and turn your design into a quote request in one click." />
+  <meta name="description" content="A free online styling tool for anyone planning a look. Drag lifelike faux flowers onto a canvas, upload your own vase or stand photo, and play with colour and shape." />
   <link rel="canonical" href="https://evonneflora.com/arrange.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:title" content="Arrangement Studio | Evonne Flora Co." />
-  <meta property="og:description" content="Drag, style and preview faux flower arrangements online — then send us your design for a quote." />
+  <meta property="og:description" content="Drag, style and preview faux flower arrangements online." />
   <meta property="og:image" content="https://evonneflora.com/assets/img/og-brand.jpg" />
   <link rel="alternate" hreflang="en" href="https://evonneflora.com/arrange.html" />
-  <link rel="stylesheet" href="assets/css/style.css?v=13" />
+  <link rel="stylesheet" href="assets/css/style.css?v=14" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
@@ -21,7 +21,7 @@
     "name":"Arrangement Studio","applicationCategory":"DesignApplication",
     "operatingSystem":"Any","isAccessibleForFree":true,
     "url":"https://evonneflora.com/arrange.html",
-    "description":"A free online tool for florists and decorators to preview faux flower arrangements and request a quote.",
+    "description":"A free online tool to preview faux flower arrangements with your own vase, stand or table.",
     "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
   }
   </script>
@@ -29,14 +29,14 @@
   {
     "@context":"https://schema.org","@type":"FAQPage",
     "mainEntity":[
-      {"@type":"Question","name":"Is the Arrangement Studio free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is a free styling tool for florists, wedding planners and event decorators. Drag flowers onto the canvas, try colour combinations, and send us the finished design for a quote."}},
-      {"@type":"Question","name":"Can I order the exact flowers I use in my design?","acceptedAnswer":{"@type":"Answer","text":"Yes. When you finish, click Get a quote for this design. The tool lists every flower you used and opens our inquiry form with the list filled in, so we can confirm availability, colours and volume."}},
+      {"@type":"Question","name":"Is the Arrangement Studio free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is a free styling tool for personal styling, weddings and celebrations. Drag flowers onto the canvas and try colour combinations with your own container."}},
+      {"@type":"Question","name":"Can I order the exact flowers I use in my design?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool lists every flower you used so you can keep a note of the colours and stems in your design."}},
       {"@type":"Question","name":"Are the flowers real or faux?","acceptedAnswer":{"@type":"Answer","text":"All flowers in the studio are lifelike faux flowers, selected for weddings and events. They do not wilt, and can be kept or reused after the event."}},
       {"@type":"Question","name":"Can I switch between colours of the same flower in the Arrangement Studio?","acceptedAnswer":{"@type":"Answer","text":"Yes. When a style is available in more than one colour, its card shows a row of small colour dots. Click a dot to preview that colour, then click the card or drag it onto the canvas. The quote list records the exact colour you used."}},
       {"@type":"Question","name":"Can I use my own vase, flower stand, table or arch in the Arrangement Studio?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click the plus button in the Container bar to upload a photo of whatever you are arranging into - a vase, flower stand, table, arch or other prop. A plain background is removed automatically. Uploaded containers can be dragged and resized, and Cover stems tucks stems behind the front edge. Saved containers stay in this browser only."}},
       {"@type":"Question","name":"How do I rotate and trim flowers in the Arrangement Studio?","acceptedAnswer":{"@type":"Answer","text":"Select a flower and drag the round arrow handle above it to rotate by mouse, or drag the handle below it to trim the stem shorter. Sliders are also available for fine adjustment."}},
       {"@type":"Question","name":"Can I lock flowers in the Arrangement Studio?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select a flower and click the lock icon to freeze it in place while you arrange the rest, then unlock it any time."}},
-      {"@type":"Question","name":"Can you match a specific colour palette?","acceptedAnswer":{"@type":"Answer","text":"Send us a swatch, Pantone reference or inspiration photo with your design. We will select the closest match from our range and confirm it with a sample before a bulk order."}},
+      {"@type":"Question","name":"Can you match a specific colour palette?","acceptedAnswer":{"@type":"Answer","text":"Send a swatch or inspiration photo with your design and we will help you find the closest match in the collection."}},
       {"@type":"Question","name":"I have a reference photo of a look I love - can you match it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Send us a photo of the on-site effect you want (a real photo of a real installation, not an AI mock-up) and tell us the size of your venue or stage area. We will put together the full flower selection for you and keep refining it until you are satisfied - nothing ships before that."}}
     ]
   }
@@ -159,6 +159,7 @@
     .faq-item h3{font-family:var(--font);font-size:14px;margin:0 0 5px;}
     .faq-item p{font-size:13px;color:var(--c-body);margin:0;}
   </style>
+<script src="assets/js/store-config.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -166,11 +167,11 @@
       <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/logo-evonne.png" alt="Evonne Flora Co."></a>
       <nav><ul class="nav-links" id="navLinks">
         <li><a href="products.html">Collections</a></li>
-        <li><a href="onsite.html">On-Site Gallery</a></li>
+        <li><a href="onsite.html">Look Gallery</a></li>
         <li><a href="about.html">Studio</a></li>
         <li><a href="blog/index.html">Journal</a></li>
         <li><a href="contact.html">Contact</a></li>
-        <li><a href="contact.html" class="btn btn-primary nav-cta">Request a Quote</a></li>
+        <li><a href="products.html" class="btn btn-primary nav-cta">Shop Collections</a></li>
       </ul></nav>
       <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
     </div>
@@ -183,7 +184,7 @@
       <div class="studio-head">
         <p class="eyebrow">Free styling tool</p>
         <h1>Arrangement Studio</h1>
-        <p class="lead-lg muted">Drag flowers onto the canvas, try a palette, and see your arrangement come together. When it feels right, send us the design — we'll quote the flowers for you.</p>
+        <p class="lead-lg muted">Drag flowers onto the canvas, try a palette, and see your arrangement come together. Upload your own vase, stand or table to preview it in place.</p>
       </div>
 
       <div class="studio-grid">
@@ -192,7 +193,7 @@
           <div class="cat-tabs" id="catTabs"></div>
           <div class="view-tabs" id="viewTabs"></div>
           <div class="flower-grid" id="flowerGrid"></div>
-          <div class="palette-tip">Click a flower to add it, or drag it onto the canvas. For styles with more than one colour, tap a colour dot below the image to switch before adding.</div>
+          <div class="palette-tip" data-closed-hide>Click a flower to add it, or drag it onto the canvas. For styles with more than one colour, tap a colour dot below the image to switch before adding.</div>
         </div>
 
         <div class="panel canvas-panel">
@@ -245,7 +246,7 @@
           <div class="summary-body">
             <div id="summaryList"><div class="empty-note">Your flowers will be listed here.<br/>Add a few on the canvas to begin.</div></div>
             <div class="sum-total" id="sumTotal" style="display:none;">Total stems: <b id="totalNum">0</b></div>
-            <a href="#" class="btn btn-primary quote-btn" id="quoteBtn">Get a quote for this design</a>
+            <a href="#" class="btn btn-primary quote-btn" id="quoteBtn">New stems coming soon</a>
             <button class="copy-btn" id="copyBtn">Copy flower list</button>
           </div>
         </div>
@@ -259,7 +260,7 @@
       <h2>From preview to quote in three steps</h2>
       <div class="how-step"><div class="n">1</div><div><h3 style="font-family:var(--font);font-size:14px;margin:0;">Style freely</h3><p>Drag flowers from the palette onto the canvas. Resize, rotate and layer them until the look feels right.</p></div></div>
       <div class="how-step"><div class="n">2</div><div><h3 style="font-family:var(--font);font-size:14px;margin:0;">Get your list</h3><p>We collect every flower you used — names and quantities — so nothing gets lost in translation.</p></div></div>
-      <div class="how-step"><div class="n">3</div><div><h3 style="font-family:var(--font);font-size:14px;margin:0;">We quote &amp; sample</h3><p>Send the design with your date, volume and palette. We confirm stock, colours and a sample before you order.</p></div></div>
+      <div class="how-step"><div class="n">3</div><div><h3 style="font-family:var(--font);font-size:14px;margin:0;">Save your list</h3><p>Your flower list stays with the design, so you know exactly which stems and colours to look for.</p></div></div>
     </div>
   </section>
 
@@ -268,7 +269,7 @@
       <div style="border:1px solid var(--c-line);border-radius:16px;padding:30px 32px;background:#fff;">
         <p class="eyebrow">Our promise</p>
         <h2 style="font-family:var(--font-serif);margin:6px 0 10px;">Have a look you love, but not sure how to build it?</h2>
-        <p style="color:var(--c-body);">Send us a photo of the on-site effect you want — a real photo of a real installation, not an AI mock-up — and tell us the size of your venue or stage area. We will select and match every flower for you, and keep refining the combination until you are satisfied. <strong>Nothing ships until you say it's right.</strong> That is our standard, and we don't move from it.</p>
+        <p style="color:var(--c-body);">Send us a real photo of the effect you love — a real room or installation, not an AI mock-up — and tell us the size of your table, shelf or stage area. We will select and match the flowers with you, and keep refining the combination until it feels right.</p>
       </div>
     </div>
   </section>
@@ -277,14 +278,14 @@
     <div class="container" style="max-width:900px;">
       <p class="eyebrow">FAQ</p>
       <h2>Good to know</h2>
-      <div class="faq-item"><h3>Is the Arrangement Studio free?</h3><p>Yes. It's a free styling tool for florists, wedding planners and event decorators. Preview combinations and send us the finished design for a quote.</p></div>
-      <div class="faq-item"><h3>Can I order the exact flowers I use?</h3><p>Yes. Click "Get a quote for this design" and the list of every flower in your design is filled into our inquiry form, so we can confirm availability, colours and volume.</p></div>
+      <div class="faq-item"><h3>Is the Arrangement Studio free?</h3><p>Yes. It's a free styling tool for personal styling, weddings and celebrations — preview combinations with your own vase, stand or table.</p></div>
+      <div class="faq-item"><h3>Can I order the exact flowers I use?</h3><p>Yes. Every flower in your design is listed in the panel, with the exact colour you chose.</p></div>
       <div class="faq-item"><h3>Are these real or faux flowers?</h3><p>All flowers here are lifelike faux flowers selected for weddings and events. They don't wilt and can be kept or reused afterwards.</p></div>
       <div class="faq-item"><h3>Can I switch between colours of the same flower?</h3><p>Yes. If a style comes in more than one colour, its card shows small colour dots. Click a dot to preview that colour, then click the card or drag it onto the canvas — your quote list records the exact colour you used.</p></div>
       <div class="faq-item"><h3>Can I use my own vase, flower stand, table or arch?</h3><p>Yes. There are no preset containers — click the ＋ in the Container bar to upload a photo of whatever you're arranging into: a vase, flower stand, table, arch or other prop. A plain background is removed automatically. You can drag and resize the container, and use "Cover stems" to tuck stems behind its front edge. Saved containers stay in this browser only.</p></div>
       <div class="faq-item"><h3>How do I rotate a flower or trim its stem?</h3><p>Select a flower, then drag the round arrow handle above it to rotate with your mouse, or drag the handle below it to shorten the stem. The sliders stay available if you want finer control.</p></div>
       <div class="faq-item"><h3>Can I lock flowers I've already placed?</h3><p>Yes. Select a flower and click the lock icon to freeze it in place, so it won't move while you arrange the rest. Locked layers can be unlocked any time.</p></div>
-      <div class="faq-item"><h3>Can you match my colour palette?</h3><p>Send a swatch, Pantone reference or inspiration photo with your design. We will select the closest match and confirm it with a sample before a bulk order.</p></div>
+      <div class="faq-item"><h3>Can you match my colour palette?</h3><p>Send a swatch or inspiration photo with your design and we will help you find the closest match in the collection.</p></div>
       <div class="faq-item"><h3>I have a reference photo of a look I love — can you match it?</h3><p>Yes. Send us a photo of the on-site effect you want (a real photo of a real installation, not an AI mock-up) and tell us the size of your venue or stage area. We will put together the full flower selection for you and keep refining it until you are satisfied — nothing ships before that.</p></div>
     </div>
   </section>
@@ -292,16 +293,16 @@
   <section class="section section-soft">
     <div class="container" style="text-align:center;">
       <h2 style="font-family:var(--font-serif);">Have a design ready?</h2>
-      <p class="muted">Send it over and we'll come back with flowers, colours and a quote within one business day.</p>
-      <a href="contact.html" class="btn btn-primary" style="margin-top:14px;">Request a Quote</a>
+      <p class="muted">Send it over and we'll come back with flower and colour suggestions within one business day.</p>
+      <a href="contact.html" class="btn btn-primary" style="margin-top:14px;">Get in touch</a>
     </div>
   </section>
 
   <div class="toast" id="toast"></div>
 
   <script src="assets/js/arrange-data.js"></script>
-  <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/site-tools.js?v=3" defer></script>
+  <script src="assets/js/main.js?v=8" defer></script>
+  <script src="assets/js/site-tools.js?v=5" defer></script>
   <script>
   (function(){
     'use strict';
@@ -315,6 +316,15 @@
     var items=[], zTop=10, selected=null, activeCat='all', activeView='all', uid=0, toastTimer;
 
     var FLOWERS = F.filter(function(f){return !f.hidden;});
+    if (window.CATALOG_LIVE === false) {
+      FLOWERS = [];
+      document.getElementById('flowerCount').textContent = 'Coming soon';
+      grid.innerHTML = '<div class="coming-soon-inline" style="grid-column:1/-1;">New stems are being curated — the flower palette will return with our new collection.</div>';
+      var qb = document.getElementById('quoteBtn'), cp = document.getElementById('copyBtn');
+      if (qb) qb.style.display = 'none';
+      if (cp) cp.style.display = 'none';
+      return;
+    }
     document.getElementById('flowerCount').textContent = FLOWERS.length + ' flowers';
 
     /* 机位筛选（波比 12-18：花材图有俯拍/平视之分，俯拍团簇插进平视花瓶会不自然） */

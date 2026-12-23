@@ -12,6 +12,15 @@
   var elCount = document.getElementById("decorCount");
   if (!elGrid) return;
 
+  /* 商品全下架期（2026-12-23）：只显示上新预告，不渲染任何 SKU */
+  if (window.CATALOG_LIVE === false) {
+    if (elChips) elChips.style.display = "none";
+    if (elCount) elCount.style.display = "none";
+    if (elEmpty) elEmpty.style.display = "none";
+    elGrid.innerHTML = window.storeClosedHTML ? window.storeClosedHTML() : "";
+    return;
+  }
+
   var io = null;
   if ("IntersectionObserver" in window) {
     io = new IntersectionObserver(function (entries) {

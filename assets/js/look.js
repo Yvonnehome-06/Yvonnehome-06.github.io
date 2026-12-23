@@ -54,6 +54,7 @@
   var total = 0;
   groups.forEach(function (g) { total += g.items.length; });
   var shots = (x.images && x.images.length) ? x.images : [x.img];
+  var CLOSED = window.CATALOG_LIVE === false;
 
   /* ---------- colour match (part 2: palettes that build this style) ---------- */
   var CM = window.COLOUR_MAP;
@@ -106,9 +107,19 @@
     return '<button type="button" class="set-thumb' + (i === 0 ? " active" : "") + '" data-src="' + esc(s) + '"><img src="' + esc(s) + '" alt="" loading="lazy" /></button>';
   }).join("") : "";
 
+  var heroEyebrow = esc(scene ? scene.en : "Installation") + (CLOSED ? "" : " · " + total + " materials");
+  var heroActions = CLOSED
+    ? '<a class="btn btn-primary btn-lg" href="onsite.html">More looks</a>' +
+      '<a class="btn btn-ghost btn-lg" href="index.html">Back to home</a>'
+    : '<a class="btn btn-primary btn-lg" href="contact.html?look=' + esc(x.id) + '">Ask about this look</a>' +
+      '<a class="btn btn-ghost btn-lg" href="onsite.html' + (x.colors && x.colors[0] ? "?color=" + esc(x.colors[0]) : "") + '">More looks in this palette</a>';
+  var heroNote = CLOSED
+    ? "A real installation from our studio archive, shared as styling inspiration. Our new collection will be listed here soon."
+    : "Every piece below is colour-verified and packed for transit. Colours and stem lengths can be adjusted to your palette — ask for a quote with your quantities.";
+
   el.innerHTML =
     '<div class="container set-crumb"><a href="index.html">Home</a><span>/</span>' +
-    '<a href="onsite.html">On-Site Gallery</a><span>/</span><span>' + esc(x.title) + '</span></div>' +
+    '<a href="onsite.html">Look Gallery</a><span>/</span><span>' + esc(x.title) + '</span></div>' +
 
     '<section class="container set-hero">' +
       '<div class="set-hero-media">' +
@@ -116,21 +127,20 @@
         (shots.length > 1 ? '<span class="set-shot-count">' + shots.length + ' views</span>' : "") +
       '</div>' +
       '<div class="set-hero-copy">' +
-        '<p class="eyebrow">' + esc(scene ? scene.en : "Installation") + ' · ' + total + ' materials</p>' +
+        '<p class="eyebrow">' + heroEyebrow + '</p>' +
         '<h1>' + esc(x.title) + '</h1>' +
         '<p class="lead">' + esc(x.desc || "") + '</p>' +
         '<div class="look-dots">' + dots + '</div>' +
-        '<div class="hero-actions">' +
-          '<a class="btn btn-primary btn-lg" href="contact.html?look=' + esc(x.id) + '">Request this set</a>' +
-          '<a class="btn btn-ghost btn-lg" href="onsite.html' + (x.colors && x.colors[0] ? "?color=" + esc(x.colors[0]) : "") + '">More looks in this palette</a>' +
-        '</div>' +
-        '<p class="set-note">Every piece below is colour-verified and packed for transit. Colours and stem lengths can be adjusted to your palette — ask for a quote with your quantities.</p>' +
+        '<div class="hero-actions">' + heroActions + '</div>' +
+        '<p class="set-note">' + heroNote + '</p>' +
       '</div>' +
     '</section>' +
 
     (thumbs ? '<div class="container set-thumbs">' + thumbs + '</div>' : "") +
 
-    '<section class="container set-parts">' +
+    (CLOSED
+      ? '<section class="container set-parts">' + (window.storeClosedHTML ? window.storeClosedHTML() : "") + '</section>'
+      : '<section class="container set-parts">' +
       '<div class="section-head"><div><p class="eyebrow">Inside the look</p>' +
       '<h2>What makes up this set</h2></div>' +
       '<span class="set-total">' + groups.length + ' parts · ' + total + ' materials</span></div>' +
@@ -156,9 +166,9 @@
           }).join("") + '</div>' +
         '</div>';
       }).join("") +
-    '</section>' +
+    '</section>') +
 
-    colourSection +
+    (CLOSED ? "" : colourSection) +
 
     '<section class="section section-soft"><div class="container">' +
       '<div class="section-head"><div><p class="eyebrow">Keep browsing</p><h2>More looks in this palette</h2></div>' +
@@ -173,12 +183,13 @@
       }).join("") + '</div>' +
     '</div></section>' +
 
+    (CLOSED ? "" :
     '<section class="cta-band"><div class="container">' +
       '<h3>Need this look for your venue?</h3>' +
       '<p>Send the set name with your quantities and we will confirm availability, colour matching and packing.</p>' +
       '<div class="hero-actions"><a class="btn btn-primary btn-lg" href="contact.html?look=' + esc(x.id) + '">Request a quote for this set</a>' +
-      '<a class="btn btn-ghost btn-lg" href="contact.html">Send a brief</a></div>' +
-    '</div></section>';
+      '<a class="btn btn-ghost btn-lg" href="contact.html">Get in touch</a></div>' +
+    '</div></section>');
 
   /* ---------- hero image switcher ---------- */
   var heroImg = document.getElementById("setHeroImg");

@@ -23,11 +23,11 @@
   var DICT = {
     /* nav + CTA */
     "Collections": { zh: "产品系列", fr: "Collections", es: "Colecciones" },
-    "On-Site Gallery": { zh: "现场案例", fr: "Galerie sur site", es: "Galería in situ" },
+    "Look Gallery": { zh: "实景画廊", fr: "Galerie de looks", es: "Galería de looks" },
     "Studio": { zh: "关于我们", fr: "Studio", es: "Estudio" },
     "Journal": { zh: "博客", fr: "Journal", es: "Diario" },
     "Contact": { zh: "联系我们", fr: "Contact", es: "Contacto" },
-    "Request a Quote": { zh: "索取报价", fr: "Demander un devis", es: "Solicitar presupuesto" },
+    "Shop Collections": { zh: "选购花材", fr: "Voir la collection", es: "Ver la colección" },
     "Request a quote": { zh: "索取报价", fr: "Demander un devis", es: "Solicitar presupuesto" },
     "Colour Family": { zh: "色系", fr: "Famille de couleurs", es: "Familia de colores" },
     "Shop by colour": { zh: "按色系选购", fr: "Acheter par couleur", es: "Comprar por color" },
@@ -85,7 +85,7 @@
     "All notes": { zh: "全部文章", fr: "Tous les articles", es: "Todas las notas" },
     "Colour guides": { zh: "色彩指南", fr: "Guides couleurs", es: "Guías de color" },
     "Styling ideas": { zh: "搭配灵感", fr: "Idées de style", es: "Ideas de estilo" },
-    "Best sellers": { zh: "热销", fr: "Meilleures ventes", es: "Más vendidos" },
+    "Colour edit": { zh: "色系精选", fr: "Sélection couleur", es: "Selección de color" },
     "The colour edit": { zh: "色彩精选", fr: "La sélection couleur", es: "Selección de color" },
     "Roses in every tone": { zh: "各种色调的玫瑰", fr: "Roses dans tous les tons", es: "Rosas en todos los tonos" },
     "Real installations": { zh: "真实案例", fr: "Installations réelles", es: "Instalaciones reales" },
@@ -125,13 +125,13 @@
     "Flowers & Greenery": { zh: "鲜花与绿植", fr: "Fleurs et verdure", es: "Flores y verde" },
     "Start a project": { zh: "开启一个项目", fr: "Démarrer un projet", es: "Iniciar un proyecto" },
     "Tell us what you are planning": { zh: "告诉我们您的计划", fr: "Dites-nous votre projet", es: "Cuéntenos su proyecto" },
-    "Send a brief": { zh: "发送需求", fr: "Envoyer un brief", es: "Enviar un brief" },
-    "Browse the collection": { zh: "浏览产品系列", fr: "Voir la collection", es: "Ver la colección" },
-    "See the full set →": { zh: "查看完整套装 →", fr: "Voir l'ensemble complet →", es: "Ver el set completo →" },
+    "Get in touch": { zh: "联系我们", fr: "Nous contacter", es: "Contáctanos" },
+    "Explore the gallery": { zh: "浏览实景画廊", fr: "Voir la galerie", es: "Ver la galería" },
+    "See the look →": { zh: "查看这个案例 →", fr: "Voir ce look →", es: "Ver este look →" },
     "Explore this colour story": { zh: "探索这个色彩故事", fr: "Découvrir cette palette", es: "Explorar esta paleta" },
     "Ask about this look": { zh: "咨询这个案例", fr: "Se renseigner sur ce look", es: "Consultar sobre este look" },
     "All rights reserved.": { zh: "版权所有。", fr: "Tous droits réservés.", es: "Todos los derechos reservados." },
-    "Artificial florals · Made in China": { zh: "仿真花艺 · 中国制造", fr: "Fleurs artificielles · Fabriqué en Chine", es: "Flores artificiales · Hecho en China" }
+    "Artificial florals · Shipped worldwide": { zh: "仿真花艺 · 全球配送", fr: "Fleurs artificielles · Livraison mondiale", es: "Flores artificiales · Envío mundial" }
   };
 
   var lang = lsGet(K.lang, 'en');

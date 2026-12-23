@@ -616,3 +616,11 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
 .admin-bar button { background: none; border: 0; color: #8A8578; cursor: pointer; font-size: 14px; padding: 0; }
 
 .admin-bar-main { background: var(--c-olive, #6B7A5E); color: #fff !important; padding: 5px 12px; border-radius: 99px; }
+
+/* --- New collection placeholder (CATALOG_LIVE = false) --- */
+.coming-soon { text-align:center; padding:clamp(56px,9vw,110px) 24px; margin:16px 0 8px; border:1px solid var(--c-line); border-radius:var(--radius); background:var(--c-bg-soft); }
+.coming-soon .cs-line { display:block; width:44px; height:1px; background:var(--c-accent); margin:0 auto 26px; }
+.coming-soon h2 { font-family:var(--font-serif); font-size:clamp(24px,2.8vw,34px); font-weight:500; margin:0 0 14px; }
+.coming-soon p:not(.eyebrow) { max-width:48ch; margin:0 auto 26px; font-size:14.5px; line-height:1.75; color:var(--c-body); }
+.coming-soon .hero-actions { justify-content:center; }
+.coming-soon-inline { padding:18px 20px; border:1px solid var(--c-line); border-radius:var(--radius); background:var(--c-bg-soft); font-size:13.5px; line-height:1.7; color:var(--c-body); }

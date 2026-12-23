@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Collections — Artificial Flower Catalog | Evonne Flora Co.</title>
-  <meta name="description" content="Browse 500 artificial flower and greenery styles across 1,352 colours — roses, hydrangeas, peonies, lilies, orchids, greenery, boutonnières, bouquets and more. Click a style to see every colour. Wholesale supply for wedding and event decorators." />
+  <title>Collections — Lifelike Artificial Flowers | Evonne Flora Co.</title>
+  <meta name="description" content="Explore lifelike artificial flowers, greenery and finishing accents for your home, celebrations and seasonal styling. Our collection is being refreshed — new pieces coming soon." />
   <link rel="canonical" href="https://evonneflora.com/products.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:image" content="https://evonneflora.com/assets/img/og-brand.jpg" />
   <link rel="alternate" hreflang="en" href="https://evonneflora.com/products.html" />
-  <link rel="stylesheet" href="assets/css/style.css?v=13" />
+  <link rel="stylesheet" href="assets/css/style.css?v=14" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
@@ -79,6 +79,7 @@
     .onsite-banner .ob-cta { flex:0 0 auto; }
     @media(max-width:640px){ .onsite-banner .ob-cta{ width:100%; } .onsite-banner .ob-cta .btn{ width:100%; justify-content:center; } }
   </style>
+<script src="assets/js/store-config.js"></script>
 </head>
 <body>
 
@@ -88,30 +89,30 @@
       <nav>
         <ul class="nav-links" id="navLinks">
           <li><a href="products.html">Collections</a></li>
-          <li><a href="onsite.html">On-Site Gallery</a></li>
+          <li><a href="onsite.html">Look Gallery</a></li>
           <li><a href="about.html">Studio</a></li>
           <li><a href="blog/index.html">Journal</a></li>
           <li><a href="contact.html">Contact</a></li>
-          <li><a href="contact.html" class="btn btn-primary nav-cta">Request a Quote</a></li>
+          <li><a href="products.html" class="btn btn-primary nav-cta">Shop Collections</a></li>
         </ul>
       </nav>
       <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
     </div>
   </header>
 
-  <div class="container"><p class="crumb"><a href="index.html">Home</a> / Products</p></div>
+  <div class="container"><p class="crumb"><a href="index.html">Home</a> / Collections</p></div>
 
   <section class="section" style="padding-top:24px;">
     <div class="container">
-      <p class="eyebrow">B2B Catalog · 500 styles · 1,352 colours</p>
+      <p class="eyebrow">The studio shop · New edit coming soon</p>
       <h1>Artificial flowers &amp; greenery</h1>
-      <p class="lead-lg muted">Start with a department, then browse by flower type. Each card is one style — click it to see all available colours and sizes, then tell us what you need for a quote.</p>
+      <p class="lead-lg muted">Browse by flower type or colour palette. Our new edit is being put together — in the meantime, explore the look gallery for styling ideas.</p>
 
       <div class="dept-intro">
         <p class="eyebrow">Browse by department</p>
         <div class="cat-grid">
           <a class="cat cat-block" href="products.html?group=flora"><img src="assets/img/flowers/roses/roses-096.jpg" alt="Artificial flowers and greenery" /><div class="cat-label"><h3>Flowers &amp; Greenery</h3><span>Roses, peonies, lilies, foliage &amp; vines</span></div></a>
-          <a class="cat cat-block" href="boutonnieres-corsages.html"><img src="assets/img/flowers/boutonnieres/thumb/boutonnieres-001-01.jpg" alt="Faux boutonnieres and wrist corsages" /><div class="cat-label"><h3>Boutonnières &amp; Corsages</h3><span>31 styles for weddings &amp; events</span></div></a>
+          <a class="cat cat-block" href="boutonnieres-corsages.html"><img src="assets/img/flowers/boutonnieres/thumb/boutonnieres-001-01.jpg" alt="Faux boutonnieres and wrist corsages" /><div class="cat-label"><h3>Boutonnières &amp; Corsages</h3><span>Boutonnières &amp; wrist corsages</span></div></a>
           <a class="cat cat-block" href="decor.html"><img src="assets/img/decor/ribbons/wedding-sash-scene.jpg" alt="Ceremony and event decor" /><div class="cat-label"><h3>Ceremony &amp; Event Decor</h3><span>Drapery, candles, arches, ribbons &amp; table styling</span></div></a>
           <a class="cat cat-block" href="seasonal.html"><img src="assets/img/newitems/halloween-998.jpg" alt="Seasonal and holiday picks" /><div class="cat-label"><h3>Seasonal &amp; Holiday</h3><span>Halloween, Valentine's &amp; Christmas</span></div></a>
         </div>
@@ -121,14 +122,14 @@
         <span class="ob-ic">🌷</span>
         <span class="ob-txt">
           <h3>See it on site</h3>
-          <p>A skilled florist deserves great materials — see what our premium artificial flowers look like in real weddings, events and displays.</p>
+          <p>See how our artificial flowers and greenery look in real homes, weddings and seasonal displays.</p>
         </span>
-        <span class="ob-cta"><span class="btn btn-primary">View On-Site Gallery →</span></span>
+        <span class="ob-cta"><span class="btn btn-primary">View Look Gallery →</span></span>
       </a>
 
       <div class="catalog-toolbar">
         <input id="catSearch" class="catalog-search" type="search" placeholder="Search a flower or colour (e.g. rose, pink, eucalyptus)…" />
-        <span class="catalog-count" id="catCount">500 styles</span>
+        <span class="catalog-count" id="catCount"></span>
       </div>
       <div class="chips" id="catChips"></div>
       <div class="color-dots" id="colorDots"></div>
@@ -140,9 +141,9 @@
 
   <section class="section section-soft" style="text-align:center;">
     <div class="container">
-      <h2>Can't find the exact flower?</h2>
-      <p class="muted" style="max-width:54ch;margin:0 auto 18px;">Need something specific? We select and source artificial florals to your brief — flower type, colour, stem length, bundling and packaging. Send a photo or brief and we'll quote.</p>
-      <a href="contact.html" class="btn btn-primary btn-lg">Send your brief</a>
+      <h2>Looking for something specific?</h2>
+      <p class="muted" style="max-width:54ch;margin:0 auto 18px;">Tell us the colour or occasion you have in mind and we'll let you know when matching pieces join the collection.</p>
+      <a href="contact.html" class="btn btn-primary btn-lg">Get in touch</a>
     </div>
   </section>
 
@@ -151,13 +152,13 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/logo-evonne-light.png" alt="Evonne Flora Co."></a>
-          <p style="margin-top:14px;max-width:34ch;">Artificial flowers and greenery for wedding, event and holiday decorators — shipped from China to countries worldwide.</p>
+          <p style="margin-top:14px;max-width:34ch;">Lifelike artificial flowers and greenery for home, celebrations and seasonal styling — selected and shipped worldwide.</p>
         </div>
         <div>
           <h4>Explore</h4>
-          <p><a href="products.html">Product Catalog</a></p>
-          <p><a href="onsite.html">Project Showcase</a></p>
-          <p><a href="about.html">About Us</a></p>
+          <p><a href="products.html">Collections</a></p>
+          <p><a href="onsite.html">Look Gallery</a></p>
+          <p><a href="about.html">Our Studio</a></p>
           <p><a href="contact.html">Contact Us</a></p>
         </div>
         <div>
@@ -167,7 +168,7 @@
           <div class="footer-social" aria-label="Follow us"></div>
         </div>
       </div>
-      <div class="footer-bottom"><span>© <span id="year"></span> Evonne Flora Co. All rights reserved.</span><span>Made in China</span></div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Evonne Flora Co. All rights reserved.</span><span>Curated florals · Shipped worldwide</span></div>
     </div>
   </footer>
 
@@ -184,21 +185,21 @@
         <h3 id="lbTitle"></h3>
         <p id="lbDesc"></p>
         <div id="lbProducts"></div>
-        <a href="contact.html" class="btn btn-primary btn-block" style="margin-top:14px;">Ask about this style</a>
+        <a href="contact.html" class="btn btn-primary btn-block" style="margin-top:14px;">Get in touch</a>
       </div>
     </div>
   </div>
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"CollectionPage","name":"Evonne Flora Co. Artificial Flower Catalog","url":"https://evonneflora.com/products.html","description":"500 artificial flower and greenery styles in 13 categories, with 1,352 colours, for wedding and event decorators."}
+  {"@context":"https://schema.org","@type":"CollectionPage","name":"Evonne Flora Co. Collections","url":"https://evonneflora.com/products.html","description":"A curated edit of lifelike artificial flowers, greenery and finishing accents for home, wedding and seasonal styling."}
   </script>
   <script src="assets/js/products-aggregated.js" defer></script>
   <script src="assets/js/accessories-data.js" defer></script>
   <script src="assets/js/colour-map.js" defer></script>
   <script src="assets/js/admin-data.js?v=27" defer></script>
-  <script src="assets/js/catalog.js?v=9" defer></script>
+  <script src="assets/js/catalog.js?v=10" defer></script>
   <script src="assets/js/admin-link.js?v=3" defer></script>
-  <script src="assets/js/main.js?v=6"></script>
-  <script src="assets/js/site-tools.js?v=3"></script>
+  <script src="assets/js/main.js?v=8"></script>
+  <script src="assets/js/site-tools.js?v=5"></script>
 </body>
 </html>

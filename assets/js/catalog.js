@@ -42,6 +42,17 @@
   var elNoResult = document.getElementById("noResult");
   if (!elCatalog) return;
 
+  /* 商品全下架期（wave 2026-12-23）：只显示上新预告，不渲染任何 SKU */
+  if (window.CATALOG_LIVE === false) {
+    [".catalog-toolbar", "#catChips", "#colorDots", "#loadMore", "#noResult",
+     ".dept-intro", ".onsite-banner", ".catalog-cta"].forEach(function (sel) {
+      var n = document.querySelector(sel);
+      if (n) n.style.display = "none";
+    });
+    elCatalog.innerHTML = window.storeClosedHTML ? window.storeClosedHTML() : "";
+    return;
+  }
+
   if ("IntersectionObserver" in window) {
     io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {

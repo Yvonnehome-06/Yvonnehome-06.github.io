@@ -40,7 +40,7 @@ var COLOUR_FAMILIES = [
 var MEGA_MENU = [
   { nav: "Colour Family", swatches: true,
     href: "onsite.html",
-    promo: { img: "assets/img/flowers/roses/roses-096.jpg", kicker: "Best sellers", title: "Roses in every tone", href: "products.html?group=flora#roses" } },
+    promo: { img: "assets/img/flowers/roses/roses-096.jpg", kicker: "Colour edit", title: "Roses in every tone", href: "products.html?group=flora#roses" } },
   { nav: "Collections", cols: [
       { h: "Flowers & Greenery", links: [
           ["Roses", "products.html?group=flora#roses"], ["Hydrangeas", "products.html?group=flora#hydrangeas"],
@@ -61,7 +61,7 @@ var MEGA_MENU = [
           ["Christmas", "products.html?holiday=christmas"], ["Browse all seasons →", "seasonal.html"]
       ]}
     ], promo: { img: "assets/img/flowers/roses/roses-096.jpg", kicker: "The colour edit", title: "Roses in every tone", href: "products.html?group=flora#roses" } },
-  { nav: "On-Site Gallery", cols: [
+  { nav: "Look Gallery", cols: [
       { h: "By Setting", links: [
           ["Weddings", "onsite.html?scene=wedding"], ["Parties", "onsite.html?scene=party"],
           ["Store & Display", "onsite.html?scene=store"], ["All on-site looks →", "onsite.html"]
@@ -76,7 +76,7 @@ var MEGA_MENU = [
       { h: "About the Studio", links: [
           ["Our story", "about.html"], ["How we verify quality", "quality.html"],
           ["Arrangement Studio — design tool", "arrange.html"],
-          ["Request a quote", "contact.html"], ["Contact us", "contact.html"]
+          ["Get in touch", "contact.html"], ["Contact us", "contact.html"]
       ]}
     ] },
   { nav: "Journal", cols: [

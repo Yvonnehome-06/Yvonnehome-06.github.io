@@ -8,6 +8,7 @@
   var SCENES = window.ONSITE_SCENES || [];
   var COLORS = window.ONSITE_COLORS || [];
   var PRODUCTS = window.LOOK_PRODUCTS || {};
+  var CLOSED = window.CATALOG_LIVE === false;
 
   var elGrid = document.getElementById("onsiteGrid");
   var elSceneGrid = document.getElementById("sceneGrid");
@@ -119,7 +120,7 @@
   // --- shop-the-look rail: aggregate products for the active scene/colour ---
   function renderLookPanel(list) {
     if (!elLook) return;
-    if (activeScene === "all") { elLook.innerHTML = ""; return; }
+    if (CLOSED || activeScene === "all") { elLook.innerHTML = ""; return; }
     // round-robin across cases so one case with a long breakdown can't
     // crowd out every other look in the same scene
     var buckets = list.map(function(x){
@@ -204,8 +205,8 @@
         '<div class="onsite-cap"><h3>'+esc(x.title)+'</h3><p>'+esc(sceneName(x.scene))+'</p>' +
         '<span class="look-btn">View look →</span>' +
         (nPhotos > 1 ? '<span class="look-count">'+nPhotos+' photos</span>' : '') +
-        (nMat && nPhotos <= 1 ? '<span class="look-count">'+nMat+' materials</span>' : '') +
-        '<a class="look-setlink" href="look.html?case='+esc(x.id)+'">Full set breakdown →</a>' +
+        (!CLOSED && nMat && nPhotos <= 1 ? '<span class="look-count">'+nMat+' materials</span>' : '') +
+        (!CLOSED ? '<a class="look-setlink" href="look.html?case='+esc(x.id)+'">Full set breakdown →</a>' : '') +
         '</div>';
       elGrid.appendChild(node);
       node.addEventListener("click", function(){ openLightbox(current.indexOf(x)); });
@@ -284,13 +285,17 @@
     var x = current[i];
     lbTitle.textContent = x.title;
     lbDesc.textContent = x.desc + "  ·  " + sceneName(x.scene);
-    var html = materialGroups(x);
-    if (!html) {
-      html = '<div class="lb-mats-head"><span>What is in this look</span><span>'+(x.products||[]).length+' products</span></div><div class="lb-mats">';
-      (x.products||[]).forEach(function(k){ html += miniCard(k, ""); });
-      html += '</div><a class="lb-setpage" href="look.html?case='+esc(x.id)+'">Open the full set page →</a>';
+    if (CLOSED) {
+      lbProds.innerHTML = '<div class="coming-soon-inline">Our new collection is being curated — the individual stems and accents in this look will be listed here soon.</div>';
+    } else {
+      var html = materialGroups(x);
+      if (!html) {
+        html = '<div class="lb-mats-head"><span>What is in this look</span><span>'+(x.products||[]).length+' products</span></div><div class="lb-mats">';
+        (x.products||[]).forEach(function(k){ html += miniCard(k, ""); });
+        html += '</div><a class="lb-setpage" href="look.html?case='+esc(x.id)+'">Open the full set page →</a>';
+      }
+      lbProds.innerHTML = html;
     }
-    lbProds.innerHTML = html;
     showShot();
     lb.classList.add("open"); document.body.style.overflow="hidden";
   }

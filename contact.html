@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Request a Quote — Artificial Flowers | Evonne Flora Co.</title>
-  <meta name="description" content="Request a wholesale quote for artificial flowers and greenery. Tell Evonne Flora Co. your flower types, colours and volume — reply within 1 business day." />
+  <title>Contact — Evonne Flora Co.</title>
+  <meta name="description" content="Questions about our artificial flowers, a colour palette or the new collection? Write to Evonne Flora Co. — we reply within 1 business day." />
   <link rel="canonical" href="https://evonneflora.com/contact.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:image" content="https://evonneflora.com/assets/img/og-brand.jpg" />
   <link rel="alternate" hreflang="en" href="https://evonneflora.com/contact.html" />
-  <link rel="stylesheet" href="assets/css/style.css?v=13" />
+  <link rel="stylesheet" href="assets/css/style.css?v=14" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
@@ -17,8 +17,8 @@
 {
   "@context": "https://schema.org",
   "@type": "ContactPage",
-  "name": "Request a Quote — Evonne Flora Co.",
-  "description": "Request a wholesale quote for artificial flowers and greenery. Tell Evonne Flora Co. your flower types, colours and volume — reply within 1 business day.",
+  "name": "Contact — Evonne Flora Co.",
+  "description": "Questions about our artificial flowers, a colour palette or the new collection? Write to Evonne Flora Co. — we reply within 1 business day.",
   "url": "https://evonneflora.com/contact.html",
   "provider": {
     "@type": "Organization",
@@ -27,6 +27,7 @@
   }
 }
   </script>
+<script src="assets/js/store-config.js"></script>
 </head>
 <body>
 
@@ -36,11 +37,11 @@
       <nav>
         <ul class="nav-links" id="navLinks">
           <li><a href="products.html">Collections</a></li>
-          <li><a href="onsite.html">On-Site Gallery</a></li>
+          <li><a href="onsite.html">Look Gallery</a></li>
           <li><a href="about.html">Studio</a></li>
           <li><a href="blog/index.html">Journal</a></li>
           <li><a href="contact.html">Contact</a></li>
-          <li><a href="contact.html" class="btn btn-primary nav-cta">Request a Quote</a></li>
+          <li><a href="products.html" class="btn btn-primary nav-cta">Shop Collections</a></li>
         </ul>
       </nav>
       <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
@@ -52,14 +53,14 @@
   <section class="section" style="padding-top:24px;">
     <div class="container two-col">
       <div>
-        <p class="eyebrow">Start a project</p>
-        <h1>Tell us what you need</h1>
-        <p class="lead-lg muted">Tell us the venue, the palette and the volume — the more detail you share, the tighter the quote. Typical response time: <b>1 business day</b>.</p>
+        <p class="eyebrow">Say hello</p>
+        <h1>Get in touch</h1>
+        <p class="lead-lg muted">Questions about a colour, an occasion, or when the new collection arrives? Write to us — we usually reply within <b>1 business day</b>.</p>
         <ul class="checks">
-          <li>Flower types, colours and target look</li>
-          <li>Estimated quantity and reorder cadence</li>
-          <li>Destination market and timeline</li>
-          <li>Sample, custom colour or private-label needs</li>
+          <li>The look or colours you have in mind</li>
+          <li>Whether it's for your home, a wedding or a holiday</li>
+          <li>Your country, so we can confirm shipping</li>
+          <li>Any question about an upcoming piece</li>
         </ul>
         <p class="muted" style="margin-top:18px;">Prefer email? <a href="mailto:Yvonnehome2026@outlook.com">Yvonnehome2026@outlook.com</a></p>
         <p style="margin-top:10px;"><a class="link-arrow" href="quality.html">See how we check every order</a></p>
@@ -68,24 +69,20 @@
       <div class="card form-wrap">
         <form id="inquiryForm" action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value="8c8cd06c-c8ee-466b-b179-fa836d828e0b" />
-          <input type="hidden" name="subject" value="New artificial flower inquiry from Evonne Flora Co. site" />
+          <input type="hidden" name="subject" value="New message from Evonne Flora Co. site" />
           <input type="hidden" name="from_name" value="Evonne Flora Co. Site" />
 
           <div class="field">
             <label for="name">Your name *</label>
             <input id="name" name="name" type="text" required placeholder="Jane Doe" />
           </div>
-          <div class="field">
-            <label for="company">Company *</label>
-            <input id="company" name="company" type="text" required placeholder="Wedding &amp; Event Co." />
-          </div>
-          <div class="field">
-            <label for="email">Work email *</label>
-            <input id="email" name="email" type="email" required placeholder="you@company.com" />
+                    <div class="field">
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com" />
           </div>
           <div class="grid grid-2" style="gap:14px;">
             <div class="field">
-              <label for="country">Destination market</label>
+              <label for="country">Country / region</label>
               <select id="country" name="country">
                 <option>European Union</option>
                 <option>United States</option>
@@ -95,21 +92,22 @@
               </select>
             </div>
             <div class="field">
-              <label for="volume">Est. quantity</label>
-              <select id="volume" name="volume">
-                <option>Under 1,000 stems</option>
-                <option>1,000 – 5,000 stems</option>
-                <option>5,000 – 20,000 stems</option>
-                <option>20,000+ stems</option>
+              <label for="occasion">Occasion</label>
+              <select id="occasion" name="occasion">
+                <option>Home styling</option>
+                <option>Wedding</option>
+                <option>Party or celebration</option>
+                <option>Seasonal &amp; holiday</option>
+                <option>Just browsing</option>
               </select>
             </div>
           </div>
           <div class="field">
-            <label for="product">Flowers &amp; requirements *</label>
-            <textarea id="product" name="message" required placeholder="e.g. Artificial peonies in blush and ivory, 5-head, 2,000 stems, for a wedding decor project in Germany. Target price if any."></textarea>
+            <label for="product">Your message *</label>
+            <textarea id="product" name="message" required placeholder="Tell us what you are looking for — a colour, an occasion, or a piece from the look gallery."></textarea>
           </div>
-          <button type="submit" class="btn btn-primary btn-lg btn-block">Send inquiry</button>
-          <p class="form-note" style="margin-top:10px;">We never share your details. Reply within 1 business day.</p>
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Send message</button>
+          <p class="form-note" style="margin-top:10px;">We never share your details. We reply within 1 business day.</p>
           <p id="formStatus" class="form-status" role="status"></p>
         </form>
       </div>
@@ -121,13 +119,13 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/logo-evonne-light.png" alt="Evonne Flora Co."></a>
-          <p style="margin-top:14px;max-width:34ch;">Artificial flowers and greenery for wedding, event and holiday decorators — shipped from China to countries worldwide.</p>
+          <p style="margin-top:14px;max-width:34ch;">Lifelike artificial flowers and greenery for home, celebrations and seasonal styling — selected and shipped worldwide.</p>
         </div>
         <div>
           <h4>Explore</h4>
-          <p><a href="products.html">Product Catalog</a></p>
-          <p><a href="onsite.html">Project Showcase</a></p>
-          <p><a href="about.html">About Us</a></p>
+          <p><a href="products.html">Collections</a></p>
+          <p><a href="onsite.html">Look Gallery</a></p>
+          <p><a href="about.html">Our Studio</a></p>
           <p><a href="contact.html">Contact Us</a></p>
         </div>
         <div>
@@ -137,14 +135,14 @@
           <div class="footer-social" aria-label="Follow us"></div>
         </div>
       </div>
-      <div class="footer-bottom"><span>© <span id="year"></span> Evonne Flora Co. All rights reserved.</span><span>Made in China</span></div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Evonne Flora Co. All rights reserved.</span><span>Curated florals · Shipped worldwide</span></div>
     </div>
   </footer>
 
   <script src="assets/js/onsite-data.js" defer></script>
   <script src="assets/js/onsite-products.js" defer></script>
-  <script src="assets/js/main.js?v=6"></script>
-  <script src="assets/js/site-tools.js?v=3"></script>
+  <script src="assets/js/main.js?v=8"></script>
+  <script src="assets/js/site-tools.js?v=5"></script>
   <script>
   /* Prefill the inquiry when arriving from a set page (?look=<case id>) */
   document.addEventListener("DOMContentLoaded", function () {
@@ -167,9 +165,9 @@
     });
     var ta = document.getElementById("product");
     if (ta && !ta.value) {
-      ta.value = "I would like a quote for this set: " + x.title +
-        (x.desc ? " (" + x.desc + ")" : "") + "\n\nMaterials:\n" + lines.join("\n") +
-        "\n\nQuantities needed: \nDelivery country and date: ";
+      ta.value = "I am interested in this look: " + x.title +
+        (x.desc ? " (" + x.desc + ")" : "") + "\n\nPieces in this look:\n" + lines.join("\n") +
+        "\n\nAny questions: ";
       ta.focus();
     }
   });
@@ -181,10 +179,9 @@
     try { raw = JSON.parse(localStorage.getItem("evArrangement") || "null"); } catch (e) {}
     var ta = document.getElementById("product");
     if (raw && raw.text && ta && !ta.value) {
-      ta.value = "I designed this arrangement in your Arrangement Studio. Please quote the following flowers:\n\n"
+      ta.value = "I put together this arrangement in your Arrangement Studio:\n\n"
         + raw.text
-        + "\n\nTotal stems in design: " + (raw.total || "—")
-        + "\nQuantities needed (may differ from the design): \nDelivery country and date: ";
+        + "\n\nTotal stems in design: " + (raw.total || "—") + "\n";
       ta.focus();
       try { localStorage.removeItem("evArrangement"); } catch (e) {}
       var note = document.createElement("p");

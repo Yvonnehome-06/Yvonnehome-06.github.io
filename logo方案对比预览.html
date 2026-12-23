@@ -38,6 +38,7 @@
   .footsim .fcol b{display:block;color:#EFEDE3;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;font-weight:600}
   .note{font-size:12.5px;color:#6a6a70;margin:10px 0 0}
 </style>
+<script src="assets/js/store-config.js"></script>
 </head>
 <body>
 <div class="bar"><h1>Logo 方案对比预览</h1><span class="tag">仅预览文件 · 线上站点未改动</span></div>
@@ -66,7 +67,7 @@ document.getElementById('root').innerHTML = OPTIONS.map(function(o){
       '<div class="navsim"><div class="posterbox"><img src="'+o.poster+'" alt=""/></div></div>' :
       '<div class="navsim"><div class="logo"><img src="'+o.img+'" alt=""/></div>'+
       '<div class="links"><a href="#">Collections</a><a href="#">Studio</a><a href="#">Journal</a><a href="#">Contact</a>'+
-      '<span class="btn">Request a Quote</span></div></div>') +
+      '<span class="btn">Get in touch</span></div></div>') +
     (o.poster ? '' : '<div class="footsim"><div class="flogo"><img src="'+o.light+'" alt=""/></div>'+
       '<div class="fcol"><b>Explore</b>Product Catalog<br/>Project Showcase<br/>About Us<br/>Contact Us</div>'+
       '<div class="fcol"><b>Contact Us</b>Yvonnehome2026@outlook.com<br/>WhatsApp: +86 187 0774 6742</div></div>') +
