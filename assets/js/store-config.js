@@ -4,6 +4,23 @@
    后台商品库 site-admin/data/products.json 不在本开关影响范围内，可正常编辑。 */
 window.CATALOG_LIVE = false;
 
+/* 参数页 noindex（GSC 2026-12-23 诊断：products.html?q= 参数页占收录名额）
+   products.html?q=xxx 是客户端渲染的参数变体，无独立内容价值；
+   Google 渲染 JS 时会执行此脚本，把该 URL 排除出索引。主 URL products.html 不受影响。 */
+(function () {
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var keys = Array.from(q.keys());
+    var paramPages = ['q', 'scene', 'color', 'case', 'look', 'lang'];
+    if (keys.some(function (k) { return paramPages.indexOf(k) !== -1; })) {
+      var m = document.createElement('meta');
+      m.name = 'robots';
+      m.content = 'noindex, follow';
+      document.head.appendChild(m);
+    }
+  } catch (e) { /* ignore */ }
+})();
+
 window.storeClosedHTML = function (prefix) {
   prefix = prefix || "";
   return '<div class="coming-soon">' +
