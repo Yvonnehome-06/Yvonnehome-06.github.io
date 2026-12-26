@@ -8,6 +8,7 @@
   var AC = window.ADMIN_CATALOG;
   var DATA = AC ? AC.products : (window.PRODUCT_AGG || []).concat(window.ACCESSORY_AGG || []);
   var STORE_CATS = window.STORE_CATS || [];
+  var PALETTES = window.STORE_PALETTES || [];
   var CATS = STORE_CATS.length ? STORE_CATS : (AC ? AC.cats : (window.PRODUCT_CATS || []).concat(window.ACCESSORY_CATS || []));
   var PAGE = 60, shown = PAGE;
   var GROUP_CATS = {
@@ -30,7 +31,27 @@
   var COLOR_FAMILIES = (CM && CM.families) || [];
   var famsOf = (CM && CM.famsOf) || function () { return {}; };
   var activeColor = "";
-  DATA.forEach(function (x) { x._fams = famsOf(x); });
+  /* 色系归属：优先后台录入的 palette 字段；旧商品按已有色系引擎兜底映射 */
+  var FAM_TO_PALETTE = { pink: "romantic-pink", red: "passionate-red", purple: "lavender-purple",
+    orange: "vintage-earth", black: "vintage-earth", multi: "vintage-earth", yellow: "vintage-earth", green: "vintage-earth" };
+  function paletteOf(x) {
+    if (x.palette) return x.palette;
+    var fams = x._fams || {};
+    var keys = Object.keys(fams);
+    for (var i = 0; i < keys.length; i++) if (FAM_TO_PALETTE[keys[i]]) return FAM_TO_PALETTE[keys[i]];
+    return "";
+  }
+  function paletteInfo(slug) {
+    for (var i = 0; i < PALETTES.length; i++) if (PALETTES[i].slug === slug) return PALETTES[i];
+    return null;
+  }
+  function priceText(v) {
+    if (v === null || v === undefined || v === "") return "";
+    var n = Number(v);
+    if (!isFinite(n) || n <= 0) return "";
+    return "$" + (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, "");
+  }
+  DATA.forEach(function (x) { x._fams = famsOf(x); x._palette = paletteOf(x); });
   var activeGroup = "";
   var filtered = DATA.slice();
   var io = null;
@@ -73,17 +94,25 @@
 
   function card(item, i) {
     var count = item.count || 1;
-    var extra = [item.heads, item.material].filter(Boolean).join(" · ");
+    var extra = [item.size, item.heads, item.material].filter(Boolean).join(" · ");
+    var pal = paletteInfo(item._palette);
+    var price = priceText(item.price);
+    var meta = [item.paletteCn || (pal ? pal.en : ""), item.catCn].filter(Boolean).join(" · ");
     return '' +
       '<div class="prod" data-card="' + i + '" data-pid="' + esc(item.id || "") + '">' +
         '<div class="thumb">' +
           '<img data-src="' + esc(item.thumb) + '" alt="' + esc(item.name) + '" loading="lazy" />' +
-          (count > 1 ? '<span class="style-count">' + count + ' colours</span>' : '') +
+          (count > 1 ? '<span class="style-count">' + count + ' options</span>' : '') +
         '</div>' +
         '<div class="body">' +
           '<h3>' + esc(item.name) + '</h3>' +
-          '<p class="meta">' + esc(item.catCn) + (count > 1 ? ' · ' + count + ' options' : '') + '</p>' +
-          '<div class="tags"><span class="tag">' + esc(item.base) + '</span>' + (extra ? '<span class="tag">' + esc(extra) + '</span>' : '') + '</div>' +
+          '<p class="meta">' + esc(meta || item.catCn) + '</p>' +
+          '<div class="tags">' +
+            (pal ? '<span class="tag palette-tag"><span class="pdot" style="background:' + esc((pal.sw || [])[1] || "#ccc") + '"></span>' + esc(pal.en) + '</span>' : '') +
+            (item.base ? '<span class="tag">' + esc(item.base) + '</span>' : '') +
+            (extra ? '<span class="tag">' + esc(extra) + '</span>' : '') +
+          '</div>' +
+          (price ? '<p class="price">' + price + '</p>' : '') +
         '</div>' +
       '</div>';
   }
@@ -150,17 +179,30 @@
     render(true);
   }
 
-  /* --- colour dots row (Ling-style shop-by-colour) --- */
+  /* --- colour stories (4 palettes) / legacy colour dots fallback --- */
   var elColorDots = document.getElementById("colorDots");
   if (elColorDots) {
     var cCounts = {};
     DATA.forEach(function (x) { Object.keys(x._fams || {}).forEach(function (f) { cCounts[f] = (cCounts[f] || 0) + 1; }); });
-    var cHtml = '<button type="button" class="cdot-reset active" data-cf="">All colours</button>';
-    COLOR_FAMILIES.forEach(function (f) {
-      if (!cCounts[f.slug]) return;
-      cHtml += '<button type="button" class="cdot" data-cf="' + esc(f.slug) + '" title="' + esc(f.name) + ' (' + cCounts[f.slug] + ' styles)" aria-label="' + esc(f.name) + '" style="background:' + (f.sw ? f.sw[1] : f.hex || "#ccc") + '"></button>';
-    });
-    elColorDots.innerHTML = cHtml;
+    if (PALETTES.length) {
+      var pCounts = {};
+      DATA.forEach(function (x) { if (x._palette) pCounts[x._palette] = (pCounts[x._palette] || 0) + 1; });
+      var pHtml = '<button type="button" class="palette-chip active" data-cf="">All palettes</button>';
+      PALETTES.forEach(function (p) {
+        pHtml += '<button type="button" class="palette-chip" data-cf="' + esc(p.slug) + '" title="' + esc(p.cn + ' · ' + p.en) + '">' +
+          '<span class="pdot" style="background:linear-gradient(135deg,' + (p.sw || []).join(",") + ')"></span>' +
+          esc(p.en) + (pCounts[p.slug] ? ' <span class="pn">' + pCounts[p.slug] + '</span>' : '') +
+          '</button>';
+      });
+      elColorDots.innerHTML = pHtml;
+    } else {
+      var cHtml = '<button type="button" class="cdot-reset active" data-cf="">All colours</button>';
+      COLOR_FAMILIES.forEach(function (f) {
+        if (!cCounts[f.slug]) return;
+        cHtml += '<button type="button" class="cdot" data-cf="' + esc(f.slug) + '" title="' + esc(f.name) + ' (' + cCounts[f.slug] + ' styles)" aria-label="' + esc(f.name) + '" style="background:' + (f.sw ? f.sw[1] : f.hex || "#ccc") + '"></button>';
+      });
+      elColorDots.innerHTML = cHtml;
+    }
     elColorDots.addEventListener("click", function (e) {
       var b = e.target.closest("[data-cf]"); if (!b) return;
       activeColor = b.dataset.cf || "";
@@ -176,7 +218,10 @@
       var okCat = cat === "all" || x.cat === cat;
       if (!okCat) return false;
       if (activeGroup && GROUP_CATS[activeGroup] && GROUP_CATS[activeGroup].indexOf(x.cat) < 0) return false;
-      if (activeColor && (!x._fams || !x._fams[activeColor])) return false;
+      if (activeColor) {
+        if (PALETTES.length) { if (x._palette !== activeColor) return false; }
+        else if (!x._fams || !x._fams[activeColor]) return false;
+      }
       if (!q) return true;
       var hay = x.name + " " + x.base + " " + x.catCn + " " + x.catEn +
         x.variants.map(function (v) { return v.name + " " + v.cn + " " + v.color + " " + v.sku; }).join(" ");
@@ -239,8 +284,17 @@
     if (!lb || !filtered[i]) return;
     lbIndex = i; shotIndex = 0; currentItem = filtered[i];
     lbTitle.textContent = currentItem.name;
-    lbDesc.textContent = currentItem.catCn + " · " + (currentItem.count || 1) + " option" + (currentItem.count === 1 ? "" : "s") +
-      ". Tell us the colour, size and quantity you need.";
+    var pal = paletteInfo(currentItem._palette);
+    var bits = [currentItem.catCn, (pal ? pal.en : ""), currentItem.size,
+      (currentItem.count || 1) + " option" + (currentItem.count === 1 ? "" : "s")].filter(Boolean);
+    lbDesc.textContent = bits.join(" · ");
+    if (currentItem.desc) lbDesc.textContent += " — " + currentItem.desc;
+    var priceEl = document.getElementById("lbPrice");
+    if (priceEl) {
+      var p = priceText(currentItem.price);
+      priceEl.textContent = p || "";
+      priceEl.style.display = p ? "block" : "none";
+    }
     var ss = shots(currentItem);
     var html = '<div class="lb-mats-head"><span>Available options</span><span>' + ss.length + ' colours / sizes</span></div><div class="lb-mats">';
     ss.forEach(function (v, vi) {
@@ -282,6 +336,15 @@
   // deep link ?q= keyword (used by on-site "shop the look")
   try {
     var params = new URLSearchParams(location.search);
+    var ps = params.get("palette") || "";
+    if (ps && PALETTES.some(function (p) { return p.slug === ps; })) {
+      activeColor = ps;
+      if (elColorDots) elColorDots.querySelectorAll("[data-cf]").forEach(function (x) {
+        x.classList.toggle("active", (x.dataset.cf || "") === activeColor);
+      });
+      filtered = applyFilter("all", "");
+      render(true);
+    }
     var cs = params.get("cat") || "";
     if (cs && CATS.some(function (c) { return c.slug === cs; })) {
       var cb = elChips ? elChips.querySelector('[data-cat="' + cs + '"]') : null;

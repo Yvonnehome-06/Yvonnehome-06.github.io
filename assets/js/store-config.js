@@ -5,27 +5,41 @@
 window.CATALOG_LIVE = false;
 
 /* 新货盘分类体系（2026-12-26 波比初定 6 类）
-   全站分类卡、导航、筛选 chips 的唯一来源；改分类只改这里。
-   CATALOG_LIVE=true 后，后台商品 cat 字段用对应 slug 即可自动归类。 */
+   全站分类卡、导航、筛选 chips 与本地后台的共同唯一来源；改分类只改这里。
+   注意：STORE_CATS / STORE_PALETTES 必须保持合法 JSON 格式（双引号、无尾逗号），
+   site-admin/server.py 会直接解析这两段。CATALOG_LIVE=true 后，后台商品 cat 字段用对应 slug 即可自动归类。 */
 window.STORE_CATS = [
-  { slug: "bridal-bouquets", en: "Bridal Bouquets", cn: "新娘手捧花",
-    desc: "Hand-tied & cascading bouquets for the aisle",
-    img: "assets/img/onsite/gallery/thumb/case-038.jpg" },
-  { slug: "boutonniere-corsage-sets", en: "Boutonnière & Corsage Sets", cn: "胸花腕花套装",
-    desc: "Matching sets for the couple, family & wedding party",
-    img: "assets/img/flowers/boutonnieres/thumb/boutonnieres-001-01.jpg" },
-  { slug: "wedding-floral-sets", en: "Wedding Floral Sets", cn: "婚礼花艺套装",
-    desc: "Coordinated arrangements for the whole ceremony",
-    img: "assets/img/onsite/gallery/thumb/case-003.jpg" },
-  { slug: "welcome-sign-florals", en: "Welcome Sign Floral Sets", cn: "婚礼迎宾牌花艺套装",
-    desc: "Floral framing for welcome boards & entrances",
-    img: "assets/img/onsite/gallery/thumb/case-009.jpg" },
-  { slug: "wedding-vase-florals", en: "Wedding Vase Arrangements", cn: "婚礼瓶花",
-    desc: "Table, pedestal & reception vase florals",
-    img: "assets/img/onsite/gallery/thumb/case-039.jpg" },
-  { slug: "aisle-florals", en: "Aisle & Ceremony Florals", cn: "婚礼路引花艺",
-    desc: "Aisle markers, pew ends & ceremony accents",
-    img: "assets/img/onsite/gallery/thumb/case-064.jpg" }
+  { "slug": "bridal-bouquets", "en": "Bridal Bouquets", "cn": "新娘手捧花",
+    "desc": "Hand-tied & cascading bouquets for the aisle",
+    "img": "assets/img/onsite/gallery/thumb/case-038.jpg" },
+  { "slug": "boutonniere-corsage-sets", "en": "Boutonnière & Corsage Sets", "cn": "胸花腕花套装",
+    "desc": "Matching sets for the couple, family & wedding party",
+    "img": "assets/img/flowers/boutonnieres/thumb/boutonnieres-001-01.jpg" },
+  { "slug": "wedding-floral-sets", "en": "Wedding Floral Sets", "cn": "婚礼花艺套装",
+    "desc": "Coordinated arrangements for the whole ceremony",
+    "img": "assets/img/onsite/gallery/thumb/case-003.jpg" },
+  { "slug": "welcome-sign-florals", "en": "Welcome Sign Floral Sets", "cn": "婚礼迎宾牌花艺套装",
+    "desc": "Floral framing for welcome boards & entrances",
+    "img": "assets/img/onsite/gallery/thumb/case-009.jpg" },
+  { "slug": "wedding-vase-florals", "en": "Wedding Vase Arrangements", "cn": "婚礼瓶花",
+    "desc": "Table, pedestal & reception vase florals",
+    "img": "assets/img/onsite/gallery/thumb/case-039.jpg" },
+  { "slug": "aisle-florals", "en": "Aisle & Ceremony Florals", "cn": "婚礼路引花艺",
+    "desc": "Aisle markers, pew ends & ceremony accents",
+    "img": "assets/img/onsite/gallery/thumb/case-064.jpg" }
+];
+
+/* 新货盘色系（2026-12-26 波比初定 4 色系）
+   同样为前端色系筛选与后台下拉的唯一来源；后台商品 palette 字段填对应 slug。 */
+window.STORE_PALETTES = [
+  { "slug": "romantic-pink", "cn": "浪漫粉色", "en": "Romantic Pink",
+    "desc": "Blush, rose and soft petal tones", "sw": ["#E8B4BC", "#D98E9B", "#F3D6DA"] },
+  { "slug": "vintage-earth", "cn": "复古大地色", "en": "Vintage Earth",
+    "desc": "Terracotta, camel, olive and warm neutrals", "sw": ["#A6886C", "#C4A484", "#7B624C"] },
+  { "slug": "passionate-red", "cn": "热情红色", "en": "Passionate Red",
+    "desc": "Scarlet, crimson and deep burgundy", "sw": ["#A62C2C", "#C64040", "#7E1F24"] },
+  { "slug": "lavender-purple", "cn": "薰衣草紫色", "en": "Lavender Purple",
+    "desc": "Lilac, mauve and dusty violet", "sw": ["#8E7BA6", "#B29BC4", "#6E5D8A"] }
 ];
 
 /* 参数页 noindex（GSC 2026-12-23 诊断：products.html?q= 参数页占收录名额）
@@ -59,6 +73,31 @@ window.storeClosedHTML = function (prefix) {
     '</div>' +
   '</div>';
 };
+
+/* 首页色系条：由 STORE_PALETTES 动态渲染，改色系只改本文件 */
+(function () {
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function render() {
+    var box = document.getElementById("paletteStrip");
+    if (!box || !window.STORE_PALETTES) return;
+    var html = '<div class="palette-strip-head"><p class="eyebrow">Colour stories</p>' +
+      '<span>Four palettes to shape the mood of your day</span></div><div class="palette-list">';
+    window.STORE_PALETTES.forEach(function (p) {
+      var sw = (p.sw || []).join(", ");
+      html += '<a class="palette-pill" href="products.html?palette=' + esc(p.slug) + '">' +
+        '<span class="palette-sw" style="background:linear-gradient(135deg,' + sw + ')"></span>' +
+        '<span class="palette-txt"><strong>' + esc(p.en) + '</strong><small>' + esc(p.desc) + '</small></span>' +
+        '</a>';
+    });
+    box.innerHTML = html + '</div>';
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
+  else render();
+})();
 
 /* 静态商品卡与款式数的下架处理（不删除原 HTML，改 CATALOG_LIVE=true 即恢复） */
 window.addEventListener("DOMContentLoaded", function () {

@@ -38,9 +38,9 @@ var COLOUR_FAMILIES = [
 ];
 
 var MEGA_MENU = [
-  { nav: "Colour Family", swatches: true,
-    href: "onsite.html",
-    promo: { img: "assets/img/flowers/roses/roses-096.jpg", kicker: "Colour edit", title: "Roses in every tone", href: "products.html?group=flora#roses" } },
+  { nav: "Colour Stories", swatches: true,
+    href: "products.html",
+    promo: { img: "assets/img/onsite/gallery/thumb/case-038.jpg", kicker: "Colour edit", title: "Four bridal palettes", href: "products.html" } },
   { nav: "Collections", cols: [
       { h: "Bridal Florals", links: [
           ["Bridal Bouquets", "products.html?cat=bridal-bouquets"],
@@ -99,8 +99,8 @@ function buildMegaMenu() {
       var a = x.querySelector(":scope > a");
       return a && a.textContent.trim() === m.nav;
     });
-    // Colour Family 是动态新增的一级导航项（插在 Collections 之前）
-    if (!li && m.nav === "Colour Family") {
+    // Colour Stories 是动态新增的一级导航项（插在 Collections 之前）
+    if (!li && m.nav === "Colour Stories") {
       li = document.createElement("li");
       li.innerHTML = '<a href="' + href(m.href) + '">' + m.nav + '</a>';
       var collections = Array.prototype.find.call(nav.querySelectorAll(":scope > li"), function (x) {
@@ -124,14 +124,15 @@ function buildMegaMenu() {
     li.classList.add("has-mega");
     var cols = "";
     if (m.swatches) {
-      // 色块 pill 网格（对齐 Ling：每个色系 3 阶色条 + 名称）
-      var pills = COLOUR_FAMILIES.map(function (c) {
-        var bars = c.sw.map(function (h) { return '<i style="background:' + h + '"></i>'; }).join("");
-        return '<a class="swatch-pill" href="' + href("products.html?color=" + c.slug) + '">' +
-          '<span class="swatch-bars">' + bars + '</span><span class="swatch-name">' + c.name + '</span></a>';
+      // 4 色系 pill 网格（单一数据源 store-config.js 的 STORE_PALETTES）
+      var palList = window.STORE_PALETTES || [];
+      var pills = palList.map(function (c) {
+        var bars = (c.sw || []).map(function (h) { return '<i style="background:' + h + '"></i>'; }).join("");
+        return '<a class="swatch-pill" href="' + href("products.html?palette=" + c.slug) + '">' +
+          '<span class="swatch-bars">' + bars + '</span><span class="swatch-name">' + c.en + '</span></a>';
       }).join("");
-      cols = '<div class="mega-colour"><p class="mega-h">Shop by colour</p><div class="swatch-grid">' + pills + '</div>' +
-        '<a class="mega-all" href="' + href("onsite.html") + '">Browse all colours →</a></div>';
+      cols = '<div class="mega-colour"><p class="mega-h">Shop by colour story</p><div class="swatch-grid">' + pills + '</div>' +
+        '<a class="mega-all" href="' + href("products.html") + '">Browse all collections →</a></div>';
     } else {
       cols = m.cols.map(function (c) {
         return '<div class="mega-col"><p class="mega-h">' + c.h + '</p><ul>' +

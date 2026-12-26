@@ -29,7 +29,7 @@
     "Contact": { zh: "联系我们", fr: "Contact", es: "Contacto" },
     "Shop Collections": { zh: "选购花材", fr: "Voir la collection", es: "Ver la colección" },
     "Request a quote": { zh: "索取报价", fr: "Demander un devis", es: "Solicitar presupuesto" },
-    "Colour Family": { zh: "色系", fr: "Famille de couleurs", es: "Familia de colores" },
+    "Colour Stories": { zh: "色系", fr: "Palettes de couleurs", es: "Paletas de color" },
     "Shop by colour": { zh: "按色系选购", fr: "Acheter par couleur", es: "Comprar por color" },
     "Browse all colours →": { zh: "浏览所有色系 →", fr: "Voir toutes les couleurs →", es: "Ver todos los colores →" },
     "Explore →": { zh: "探索 →", fr: "Découvrir →", es: "Explorar →" },
