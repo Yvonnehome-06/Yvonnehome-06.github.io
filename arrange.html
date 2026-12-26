@@ -13,6 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Arrangement Studio — DIY Faux Flower Styling | Evonne Flora Co.</title>
   <meta name="description" content="A free online styling tool for anyone planning a look. Drag lifelike faux flowers onto a canvas, upload your own vase or stand photo, and play with colour and shape." />
+  <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://evonneflora.com/arrange.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:title" content="Arrangement Studio | Evonne Flora Co." />
@@ -314,6 +315,7 @@
   <script>
   (function(){
     'use strict';
+    if (window.STUDIO_LIVE === false) return;
     var F = window.ARRANGE_FLOWERS || [];
     var CATS = {roses:'Roses',peonies:'Peonies',hydrangeas:'Hydrangeas',orchids:'Orchids',lilies:'Lilies',greenery:'Greenery','babys-breath':"Baby's Breath",chrysanthemums:'Chrysanthemums',others:'More'};
     /* 容器：波比 2026-12-19 拍板——取消预设花瓶，改为引导用户自行上传花架 / 花瓶 / 桌子 / 拱门等用具。 */

@@ -182,6 +182,7 @@
 
   /* Prefill from Arrangement Studio DIY design (?from=studio) */
   document.addEventListener("DOMContentLoaded", function () {
+    if (window.STUDIO_LIVE === false) return;
     if (new URLSearchParams(location.search).get("from") !== "studio") return;
     var raw = null;
     try { raw = JSON.parse(localStorage.getItem("evArrangement") || "null"); } catch (e) {}

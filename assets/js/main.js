@@ -118,8 +118,11 @@ function buildMegaMenu() {
       });
       nav.insertBefore(li, collections || nav.firstChild);
     }
-    // Arrangement Studio 一级导航项（波比 2026-12-18：花材设计搭配功能放入导航），插在 Studio 之前
-    if (!nav.querySelector('[data-nav-arrange]')) {
+    // Arrangement Studio 一级导航项（波比 2026-12-18 加入；2026-12-26 用 STUDIO_LIVE 控制开关）
+    if (window.STUDIO_LIVE === false && nav.querySelector('[data-nav-arrange]')) {
+      nav.querySelector('[data-nav-arrange]').style.display = "none";
+    }
+    if (window.STUDIO_LIVE !== false && !nav.querySelector('[data-nav-arrange]')) {
       var arrLi = document.createElement("li");
       arrLi.setAttribute("data-nav-arrange", "1");
       arrLi.innerHTML = '<a href="' + href("arrange.html") + '">Arrangement Studio</a>';
@@ -147,8 +150,11 @@ function buildMegaMenu() {
         ? m.cols.filter(function (c) { return c.h !== "Find Your Look"; })
         : m.cols;
       cols = colsData.map(function (c) {
+        var links = window.STUDIO_LIVE === false
+          ? c.links.filter(function (l) { return l[1].indexOf("arrange.html") === -1; })
+          : c.links;
         return '<div class="mega-col"><p class="mega-h">' + c.h + '</p><ul>' +
-          c.links.map(function (l) { return '<li><a href="' + href(l[1]) + '">' + l[0] + '</a></li>'; }).join("") +
+          links.map(function (l) { return '<li><a href="' + href(l[1]) + '">' + l[0] + '</a></li>'; }).join("") +
           '</ul></div>';
       }).join("");
     }

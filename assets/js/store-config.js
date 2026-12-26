@@ -8,6 +8,10 @@ window.CATALOG_LIVE = false;
    与 CATALOG_LIVE 对称，恢复时把 LOOKS_LIVE 改为 true 并发布，全站案例一次性恢复显示。 */
 window.LOOKS_LIVE = false;
 
+/* 2026-12-26 波比拍板：花束 DIY 搭配工具（Arrangement Studio）先关闭。
+   与 CATALOG_LIVE / LOOKS_LIVE 对称，恢复时把 STUDIO_LIVE 改为 true 并发布，全站入口一次性恢复显示。 */
+window.STUDIO_LIVE = false;
+
 /* 新货盘分类体系（2026-12-26 波比初定 6 类）
    全站分类卡、导航、筛选 chips 与本地后台的共同唯一来源；改分类只改这里。
    注意：STORE_CATS / STORE_PALETTES 必须保持合法 JSON 格式（双引号、无尾逗号），
@@ -171,4 +175,50 @@ window.addEventListener("DOMContentLoaded", function () {
     if (p.querySelector('a[href*="onsite.html"], a[href*="look.html"]')) p.style.display = "none";
   });
   hide('a[href*="onsite.html"], a[href*="look.html"]');
+});
+
+/* 花束 DIY 工具全下架（2026-12-26，改 STUDIO_LIVE=true 即恢复）：
+   不删除任何原 HTML / 花材数据，只隐藏 DIY 专页主体与全站入口。 */
+window.storeStudioClosedHTML = function () {
+  return '<div class="coming-soon">' +
+    '<span class="cs-line" aria-hidden="true"></span>' +
+    '<p class="eyebrow">Styling Studio Coming Soon</p>' +
+    '<h2>Our Styling Studio Is Taking a Break</h2>' +
+    '<p>We are refreshing our wedding flower collection and lookbook. ' +
+    'Send us your colors, venue and occasion and we will put together a tailored flower shortlist for you.</p>' +
+    '<div class="hero-actions">' +
+      '<a class="btn btn-primary" href="products.html">Browse Collections</a>' +
+      '<a class="btn btn-ghost" href="contact.html">Get in touch</a>' +
+    '</div>' +
+  '</div>';
+};
+
+window.addEventListener("DOMContentLoaded", function () {
+  if (window.STUDIO_LIVE !== false) return;
+  var page = (window.location.pathname || "").split("/").pop().toLowerCase();
+  var hide = function (sel) {
+    document.querySelectorAll(sel).forEach(function (n) { n.style.display = "none"; });
+  };
+
+  hide('[data-studio-only], [data-nav-arrange]');
+  document.querySelectorAll("li").forEach(function (li) {
+    if (li.querySelector(':scope > a[href*="arrange.html"]')) li.style.display = "none";
+  });
+  document.querySelectorAll("p").forEach(function (p) {
+    if (p.querySelector('a[href*="arrange.html"]')) p.style.display = "none";
+  });
+
+  if (page === "arrange.html") {
+    var header = document.querySelector(".site-header");
+    var footer = document.querySelector(".site-footer");
+    Array.prototype.forEach.call(document.body.children, function (n) {
+      if (n !== header && n !== footer && !/^(SCRIPT|STYLE)$/.test(n.tagName)) n.style.display = "none";
+    });
+    var wrap = document.createElement("div");
+    wrap.className = "studio-closed-page";
+    wrap.innerHTML = window.storeStudioClosedHTML();
+    document.body.insertBefore(wrap.firstChild, footer || null);
+    return;
+  }
+  hide('a[href*="arrange.html"]');
 });
