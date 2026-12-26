@@ -4,6 +4,10 @@
    后台商品库 site-admin/data/products.json 不在本开关影响范围内，可正常编辑。 */
 window.CATALOG_LIVE = false;
 
+/* 2026-12-26 波比拍板：所有旧实景案例（Look Gallery / Look 详情页 / 首页案例板块 / 全站案例入口）一并下架。
+   与 CATALOG_LIVE 对称，恢复时把 LOOKS_LIVE 改为 true 并发布，全站案例一次性恢复显示。 */
+window.LOOKS_LIVE = false;
+
 /* 新货盘分类体系（2026-12-26 波比初定 6 类）
    全站分类卡、导航、筛选 chips 与本地后台的共同唯一来源；改分类只改这里。
    注意：STORE_CATS / STORE_PALETTES 必须保持合法 JSON 格式（双引号、无尾逗号），
@@ -68,10 +72,9 @@ window.storeClosedHTML = function (prefix) {
     '<p class="eyebrow">New Collection Coming Soon</p>' +
     '<h2>Our New Bridal Collection Is on the Way</h2>' +
     '<p>We are putting together a fresh edit of wedding flowers — bridal bouquets, boutonnieres and corsages, flower packages, welcome sign florals, vase arrangements and aisle decor. ' +
-    'While we get everything ready, browse the inspiration gallery for colour and styling ideas.</p>' +
+    'Our new lookbook is on the way too. Send us your colours and occasion and we will let you know when everything is ready.</p>' +
     '<div class="hero-actions">' +
-      '<a class="btn btn-primary" href="' + prefix + 'onsite.html">Browse Inspiration</a>' +
-      '<a class="btn btn-ghost" href="' + prefix + 'contact.html">Get in touch</a>' +
+      '<a class="btn btn-primary" href="' + prefix + 'contact.html">Get in touch</a>' +
     '</div>' +
   '</div>';
 };
@@ -115,4 +118,57 @@ window.addEventListener("DOMContentLoaded", function () {
     box.innerHTML = window.storeClosedHTML();
     pc.parentNode.appendChild(box.firstChild);
   }
+});
+
+/* 案例全下架（2026-12-26，改 LOOKS_LIVE=true 即恢复）：
+   不删除任何原 HTML / 数据，只隐藏案例专页主体与全站案例入口。 */
+window.storeLooksClosedHTML = function () {
+  return '<div class="coming-soon">' +
+    '<span class="cs-line" aria-hidden="true"></span>' +
+    '<p class="eyebrow">Lookbook Coming Soon</p>' +
+    '<h2>Our New Lookbook Is on the Way</h2>' +
+    '<p>We are putting together a fresh collection of wedding florals and styled looks. ' +
+    'While we prepare the new edit, browse the collections or get in touch with your colours and occasion.</p>' +
+    '<div class="hero-actions">' +
+      '<a class="btn btn-primary" href="products.html">Browse Collections</a>' +
+      '<a class="btn btn-ghost" href="contact.html">Get in touch</a>' +
+    '</div>' +
+  '</div>';
+};
+
+window.addEventListener("DOMContentLoaded", function () {
+  if (window.LOOKS_LIVE !== false) return;
+  var page = (window.location.pathname || "").split("/").pop().toLowerCase();
+  var isCasePage = page === "onsite.html" || page === "look.html";
+
+  if (isCasePage) {
+    var header = document.querySelector(".site-header");
+    var footer = document.querySelector(".site-footer");
+    Array.prototype.forEach.call(document.body.children, function (n) {
+      if (n !== header && n !== footer && !/^(SCRIPT|STYLE)$/.test(n.tagName)) n.style.display = "none";
+    });
+    document.querySelectorAll("li").forEach(function (li) {
+      if (li.querySelector(':scope > a[href*="onsite.html"], :scope > a[href*="look.html"]')) li.style.display = "none";
+    });
+    document.querySelectorAll("p").forEach(function (p) {
+      if (p.querySelector('a[href*="onsite.html"], a[href*="look.html"]')) p.style.display = "none";
+    });
+    var wrap = document.createElement("div");
+    wrap.className = "looks-closed-page";
+    wrap.innerHTML = window.storeLooksClosedHTML();
+    document.body.insertBefore(wrap.firstChild, footer || null);
+    return;
+  }
+
+  var hide = function (sel) {
+    document.querySelectorAll(sel).forEach(function (n) { n.style.display = "none"; });
+  };
+  hide("[data-looks-only], .onsite-banner, .story-grid, .story-more, .look-grid, .occasion-grid, .hb-side-arrow, .look-dots");
+  document.querySelectorAll("li").forEach(function (li) {
+    if (li.querySelector(':scope > a[href*="onsite.html"], :scope > a[href*="look.html"]')) li.style.display = "none";
+  });
+  document.querySelectorAll("p").forEach(function (p) {
+    if (p.querySelector('a[href*="onsite.html"], a[href*="look.html"]')) p.style.display = "none";
+  });
+  hide('a[href*="onsite.html"], a[href*="look.html"]');
 });

@@ -125,9 +125,9 @@
     <div class="hb-shade" aria-hidden="true"></div>
     <div class="container hb-inner">
       <div class="hb-copy look-swap" id="lookSwap">
-        <p class="eyebrow" id="lookKicker">Color Palette · Pink &amp; Blush</p>
-        <h1 id="lookTitle">Dusty Roses in a Dark Vase</h1>
-        <p class="lead" id="lookDesc">Blushed pinks and old rose tones gathered in a charcoal vessel — a palette with just enough contrast to feel considered, never loud.</p>
+        <p class="eyebrow" id="lookKicker">Evonne Flora Co.</p>
+        <h1 id="lookTitle">Wedding Flowers, Curated With Care</h1>
+        <p class="lead" id="lookDesc">Hand-checked faux stems and bridal arrangements in considered color palettes. Our new wedding collection and lookbook are on the way.</p>
         <div class="look-dots" id="lookDots" aria-hidden="true"></div>
         <div class="hero-actions">
           <a href="onsite.html?color=white&amp;scene=wedding" class="btn btn-primary btn-lg" id="lookCta">Explore this palette</a>
@@ -153,7 +153,7 @@
   </section>
 
   <!-- 3. COLOUR STORIES — Ling 的核心：按色系选，不按品类选。色点升级为场景大图 -->
-  <section class="section section-soft">
+  <section class="section section-soft" data-looks-only>
     <div class="container">
       <div class="section-head reveal">
         <div>
@@ -190,7 +190,7 @@
   </section>
 
   <!-- 4. SHOP THE LOOK — 我们自己的成套承接，对标 Ling's Brides / shop the look -->
-  <section class="section">
+  <section class="section" data-looks-only>
     <div class="container">
       <div class="section-head reveal">
         <div>
@@ -234,7 +234,7 @@
   </section>
 
   <!-- 5. BY OCCASION — 按用途选，对标 Ling 的 Shop by Categories -->
-  <section class="section section-soft">
+  <section class="section section-soft" data-looks-only>
     <div class="container">
       <div class="section-head reveal">
         <div>
@@ -333,6 +333,20 @@
   <script>
   /* Hero — full-width colour-story banner carousel */
   (function () {
+    // 案例全下架期：不启动案例轮播，仅保留透明导航/滚动切 logo
+    if (window.LOOKS_LIVE === false) {
+      document.body.classList.add("has-hero-nav");
+      var hero0 = document.getElementById("heroLook");
+      var logo0 = document.getElementById("navLogoLight");
+      function syncNav0() {
+        var past0 = window.scrollY > hero0.offsetHeight - 90;
+        document.body.classList.toggle("scrolled-past-hero", past0);
+        if (logo0) logo0.src = past0 ? "assets/img/logo-evonne.png" : "assets/img/logo-evonne-light.png";
+      }
+      window.addEventListener("scroll", syncNav0, { passive: true });
+      syncNav0();
+      return;
+    }
     var SLIDES = [
       { kicker: "Color Palette · Pink & Blush", title: "Dusty Roses in a Dark Vase",
         desc: "Blushed pinks and old rose tones gathered in a charcoal vessel — a palette with just enough contrast to feel considered, never loud.",

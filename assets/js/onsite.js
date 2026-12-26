@@ -10,6 +10,7 @@
   var PRODUCTS = window.LOOK_PRODUCTS || {};
   var CLOSED = window.CATALOG_LIVE === false;
 
+  if (window.LOOKS_LIVE === false) return;
   var elGrid = document.getElementById("onsiteGrid");
   var elSceneGrid = document.getElementById("sceneGrid");
   var elSceneChips = document.getElementById("sceneChips"); // legacy: scene is now chosen in section 01

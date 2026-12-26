@@ -95,6 +95,15 @@ function buildMegaMenu() {
   var href = function (p) { return prefix + p; };
 
   MEGA_MENU.forEach(function (m) {
+    // 案例全下架期（LOOKS_LIVE=false）：不生成 Look Gallery 的 mega 面板并隐藏导航项
+    if (window.LOOKS_LIVE === false && m.nav === "Look Gallery") {
+      var lgLi = Array.prototype.find.call(nav.querySelectorAll(":scope > li"), function (x) {
+        var a = x.querySelector(":scope > a");
+        return a && a.textContent.trim() === "Look Gallery";
+      });
+      if (lgLi) lgLi.style.display = "none";
+      return;
+    }
     var li = Array.prototype.find.call(nav.querySelectorAll(":scope > li"), function (x) {
       var a = x.querySelector(":scope > a");
       return a && a.textContent.trim() === m.nav;
@@ -134,7 +143,10 @@ function buildMegaMenu() {
       cols = '<div class="mega-colour"><p class="mega-h">Shop by Color</p><div class="swatch-grid">' + pills + '</div>' +
         '<a class="mega-all" href="' + href("products.html") + '">Shop All →</a></div>';
     } else {
-      cols = m.cols.map(function (c) {
+      var colsData = window.LOOKS_LIVE === false
+        ? m.cols.filter(function (c) { return c.h !== "Find Your Look"; })
+        : m.cols;
+      cols = colsData.map(function (c) {
         return '<div class="mega-col"><p class="mega-h">' + c.h + '</p><ul>' +
           c.links.map(function (l) { return '<li><a href="' + href(l[1]) + '">' + l[0] + '</a></li>'; }).join("") +
           '</ul></div>';

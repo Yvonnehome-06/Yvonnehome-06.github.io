@@ -11,6 +11,11 @@
   var PRODUCTS = window.LOOK_PRODUCTS || {};
   var LINKS = window.LOOK_LINKS || {};
 
+  if (window.LOOKS_LIVE === false) {
+    var el0 = document.getElementById("lookPage");
+    if (el0 && window.storeLooksClosedHTML) el0.innerHTML = window.storeLooksClosedHTML();
+    return;
+  }
   var el = document.getElementById("lookPage");
   if (!el) return;
 
