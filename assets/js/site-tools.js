@@ -33,6 +33,16 @@
     "Shop by colour": { zh: "按色系选购", fr: "Acheter par couleur", es: "Comprar por color" },
     "Browse all colours →": { zh: "浏览所有色系 →", fr: "Voir toutes les couleurs →", es: "Ver todos los colores →" },
     "Explore →": { zh: "探索 →", fr: "Découvrir →", es: "Explorar →" },
+    /* 2026-12-26 新 6 类婚礼花艺分类 */
+    "Bridal Bouquets": { zh: "新娘手捧花", fr: "Bouquets de mariée", es: "Ramos de novia" },
+    "Boutonnière & Corsage Sets": { zh: "胸花腕花套装", fr: "Ensembles boutonnières et corsages", es: "Sets de boutonnière y corsage" },
+    "Boutonnière and Corsage Sets": { zh: "胸花腕花套装", fr: "Ensembles boutonnières et corsages", es: "Sets de boutonnière y corsage" },
+    "Wedding Floral Sets": { zh: "婚礼花艺套装", fr: "Ensembles floraux de mariage", es: "Arreglos florales de boda" },
+    "Welcome Sign Floral Sets": { zh: "婚礼迎宾牌花艺套装", fr: "Fleurs pour panneau d'accueil", es: "Flores para cartel de bienvenida" },
+    "Wedding Vase Arrangements": { zh: "婚礼瓶花", fr: "Arrangements en vase de mariage", es: "Arreglos en jarrón de boda" },
+    "Aisle & Ceremony Florals": { zh: "婚礼路引花艺", fr: "Fleurs d'allée et de cérémonie", es: "Flores de pasillo y ceremonia" },
+    "Aisle and Ceremony Florals": { zh: "婚礼路引花艺", fr: "Fleurs d'allée et de cérémonie", es: "Flores de pasillo y ceremonia" },
+    "Find your wedding florals": { zh: "挑选婚礼花艺", fr: "Choisissez vos fleurs de mariage", es: "Elige tus flores de boda" },
     /* mega menu */
     "Flowers & Greenery": { zh: "鲜花与绿植", fr: "Fleurs et verdure", es: "Flores y verde" },
     "Roses": { zh: "玫瑰", fr: "Roses", es: "Rosas" },

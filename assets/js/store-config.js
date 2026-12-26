@@ -4,6 +4,30 @@
    后台商品库 site-admin/data/products.json 不在本开关影响范围内，可正常编辑。 */
 window.CATALOG_LIVE = false;
 
+/* 新货盘分类体系（2026-12-26 波比初定 6 类）
+   全站分类卡、导航、筛选 chips 的唯一来源；改分类只改这里。
+   CATALOG_LIVE=true 后，后台商品 cat 字段用对应 slug 即可自动归类。 */
+window.STORE_CATS = [
+  { slug: "bridal-bouquets", en: "Bridal Bouquets", cn: "新娘手捧花",
+    desc: "Hand-tied & cascading bouquets for the aisle",
+    img: "assets/img/onsite/gallery/thumb/case-038.jpg" },
+  { slug: "boutonniere-corsage-sets", en: "Boutonnière & Corsage Sets", cn: "胸花腕花套装",
+    desc: "Matching sets for the couple, family & wedding party",
+    img: "assets/img/flowers/boutonnieres/thumb/boutonnieres-001-01.jpg" },
+  { slug: "wedding-floral-sets", en: "Wedding Floral Sets", cn: "婚礼花艺套装",
+    desc: "Coordinated arrangements for the whole ceremony",
+    img: "assets/img/onsite/gallery/thumb/case-003.jpg" },
+  { slug: "welcome-sign-florals", en: "Welcome Sign Floral Sets", cn: "婚礼迎宾牌花艺套装",
+    desc: "Floral framing for welcome boards & entrances",
+    img: "assets/img/onsite/gallery/thumb/case-009.jpg" },
+  { slug: "wedding-vase-florals", en: "Wedding Vase Arrangements", cn: "婚礼瓶花",
+    desc: "Table, pedestal & reception vase florals",
+    img: "assets/img/onsite/gallery/thumb/case-039.jpg" },
+  { slug: "aisle-florals", en: "Aisle & Ceremony Florals", cn: "婚礼路引花艺",
+    desc: "Aisle markers, pew ends & ceremony accents",
+    img: "assets/img/onsite/gallery/thumb/case-064.jpg" }
+];
+
 /* 参数页 noindex（GSC 2026-12-23 诊断：products.html?q= 参数页占收录名额）
    products.html?q=xxx 是客户端渲染的参数变体，无独立内容价值；
    Google 渲染 JS 时会执行此脚本，把该 URL 排除出索引。主 URL products.html 不受影响。 */
@@ -27,7 +51,7 @@ window.storeClosedHTML = function (prefix) {
     '<span class="cs-line" aria-hidden="true"></span>' +
     '<p class="eyebrow">New collection · coming soon</p>' +
     '<h2>We are refreshing the collection</h2>' +
-    '<p>Every stem, greenery and finishing accent is being reviewed before it returns to the studio shop. ' +
+    '<p>Our bridal floral sets are being carefully curated before they launch — bouquets, boutonnière &amp; corsage sets, welcome sign florals, vase arrangements and aisle decor. ' +
     'While we put the new edit together, explore the look gallery for colour and styling ideas.</p>' +
     '<div class="hero-actions">' +
       '<a class="btn btn-primary" href="' + prefix + 'onsite.html">Explore the look gallery</a>' +

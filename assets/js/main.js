@@ -42,25 +42,24 @@ var MEGA_MENU = [
     href: "onsite.html",
     promo: { img: "assets/img/flowers/roses/roses-096.jpg", kicker: "Colour edit", title: "Roses in every tone", href: "products.html?group=flora#roses" } },
   { nav: "Collections", cols: [
-      { h: "Flowers & Greenery", links: [
-          ["Roses", "products.html?group=flora#roses"], ["Hydrangeas", "products.html?group=flora#hydrangeas"],
-          ["Peonies", "products.html?group=flora#peonies"], ["Lilies", "products.html?group=flora#lilies"],
-          ["Orchids", "products.html?group=flora#orchids"], ["Chrysanthemums", "products.html?group=flora#chrysanthemums"],
-          ["Baby's Breath", "products.html?group=flora#babys-breath"], ["Greenery & Leaves", "products.html?group=flora#greenery"],
-          ["Garlands & Vines", "products.html?group=flora#garlands"], ["Other Blooms", "products.html?group=flora#others"]
+      { h: "Bridal Florals", links: [
+          ["Bridal Bouquets", "products.html?cat=bridal-bouquets"],
+          ["Boutonnière & Corsage Sets", "products.html?cat=boutonniere-corsage-sets"],
+          ["Wedding Floral Sets", "products.html?cat=wedding-floral-sets"],
+          ["Welcome Sign Floral Sets", "products.html?cat=welcome-sign-florals"],
+          ["Wedding Vase Arrangements", "products.html?cat=wedding-vase-florals"],
+          ["Aisle & Ceremony Florals", "products.html?cat=aisle-florals"],
+          ["Browse all collections →", "products.html"]
       ]},
-      { h: "Ceremony & Event Decor", links: [
-          ["Candle Holders", "decor.html#candelabra"], ["Pillar Candles", "decor.html#candles"],
-          ["Table Runners", "decor.html#runners"], ["Chair Decor", "decor.html#chair"],
-          ["Dessert & Display", "decor.html#dessert"], ["Arches & Frames", "decor.html#frames"],
-          ["Drapery & Backdrops", "decor.html#drapery"], ["Sheers & Tulle", "decor.html#sheers"],
-          ["Ribbons & Accents", "decor.html#accents"], ["All decor →", "decor.html"]
-      ]},
-      { h: "Seasonal & Holiday", links: [
-          ["Halloween Picks", "products.html?group=seasonal"], ["Valentine's Day", "products.html?holiday=valentine"],
-          ["Christmas", "products.html?holiday=christmas"], ["Browse all seasons →", "seasonal.html"]
+      { h: "Find Your Look", links: [
+          ["Look Gallery", "onsite.html"],
+          ["Weddings", "onsite.html?scene=wedding"],
+          ["White & Ivory", "onsite.html?color=white"],
+          ["Pink & Blush", "onsite.html?color=pink"],
+          ["Green & Foliage", "onsite.html?color=green"],
+          ["Arrangement Studio", "arrange.html"]
       ]}
-    ], promo: { img: "assets/img/flowers/roses/roses-096.jpg", kicker: "The colour edit", title: "Roses in every tone", href: "products.html?group=flora#roses" } },
+    ], promo: { img: "assets/img/onsite/gallery/thumb/case-038.jpg", kicker: "The bridal edit", title: "Hand-tied bouquets", href: "products.html?cat=bridal-bouquets" } },
   { nav: "Look Gallery", cols: [
       { h: "By Setting", links: [
           ["Weddings", "onsite.html?scene=wedding"], ["Parties", "onsite.html?scene=party"],

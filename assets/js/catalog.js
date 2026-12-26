@@ -7,7 +7,8 @@
   /* 后台发布的数据（admin-data.js）优先；未发布/加载失败时用打包数据兜底 */
   var AC = window.ADMIN_CATALOG;
   var DATA = AC ? AC.products : (window.PRODUCT_AGG || []).concat(window.ACCESSORY_AGG || []);
-  var CATS = AC ? AC.cats : (window.PRODUCT_CATS || []).concat(window.ACCESSORY_CATS || []);
+  var STORE_CATS = window.STORE_CATS || [];
+  var CATS = STORE_CATS.length ? STORE_CATS : (AC ? AC.cats : (window.PRODUCT_CATS || []).concat(window.ACCESSORY_CATS || []));
   var PAGE = 60, shown = PAGE;
   var GROUP_CATS = {
     flora: ["roses","hydrangeas","peonies","lilies","orchids","chrysanthemums","babys-breath","others","greenery","garlands","boutonnieres","bouquets"],
@@ -120,12 +121,15 @@
 
   if (elChips) {
     var all = '<button class="chip active" data-cat="all">All (' + DATA.length + ')</button>';
-    Object.keys(GROUP_CATS).forEach(function (g) {
-      var n = DATA.filter(function (x) { return GROUP_CATS[g].indexOf(x.cat) >= 0; }).length;
-      all += '<button class="chip group-chip" data-group="' + esc(g) + '">' + esc(GROUP_NAMES[g]) + ' (' + n + ')</button>';
-    });
+    if (!STORE_CATS.length) {
+      Object.keys(GROUP_CATS).forEach(function (g) {
+        var n = DATA.filter(function (x) { return GROUP_CATS[g].indexOf(x.cat) >= 0; }).length;
+        all += '<button class="chip group-chip" data-group="' + esc(g) + '">' + esc(GROUP_NAMES[g]) + ' (' + n + ')</button>';
+      });
+    }
     CATS.forEach(function (c) {
-      all += '<button class="chip" data-cat="' + esc(c.slug) + '">' + esc(c.en) + ' (' + c.count + ')</button>';
+      var count = STORE_CATS.length ? DATA.filter(function (x) { return x.cat === c.slug; }).length : c.count;
+      all += '<button class="chip" data-cat="' + esc(c.slug) + '">' + esc(c.en) + ' (' + count + ')</button>';
     });
     elChips.innerHTML = all;
     elChips.addEventListener("click", function (e) {
@@ -278,6 +282,13 @@
   // deep link ?q= keyword (used by on-site "shop the look")
   try {
     var params = new URLSearchParams(location.search);
+    var cs = params.get("cat") || "";
+    if (cs && CATS.some(function (c) { return c.slug === cs; })) {
+      var cb = elChips ? elChips.querySelector('[data-cat="' + cs + '"]') : null;
+      if (cb) { elChips.querySelectorAll(".chip").forEach(function (x) { x.classList.remove("active"); }); cb.classList.add("active"); }
+      filtered = applyFilter(cs, "");
+      render(true);
+    }
     var gs = params.get("group") || "";
     if (gs && GROUP_CATS[gs]) {
       activeGroup = gs;
@@ -314,7 +325,7 @@
       refilter();
     }
     // 带筛选参数进入 = 用户只想看产品：隐藏部门卡/横幅，直接定位到商品区
-    if (gs || hd || qs || gc) {
+    if (cs || gs || hd || qs || gc) {
       document.body.classList.add("deep-link");
       var jumpToProducts = function () {
         var jump = document.querySelector(".catalog-toolbar");
