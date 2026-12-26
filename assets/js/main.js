@@ -22,7 +22,7 @@ var COMPANY_ADDRESS = {
 
 /* Mega menu — hover 展开详细分类。一处配置，注入到所有页面的导航。
    href 均为站内现成深链（?group= / ?q= / #slug / ?scene= / ?color=）。 */
-/* Colour Family — 色系选项（对齐 Ling 的 COLOR FAMILY 面板）
+/* Color Family — 色系选项（对齐 Ling 的 COLOR FAMILY 面板）
    每个色系用 3 阶色块 pill 直观呈现；href 走现成 onsite.html?color= 深链。 */
 var COLOUR_FAMILIES = [
   { slug: "white", name: "White & Ivory", sw: ["#E0D8C5", "#F2EFE7", "#F7F6F1"] },
@@ -38,18 +38,18 @@ var COLOUR_FAMILIES = [
 ];
 
 var MEGA_MENU = [
-  { nav: "Colour Stories", swatches: true,
+  { nav: "Color Stories", swatches: true,
     href: "products.html",
-    promo: { img: "assets/img/onsite/gallery/thumb/case-038.jpg", kicker: "Colour edit", title: "Four bridal palettes", href: "products.html" } },
+    promo: { img: "assets/img/onsite/gallery/thumb/case-038.jpg", kicker: "Shop the palettes", title: "Four bridal palettes", href: "products.html" } },
   { nav: "Collections", cols: [
       { h: "Bridal Florals", links: [
           ["Bridal Bouquets", "products.html?cat=bridal-bouquets"],
-          ["Boutonnière & Corsage Sets", "products.html?cat=boutonniere-corsage-sets"],
-          ["Wedding Floral Sets", "products.html?cat=wedding-floral-sets"],
-          ["Welcome Sign Floral Sets", "products.html?cat=welcome-sign-florals"],
-          ["Wedding Vase Arrangements", "products.html?cat=wedding-vase-florals"],
-          ["Aisle & Ceremony Florals", "products.html?cat=aisle-florals"],
-          ["Browse all collections →", "products.html"]
+          ["Boutonnieres & Corsages", "products.html?cat=boutonniere-corsage-sets"],
+          ["Wedding Flower Packages", "products.html?cat=wedding-floral-sets"],
+          ["Welcome Sign Florals", "products.html?cat=welcome-sign-florals"],
+          ["Vase Arrangements", "products.html?cat=wedding-vase-florals"],
+          ["Aisle Decor & Ceremony Flowers", "products.html?cat=aisle-florals"],
+          ["Shop All →", "products.html"]
       ]},
       { h: "Find Your Look", links: [
           ["Look Gallery", "onsite.html"],
@@ -61,11 +61,11 @@ var MEGA_MENU = [
       ]}
     ], promo: { img: "assets/img/onsite/gallery/thumb/case-038.jpg", kicker: "The bridal edit", title: "Hand-tied bouquets", href: "products.html?cat=bridal-bouquets" } },
   { nav: "Look Gallery", cols: [
-      { h: "By Setting", links: [
+      { h: "By Occasion", links: [
           ["Weddings", "onsite.html?scene=wedding"], ["Parties", "onsite.html?scene=party"],
-          ["Store & Display", "onsite.html?scene=store"], ["All on-site looks →", "onsite.html"]
+          ["Store & Display", "onsite.html?scene=store"], ["All Inspiration →", "onsite.html"]
       ]},
-      { h: "By Colour", links: [
+      { h: "By Color", links: [
           ["White & Ivory", "onsite.html?color=white"], ["Green & Foliage", "onsite.html?color=green"],
           ["Pink & Blush", "onsite.html?color=pink"], ["Purple & Lavender", "onsite.html?color=purple"],
           ["Yellow & Gold", "onsite.html?color=yellow"], ["Black & Noir", "onsite.html?color=black"]
@@ -73,14 +73,14 @@ var MEGA_MENU = [
     ], promo: { img: "assets/img/hero/hero-dusty-rose.jpg", kicker: "Real installations", title: "See the looks on site", href: "onsite.html" } },
   { nav: "Studio", cols: [
       { h: "About the Studio", links: [
-          ["Our story", "about.html"], ["How we verify quality", "quality.html"],
-          ["Arrangement Studio — design tool", "arrange.html"],
+          ["Our story", "about.html"], ["Our Quality Check", "quality.html"],
+          ["Arrangement Studio", "arrange.html"],
           ["Get in touch", "contact.html"], ["Contact us", "contact.html"]
       ]}
     ] },
   { nav: "Journal", cols: [
       { h: "Read", links: [
-          ["All notes", "blog/index.html"], ["Colour guides", "blog/index.html"],
+          ["All notes", "blog/index.html"], ["Color Guides", "blog/index.html"],
           ["Styling ideas", "blog/index.html"]
       ]}
     ] }
@@ -99,8 +99,8 @@ function buildMegaMenu() {
       var a = x.querySelector(":scope > a");
       return a && a.textContent.trim() === m.nav;
     });
-    // Colour Stories 是动态新增的一级导航项（插在 Collections 之前）
-    if (!li && m.nav === "Colour Stories") {
+    // Color Stories 是动态新增的一级导航项（插在 Collections 之前）
+    if (!li && m.nav === "Color Stories") {
       li = document.createElement("li");
       li.innerHTML = '<a href="' + href(m.href) + '">' + m.nav + '</a>';
       var collections = Array.prototype.find.call(nav.querySelectorAll(":scope > li"), function (x) {
@@ -131,8 +131,8 @@ function buildMegaMenu() {
         return '<a class="swatch-pill" href="' + href("products.html?palette=" + c.slug) + '">' +
           '<span class="swatch-bars">' + bars + '</span><span class="swatch-name">' + c.en + '</span></a>';
       }).join("");
-      cols = '<div class="mega-colour"><p class="mega-h">Shop by colour story</p><div class="swatch-grid">' + pills + '</div>' +
-        '<a class="mega-all" href="' + href("products.html") + '">Browse all collections →</a></div>';
+      cols = '<div class="mega-colour"><p class="mega-h">Shop by Color</p><div class="swatch-grid">' + pills + '</div>' +
+        '<a class="mega-all" href="' + href("products.html") + '">Shop All →</a></div>';
     } else {
       cols = m.cols.map(function (c) {
         return '<div class="mega-col"><p class="mega-h">' + c.h + '</p><ul>' +

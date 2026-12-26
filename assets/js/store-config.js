@@ -8,38 +8,40 @@ window.CATALOG_LIVE = false;
    全站分类卡、导航、筛选 chips 与本地后台的共同唯一来源；改分类只改这里。
    注意：STORE_CATS / STORE_PALETTES 必须保持合法 JSON 格式（双引号、无尾逗号），
    site-admin/server.py 会直接解析这两段。CATALOG_LIVE=true 后，后台商品 cat 字段用对应 slug 即可自动归类。 */
+/* 英文口径（2026-12-26 波比拍板）：不按中文直译，统一使用欧美婚礼花艺行业常用词。
+   slug 与 cn 保持不变，仅改 en / desc；后台与前端均从此处读取。 */
 window.STORE_CATS = [
   { "slug": "bridal-bouquets", "en": "Bridal Bouquets", "cn": "新娘手捧花",
-    "desc": "Hand-tied & cascading bouquets for the aisle",
+    "desc": "Hand-tied and cascading bouquets for the ceremony",
     "img": "assets/img/onsite/gallery/thumb/case-038.jpg" },
-  { "slug": "boutonniere-corsage-sets", "en": "Boutonnière & Corsage Sets", "cn": "胸花腕花套装",
-    "desc": "Matching sets for the couple, family & wedding party",
+  { "slug": "boutonniere-corsage-sets", "en": "Boutonnieres & Corsages", "cn": "胸花腕花套装",
+    "desc": "Matching pieces for the couple, parents & wedding party",
     "img": "assets/img/flowers/boutonnieres/thumb/boutonnieres-001-01.jpg" },
-  { "slug": "wedding-floral-sets", "en": "Wedding Floral Sets", "cn": "婚礼花艺套装",
-    "desc": "Coordinated arrangements for the whole ceremony",
+  { "slug": "wedding-floral-sets", "en": "Wedding Flower Packages", "cn": "婚礼花艺套装",
+    "desc": "Coordinated flowers for the ceremony and reception",
     "img": "assets/img/onsite/gallery/thumb/case-003.jpg" },
-  { "slug": "welcome-sign-florals", "en": "Welcome Sign Floral Sets", "cn": "婚礼迎宾牌花艺套装",
-    "desc": "Floral framing for welcome boards & entrances",
+  { "slug": "welcome-sign-florals", "en": "Welcome Sign Florals", "cn": "婚礼迎宾牌花艺套装",
+    "desc": "Garlands and floral accents for welcome signs & entrances",
     "img": "assets/img/onsite/gallery/thumb/case-009.jpg" },
-  { "slug": "wedding-vase-florals", "en": "Wedding Vase Arrangements", "cn": "婚礼瓶花",
-    "desc": "Table, pedestal & reception vase florals",
+  { "slug": "wedding-vase-florals", "en": "Vase Arrangements", "cn": "婚礼瓶花",
+    "desc": "Centerpieces and vase flowers for tables & pedestals",
     "img": "assets/img/onsite/gallery/thumb/case-039.jpg" },
-  { "slug": "aisle-florals", "en": "Aisle & Ceremony Florals", "cn": "婚礼路引花艺",
+  { "slug": "aisle-florals", "en": "Aisle Decor & Ceremony Flowers", "cn": "婚礼路引花艺",
     "desc": "Aisle markers, pew ends & ceremony accents",
     "img": "assets/img/onsite/gallery/thumb/case-064.jpg" }
 ];
 
 /* 新货盘色系（2026-12-26 波比初定 4 色系）
-   同样为前端色系筛选与后台下拉的唯一来源；后台商品 palette 字段填对应 slug。 */
+   英文名按欧美婚礼色卡常用叫法，不用中文直译；后台 palette 字段填对应 slug。 */
 window.STORE_PALETTES = [
-  { "slug": "romantic-pink", "cn": "浪漫粉色", "en": "Romantic Pink",
-    "desc": "Blush, rose and soft petal tones", "sw": ["#E8B4BC", "#D98E9B", "#F3D6DA"] },
-  { "slug": "vintage-earth", "cn": "复古大地色", "en": "Vintage Earth",
-    "desc": "Terracotta, camel, olive and warm neutrals", "sw": ["#A6886C", "#C4A484", "#7B624C"] },
-  { "slug": "passionate-red", "cn": "热情红色", "en": "Passionate Red",
-    "desc": "Scarlet, crimson and deep burgundy", "sw": ["#A62C2C", "#C64040", "#7E1F24"] },
-  { "slug": "lavender-purple", "cn": "薰衣草紫色", "en": "Lavender Purple",
-    "desc": "Lilac, mauve and dusty violet", "sw": ["#8E7BA6", "#B29BC4", "#6E5D8A"] }
+  { "slug": "romantic-pink", "cn": "浪漫粉色", "en": "Blush & Rose Pink",
+    "desc": "Soft blush, dusty rose and petal pinks", "sw": ["#E8B4BC", "#D98E9B", "#F3D6DA"] },
+  { "slug": "vintage-earth", "cn": "复古大地色", "en": "Terracotta & Earth Tones",
+    "desc": "Warm terracotta, camel, olive and earthy neutrals", "sw": ["#A6886C", "#C4A484", "#7B624C"] },
+  { "slug": "passionate-red", "cn": "热情红色", "en": "Classic Red & Burgundy",
+    "desc": "True red, deep crimson and wine burgundy", "sw": ["#A62C2C", "#C64040", "#7E1F24"] },
+  { "slug": "lavender-purple", "cn": "薰衣草紫色", "en": "Lavender & Lilac",
+    "desc": "Soft lilac, dusty mauve and muted violet", "sw": ["#8E7BA6", "#B29BC4", "#6E5D8A"] }
 ];
 
 /* 参数页 noindex（GSC 2026-12-23 诊断：products.html?q= 参数页占收录名额）
@@ -63,12 +65,12 @@ window.storeClosedHTML = function (prefix) {
   prefix = prefix || "";
   return '<div class="coming-soon">' +
     '<span class="cs-line" aria-hidden="true"></span>' +
-    '<p class="eyebrow">New collection · coming soon</p>' +
-    '<h2>We are refreshing the collection</h2>' +
-    '<p>Our bridal floral sets are being carefully curated before they launch — bouquets, boutonnière &amp; corsage sets, welcome sign florals, vase arrangements and aisle decor. ' +
-    'While we put the new edit together, explore the look gallery for colour and styling ideas.</p>' +
+    '<p class="eyebrow">New Collection Coming Soon</p>' +
+    '<h2>Our New Bridal Collection Is on the Way</h2>' +
+    '<p>We are putting together a fresh edit of wedding flowers — bridal bouquets, boutonnieres and corsages, flower packages, welcome sign florals, vase arrangements and aisle decor. ' +
+    'While we get everything ready, browse the inspiration gallery for colour and styling ideas.</p>' +
     '<div class="hero-actions">' +
-      '<a class="btn btn-primary" href="' + prefix + 'onsite.html">Explore the look gallery</a>' +
+      '<a class="btn btn-primary" href="' + prefix + 'onsite.html">Browse Inspiration</a>' +
       '<a class="btn btn-ghost" href="' + prefix + 'contact.html">Get in touch</a>' +
     '</div>' +
   '</div>';
@@ -84,8 +86,8 @@ window.storeClosedHTML = function (prefix) {
   function render() {
     var box = document.getElementById("paletteStrip");
     if (!box || !window.STORE_PALETTES) return;
-    var html = '<div class="palette-strip-head"><p class="eyebrow">Colour stories</p>' +
-      '<span>Four palettes to shape the mood of your day</span></div><div class="palette-list">';
+    var html = '<div class="palette-strip-head"><p class="eyebrow">Color Stories</p>' +
+      '<span>Four bridal palettes to set the mood for your day</span></div><div class="palette-list">';
     window.STORE_PALETTES.forEach(function (p) {
       var sw = (p.sw || []).join(", ");
       html += '<a class="palette-pill" href="products.html?palette=' + esc(p.slug) + '">' +

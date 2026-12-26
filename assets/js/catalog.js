@@ -187,7 +187,7 @@
     if (PALETTES.length) {
       var pCounts = {};
       DATA.forEach(function (x) { if (x._palette) pCounts[x._palette] = (pCounts[x._palette] || 0) + 1; });
-      var pHtml = '<button type="button" class="palette-chip active" data-cf="">All palettes</button>';
+      var pHtml = '<button type="button" class="palette-chip active" data-cf="">All Colors</button>';
       PALETTES.forEach(function (p) {
         pHtml += '<button type="button" class="palette-chip" data-cf="' + esc(p.slug) + '" title="' + esc(p.cn + ' · ' + p.en) + '">' +
           '<span class="pdot" style="background:linear-gradient(135deg,' + (p.sw || []).join(",") + ')"></span>' +
@@ -296,7 +296,7 @@
       priceEl.style.display = p ? "block" : "none";
     }
     var ss = shots(currentItem);
-    var html = '<div class="lb-mats-head"><span>Available options</span><span>' + ss.length + ' colours / sizes</span></div><div class="lb-mats">';
+    var html = '<div class="lb-mats-head"><span>Available Colors &amp; Sizes</span><span>' + ss.length + ' colors / sizes</span></div><div class="lb-mats">';
     ss.forEach(function (v, vi) {
       html += '<button type="button" class="lb-mini" data-v="' + vi + '">' +
         '<img src="' + esc(v.thumb || v.file) + '" alt="' + esc(v.name) + '" />' +
