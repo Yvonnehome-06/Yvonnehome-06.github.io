@@ -823,3 +823,39 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
   .lp-color-card { aspect-ratio:16/11; }
   .lp-cat-card { aspect-ratio:3/4; }
 }
+
+/* ============================================================
+   Coordinated Sets 成套搭配（2026-12-27 波比拍板：只展示图片+配色）
+   套装来自后台 related 双向关联；版式参考图2：左配色区 + 右双图
+   ============================================================ */
+.lp-set { display:grid; grid-template-columns:42% 58%; min-height:440px;
+  background:var(--c-bg); border:1px solid var(--c-line); border-radius:var(--radius); overflow:hidden; }
+.lp-set-info { padding:clamp(32px,4vw,58px); display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
+.lp-set-tag { font-size:10px; font-weight:600; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--c-accent); background:var(--c-accent-soft); border:1px solid var(--c-line); padding:6px 12px; border-radius:4px; }
+.lp-set-info h3 { font-family:var(--font-serif); font-size:clamp(24px,2.4vw,34px); font-weight:600;
+  color:var(--c-ink); line-height:1.25; margin:24px 0 26px; }
+.lp-set-swatches { display:flex; gap:10px; margin-bottom:34px; }
+.lp-set-swatches i { width:30px; height:30px; border-radius:50%; display:block; border:1px solid rgba(34,32,28,.08); }
+.lp-set-btn { display:inline-block; background:var(--c-ink); color:#F7F4EE; padding:12px 24px; border-radius:99px;
+  font-size:11.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; transition:background .25s ease; }
+.lp-set-btn:hover { background:var(--c-accent); color:#fff; }
+.lp-set-btn span { margin-left:6px; }
+.lp-set-photos { display:grid; grid-template-columns:1fr 1fr; gap:4px; background:var(--c-bg-soft); }
+.lp-set-photos a { display:block; overflow:hidden; background:#fff; }
+.lp-set-photos img { width:100%; height:100%; min-height:440px; object-fit:cover; display:block; transition:transform .6s cubic-bezier(.2,.6,.2,1); }
+.lp-set-photos a:hover img { transform:scale(1.045); }
+.sets-controls { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:24px; }
+.sets-arrow { width:38px; height:38px; border-radius:50%; border:1px solid var(--c-line); background:var(--c-bg);
+  color:var(--c-ink); font-size:22px; line-height:1; cursor:pointer; display:grid; place-items:center; transition:background .2s ease, color .2s ease; }
+.sets-arrow:hover { background:var(--c-accent); color:#fff; border-color:var(--c-accent); }
+.sets-count { font-size:12px; letter-spacing:.14em; color:var(--c-muted); }
+
+@media (max-width: 768px) {
+  .lp-set { grid-template-columns:1fr; min-height:0; }
+  .lp-set-info { padding:28px 24px 22px; }
+  .lp-set-info h3 { margin:16px 0 18px; }
+  .lp-set-swatches { margin-bottom:22px; }
+  .lp-set-swatches i { width:25px; height:25px; }
+  .lp-set-photos img { min-height:260px; }
+}

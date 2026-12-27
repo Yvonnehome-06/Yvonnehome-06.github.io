@@ -22,7 +22,7 @@
   <meta property="og:image" content="https://evonneflora.com/assets/img/og-brand.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css" />
-  <link rel="stylesheet" href="assets/css/style.css?v=22" />
+  <link rel="stylesheet" href="assets/css/style.css?v=23" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
@@ -107,23 +107,17 @@
     </div>
   </section>
 
-  <!-- 3. NEW ARRIVALS — Ling 式横滑选品，数据来自后台已发布新品 -->
-  <section class="section" id="newArrivals">
+  <!-- 3. COORDINATED SETS — 只展示图片与配色，套装来自后台 related 关联对 -->
+  <section class="section" id="coordinatedSets">
     <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">Editor's Picks</p>
-          <h2>New from the studio</h2>
-          <p class="section-intro" style="margin:12px 0 0">A hand-picked selection from our current wedding collection, colour-checked before it leaves the studio.</p>
+      <div class="swiper sets-swiper" id="setsSwiper">
+        <div class="swiper-wrapper" id="setsTrack"></div>
+        <div class="sets-controls">
+          <button class="sets-arrow sets-prev" aria-label="Previous set">‹</button>
+          <span class="sets-count" id="setsCount">1 / 2</span>
+          <button class="sets-arrow sets-next" aria-label="Next set">›</button>
         </div>
-        <a class="link-arrow" href="products.html">View all pieces →</a>
       </div>
-      <div class="swiper picks-swiper" id="picksSwiper" style="margin-top:26px;">
-        <div class="swiper-wrapper" id="picksTrack"></div>
-        <button class="picks-arrow picks-prev" aria-label="Previous">‹</button>
-        <button class="picks-arrow picks-next" aria-label="Next">›</button>
-      </div>
-      <p class="picks-fallback" id="picksFallback" style="display:none">Our new collection is being prepared. Explore the colour stories below in the meantime.</p>
     </div>
   </section>
 
@@ -228,6 +222,6 @@
   <script src="assets/vendor/gsap.min.js"></script>
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="assets/vendor/lenis.min.js"></script>
-  <script src="assets/js/home-slider.js"></script>
+  <script src="assets/js/home-slider.js?v=2"></script>
 </body>
 </html>

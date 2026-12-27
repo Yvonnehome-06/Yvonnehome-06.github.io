@@ -36,34 +36,80 @@
     });
   }
 
-  /* ---------- 3. Editor's Picks：后台最新发布的 12 款 ---------- */
-  var picksTrack = document.getElementById("picksTrack");
+  /* ---------- 3. Coordinated Sets：只展示图片+配色，套装直接读后台 related 关联对 ---------- */
   var live = prods.filter(function (p) { return p && p.palette && p.thumb; });
-  if (picksTrack && live.length) {
-    var palMap = {};
-    pals.forEach(function (p) { palMap[p.slug] = p; });
-    picksTrack.innerHTML = live.slice(0, 12).map(function (p) {
-      var pal = palMap[p.palette] || {};
-      var sw = (pal.sw && pal.sw[0]) || "#6B7A5E";
-      var price = p.price ? "<div class=\"pick-price\">$" + Number(p.price).toFixed(2) + "</div>" : "";
-      return '<div class="swiper-slide"><a class="pick-card" href="products.html?q=' +
-        encodeURIComponent(p.name || p.base || "") + '">' +
-        '<div class="pick-img"><img loading="lazy" src="' + esc(p.thumb) + '" alt="' + esc(p.name || "") + '" /></div>' +
-        '<div class="pick-body"><div class="pick-pal"><i style="background:' + esc(sw) + '"></i>' +
-        esc(pal.en || p.paletteEn || "") + '</div>' +
-        '<h3 class="pick-name">' + esc(p.name || p.base || "") + '</h3>' + price + '</div></a></div>';
+  var byId = {};
+  live.forEach(function (p) { byId[p.id] = p; });
+  var palMap = {};
+  pals.forEach(function (p) { palMap[p.slug] = p; });
+
+  /* 从后台双向关联中收集所有成套对（A 关联 B 且 B 关联 A） */
+  var pairs = [];
+  var seenPair = {};
+  live.forEach(function (p) {
+    (p.related || []).forEach(function (rid) {
+      var q = byId[rid];
+      if (!q || rid === p.id || !(q.related || []).includes(p.id)) return;
+      var key = [p.id, q.id].sort().join("|");
+      if (seenPair[key]) return;
+      seenPair[key] = 1;
+      pairs.push({ palette: p.palette, a: p, b: q });
+    });
+  });
+
+  /* 暂时只展示红色 + 大地色各 1 套（按指定关联对优先，失效则取该色系首对） */
+  var SET_PICKS = [
+    { slug: "passionate-red", ids: ["adm-lnrsa523", "adm-c43cs9hf"],
+      swatches: ["#E63739", "#C64040", "#A62C2C", "#7E1F24", "#CDC0B4"] },
+    { slug: "vintage-earth", ids: ["adm-xofmoo7d", "adm-9vny5h8w"],
+      swatches: ["#D2CBC1", "#C4A484", "#A6886C", "#7B624C", "#2F110A"] }
+  ];
+  var setsTrack = document.getElementById("setsTrack");
+  var sets = SET_PICKS.map(function (cfg) {
+    var pair = pairs.find(function (x) {
+      return x.palette === cfg.slug && cfg.ids.includes(x.a.id) && cfg.ids.includes(x.b.id);
+    }) || pairs.find(function (x) { return x.palette === cfg.slug; });
+    return pair ? Object.assign({}, cfg, { pair: pair }) : null;
+  }).filter(Boolean);
+
+  if (setsTrack && sets.length) {
+    setsTrack.innerHTML = sets.map(function (s) {
+      var pal = palMap[s.slug] || {};
+      var a = s.pair.a, b = s.pair.b;
+      var sw = s.swatches.map(function (c) { return '<i style="background:' + esc(c) + '"></i>'; }).join("");
+      /* 手捧花排左侧大图，胸花腕花排右侧 */
+      var two = [a, b].sort(function (x, y) {
+        return /Bouquet/i.test(y.name || "") - /Bouquet/i.test(x.name || "");
+      });
+      return '<div class="swiper-slide"><div class="lp-set">' +
+        '<div class="lp-set-info">' +
+          '<span class="lp-set-tag">Coordinated Set</span>' +
+          '<h3>' + esc(pal.en || s.slug) + '</h3>' +
+          '<div class="lp-set-swatches">' + sw + '</div>' +
+          '<a class="lp-set-btn" href="products.html?palette=' + encodeURIComponent(s.slug) + '">Explore the Palette <span>→</span></a>' +
+        '</div>' +
+        '<div class="lp-set-photos">' +
+          two.map(function (p) {
+            return '<a href="products.html?q=' + encodeURIComponent(p.name || "") + '" title="' + esc(p.name || "") + '">' +
+              '<img loading="lazy" src="' + esc(p.thumb) + '" alt="' + esc(p.name || "") + '" /></a>';
+          }).join("") +
+        '</div>' +
+      '</div></div>';
     }).join("");
+    var cnt = document.getElementById("setsCount");
     if (window.Swiper) {
-      new Swiper("#picksSwiper", {
-        slidesPerView: "auto",
-        spaceBetween: 16,
-        grabCursor: true,
-        navigation: { nextEl: ".picks-next", prevEl: ".picks-prev" },
-        breakpoints: { 0: { spaceBetween: 12 }, 768: { spaceBetween: 18 } }
+      new Swiper("#setsSwiper", {
+        loop: sets.length > 1,
+        speed: 800,
+        autoplay: { delay: 7000, disableOnInteraction: false, pauseOnMouseEnter: true },
+        navigation: { nextEl: ".sets-next", prevEl: ".sets-prev" },
+        on: {
+          slideChange: function () {
+            if (cnt) cnt.textContent = (this.realIndex + 1) + " / " + sets.length;
+          }
+        }
       });
     }
-  } else if (document.getElementById("picksFallback")) {
-    document.getElementById("picksFallback").style.display = "block";
   }
 
   /* ---------- 4. Color Collections：6 色系大图卡，取对应色系首款真实商品图 ---------- */
