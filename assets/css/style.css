@@ -635,7 +635,7 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
 .palette-strip-head { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
 .palette-strip-head .eyebrow { margin:0; }
 .palette-strip-head span { font-size:12.5px; color:var(--c-muted); }
-.palette-list { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+.palette-list { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; }
 /* D 版品牌色签卡（2026-12-27）：三个色圆 chips + 衬线名 + Story 编号，替代旧横向 pill */
 .palette-pill { display:flex; flex-direction:column; align-items:flex-start; gap:0; padding:18px; border:1px solid var(--c-line); border-radius:12px; background:#FBF9F4; text-decoration:none; color:inherit; transition:border-color .3s ease, transform .3s ease, box-shadow .3s ease; }
 .palette-pill:hover { border-color:var(--c-accent); transform:translateY(-4px); box-shadow:var(--shadow-sm); }

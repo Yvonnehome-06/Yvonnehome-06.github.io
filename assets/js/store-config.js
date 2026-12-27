@@ -42,7 +42,7 @@ window.STORE_CATS = [
     "img": "assets/img/onsite/gallery/thumb/case-064.jpg" }
 ];
 
-/* 新货盘色系（2026-12-26 波比初定 4 色系，2026-12-27 增补纯白色系至 5 个）
+/* 新货盘色系（2026-12-26 波比初定 4 色系，2026-12-27 增补纯白、优雅蓝至 6 个）
    英文名按欧美婚礼色卡常用叫法，不用中文直译；后台 palette 字段填对应 slug。 */
 window.STORE_PALETTES = [
   { "slug": "romantic-pink", "cn": "浪漫粉色", "en": "Blush & Rose Pink",
@@ -54,7 +54,9 @@ window.STORE_PALETTES = [
   { "slug": "lavender-purple", "cn": "薰衣草紫色", "en": "Lavender & Lilac",
     "desc": "Soft lilac, dusty mauve and muted violet", "sw": ["#8E7BA6", "#B29BC4", "#6E5D8A"] },
   { "slug": "pure-white", "cn": "纯白色", "en": "Pure White & Ivory",
-    "desc": "Crisp white, soft ivory and warm cream", "sw": ["#FFFFFF", "#F5EFE3", "#E3D9C6"] }
+    "desc": "Crisp white, soft ivory and warm cream", "sw": ["#FFFFFF", "#F5EFE3", "#E3D9C6"] },
+  { "slug": "elegant-blue", "cn": "优雅蓝色", "en": "Dusty Blue & Powder Blue",
+    "desc": "Dusty blue, powder blue and soft slate blues", "sw": ["#8FAEC9", "#BBD2E5", "#6C8CAF"] }
 ];
 
 /* 参数页 noindex（GSC 2026-12-23 诊断：products.html?q= 参数页占收录名额）
