@@ -287,6 +287,70 @@
   function openLightbox(i) {
     if (!lb || !filtered[i]) return;
     lbIndex = i; shotIndex = 0; currentItem = filtered[i];
+    renderLb();
+    lb.classList.add("open"); document.body.style.overflow = "hidden";
+  }
+
+  /* --- Complete the Look：关联搭配推荐 ---
+     手动关联（后台 related 勾选）优先；不足 4 个时自动按同色系补齐（跨品类优先于同品类），
+     再不足则用同品类其他色系兜底。推荐少于 2 个时不显示该区块。 */
+  function relatedOf(item) {
+    var picked = [];
+    (item.related || []).forEach(function (id) {
+      var m = null;
+      for (var i = 0; i < DATA.length; i++) if (DATA[i].id === id) { m = DATA[i]; break; }
+      if (m && m !== item && picked.indexOf(m) < 0) picked.push(m);
+    });
+    if (picked.length >= 4) return picked.slice(0, 8);
+    var pool = DATA.filter(function (x) {
+      return x !== item && picked.indexOf(x) < 0 && x._palette && x._palette === item._palette;
+    });
+    pool.sort(function (a, b) {
+      return (a.cat === item.cat ? 1 : 0) - (b.cat === item.cat ? 1 : 0);
+    });
+    var rest = picked.concat(pool);
+    if (rest.length < 4) {
+      DATA.forEach(function (x) {
+        if (rest.length >= 6) return;
+        if (x !== item && rest.indexOf(x) < 0 && x.cat === item.cat) rest.push(x);
+      });
+    }
+    return rest.slice(0, 8);
+  }
+
+  function renderLbRelated() {
+    var elRel = document.getElementById("lbRelated");
+    if (!elRel || !currentItem) return;
+    var rels = relatedOf(currentItem);
+    if (rels.length < 2) { elRel.style.display = "none"; elRel.innerHTML = ""; return; }
+    elRel.innerHTML = '<div class="lb-rel-head"><span>Complete the Look</span><small>Pairs well with this piece</small></div>' +
+      '<div class="lb-rel-row">' + rels.map(function (r, ri) {
+        return '<button type="button" class="lb-rel" data-rel="' + ri + '">' +
+          '<img src="' + esc(r.thumb || "") + '" alt="' + esc(r.name) + '" loading="lazy" />' +
+          '<span class="lb-rel-txt"><strong class="lb-rel-name">' + esc(r.name) + '</strong>' +
+          (priceText(r.price) ? '<small>' + priceText(r.price) + '</small>' : '') +
+          '</span></button>';
+      }).join("") + '</div>';
+    elRel.style.display = "block";
+    elRel.querySelectorAll("[data-rel]").forEach(function (n) {
+      n.addEventListener("click", function () { openRelated(rels[parseInt(n.dataset.rel, 10)]); });
+    });
+  }
+
+  /* 点击推荐商品：直接在灯箱内切换，不重新滚动列表 */
+  function openRelated(item) {
+    if (!lb || !item) return;
+    currentItem = item; shotIndex = 0;
+    var idx = filtered.indexOf(item);
+    if (idx >= 0) lbIndex = idx;
+    renderLb();
+    lb.classList.add("open"); document.body.style.overflow = "hidden";
+    var side = document.querySelector(".lb-side");
+    if (side) side.scrollTop = 0;
+  }
+
+  function renderLb() {
+    if (!currentItem) return;
     lbTitle.textContent = currentItem.name;
     var pal = paletteInfo(currentItem._palette);
     var bits = [currentItem.catEn, (pal ? pal.en : ""), currentItem.size,
@@ -313,7 +377,7 @@
       n.addEventListener("click", function () { shotIndex = parseInt(n.dataset.v, 10); showShot(); });
     });
     showShot();
-    lb.classList.add("open"); document.body.style.overflow = "hidden";
+    renderLbRelated();
   }
   function closeLightbox() { if (lb) lb.classList.remove("open"); document.body.style.overflow = ""; }
   function step(d) {

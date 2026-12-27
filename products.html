@@ -68,6 +68,19 @@
     .lb-mini-txt { min-width:0; display:block; }
     .lb-mini strong { display:block; font-size:12.5px; font-weight:600; line-height:1.3; }
     .lb-mini small { display:block; color:var(--c-muted); font-size:10.5px; margin-top:1px; }
+    /* Complete the Look — 关联搭配推荐 */
+    #lbRelated { display:none; margin-top:20px; padding-top:16px; border-top:1px solid var(--c-line); }
+    .lb-rel-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:12px; }
+    .lb-rel-head span { font-family:var(--font-serif); font-size:16px; color:var(--c-ink); }
+    .lb-rel-head small { font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--c-muted); white-space:nowrap; }
+    .lb-rel-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .lb-rel { display:flex; flex-direction:column; gap:6px; padding:0; border:1px solid var(--c-line); border-radius:8px; background:#fff; cursor:pointer; overflow:hidden; text-align:left; transition:border-color .2s, box-shadow .2s; font-family:inherit; }
+    .lb-rel:hover { border-color:var(--c-accent); box-shadow:var(--shadow-sm); }
+    .lb-rel img { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; background:var(--c-bg-soft); }
+    .lb-rel-txt { padding:0 8px 8px; min-width:0; }
+    .lb-rel-txt strong { display:block; font-size:11px; font-weight:600; line-height:1.3; color:var(--c-ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .lb-rel-txt small { display:block; color:var(--c-muted); font-size:10.5px; margin-top:2px; }
+    @media (max-width:900px){ .lb-rel-row { grid-template-columns:repeat(4,1fr); } }
     .lb-close { position:absolute; top:12px; right:12px; color:#fff; font-size:24px; cursor:pointer; line-height:1; background:rgba(20,20,18,.55); border:0; width:38px; height:38px; border-radius:50%; z-index:3; display:flex; align-items:center; justify-content:center; }
     .lb-nav { position:absolute; top:50%; transform:translateY(-50%); z-index:3; color:#fff; font-size:36px; cursor:pointer; background:rgba(20,20,18,.55); border:0; width:46px; height:46px; border-radius:50%; line-height:1; display:flex; align-items:center; justify-content:center; }
     .lb-prev { left:12px; } .lb-next { right:12px; }
@@ -196,6 +209,7 @@
         <p class="lb-price" id="lbPrice" style="display:none;"></p>
         <p id="lbDesc"></p>
         <div id="lbProducts"></div>
+        <div id="lbRelated"></div>
         <a href="contact.html" class="btn btn-primary btn-block" style="margin-top:14px;">Get in touch</a>
       </div>
     </div>
@@ -208,7 +222,7 @@
   <script src="assets/js/accessories-data.js" defer></script>
   <script src="assets/js/colour-map.js" defer></script>
   <script src="assets/js/admin-data.js?v=27" defer></script>
-  <script src="assets/js/catalog.js?v=12" defer></script>
+  <script src="assets/js/catalog.js?v=13" defer></script>
   <script src="assets/js/admin-link.js?v=3" defer></script>
   <script src="assets/js/main.js?v=10"></script>
   <script src="assets/js/site-tools.js?v=7"></script>
