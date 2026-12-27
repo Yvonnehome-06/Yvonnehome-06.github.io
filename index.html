@@ -21,7 +21,7 @@
   <meta property="og:url" content="https://evonneflora.com/" />
   <meta property="og:image" content="https://evonneflora.com/assets/img/og-brand.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="assets/css/style.css?v=16" />
+  <link rel="stylesheet" href="assets/css/style.css?v=17" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
@@ -29,15 +29,15 @@
     /* ===== Ling-style home: trust → colour → look → occasion → collection ===== */
     .section-intro { margin: 18px 0 30px; max-width: 68ch; font-size: 15.5px; line-height: 1.75; color: var(--c-body); }
 
-    /* Trust strip */
-    .trust-strip { background: var(--c-bg-deep); color: #EDE8DC; }
+    /* Trust strip — D v2：改象牙白底 + 橄榄绿点缀（深色只保留反差带一屏） */
+    .trust-strip { background: var(--c-bg); border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); }
     .trust-grid { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: clamp(20px, 3vw, 44px); padding-top: clamp(34px, 4vw, 52px); padding-bottom: clamp(34px, 4vw, 52px); }
-    .trust-lead .eyebrow { color: #A9B49A; margin: 0 0 10px; }
-    .trust-line { margin: 0; font-family: var(--font-serif); font-size: clamp(19px, 2.1vw, 27px); line-height: 1.35; max-width: 20ch; }
-    .trust-point { border-left: 1px solid rgba(237,232,220,.22); padding-left: 20px; }
-    .trust-ic { display: block; font-size: 20px; color: #A9B49A; line-height: 1; margin-bottom: 12px; }
-    .trust-point h4 { margin: 0 0 7px; font-family: var(--font-serif); font-size: 16px; font-weight: 600; color: #F7F4EE; }
-    .trust-point p { margin: 0; font-size: 13px; line-height: 1.65; color: #B9BCAE; }
+    .trust-lead .eyebrow { color: var(--c-accent); margin: 0 0 10px; }
+    .trust-line { margin: 0; font-family: var(--font-serif); font-size: clamp(19px, 2.1vw, 27px); line-height: 1.35; max-width: 20ch; color: var(--c-ink); }
+    .trust-point { border-left: 1px solid var(--c-line); padding-left: 20px; }
+    .trust-ic { display: block; font-size: 20px; color: var(--c-accent); line-height: 1; margin-bottom: 12px; }
+    .trust-point h4 { margin: 0 0 7px; font-family: var(--font-serif); font-size: 16px; font-weight: 600; color: var(--c-ink); }
+    .trust-point p { margin: 0; font-size: 13px; line-height: 1.65; color: var(--c-body); }
 
     /* Colour stories */
     .story-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; grid-template-rows: 230px 230px; gap: 16px; }
@@ -99,13 +99,13 @@
       .story-tall .story-label h3 { font-size: 19px; }
     }
   </style>
-<script src="assets/js/store-config.js?v=3"></script>
+<script src="assets/js/store-config.js?v=4"></script>
 </head>
 <body>
 
   <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="index.html"><img class="brand-logo" id="navLogoLight" src="assets/img/logo-evonne-light.png" alt="Evonne Flora Co."></a>
+      <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/logo-evonne.png" alt="Evonne Flora Co."></a>
       <nav>
         <ul class="nav-links" id="navLinks">
           <li><a href="products.html">Collections</a></li>
@@ -120,23 +120,19 @@
     </div>
   </header>
 
-  <section class="hero-banner" id="heroLook">
-    <img class="hb-bg" id="lookImg" src="assets/img/hero/hero-dusty-rose.jpg" alt="Dusty roses in a dark vase — Evonne Flora Co." fetchpriority="high" />
-    <div class="hb-shade" aria-hidden="true"></div>
-    <div class="container hb-inner">
-      <div class="hb-copy look-swap" id="lookSwap">
-        <p class="eyebrow" id="lookKicker">Evonne Flora Co.</p>
-        <h1 id="lookTitle">Wedding Flowers, Curated With Care</h1>
-        <p class="lead" id="lookDesc">Hand-checked faux stems and bridal arrangements in considered color palettes. Our new wedding collection and lookbook are on the way.</p>
-        <div class="look-dots" id="lookDots" aria-hidden="true"></div>
-        <div class="hero-actions">
-          <a href="onsite.html?color=white&amp;scene=wedding" class="btn btn-primary btn-lg" id="lookCta">Explore this palette</a>
-          <a href="contact.html" class="btn btn-ghost btn-lg">Get in touch</a>
-        </div>
-      </div>
+  <!-- D 版开场：品牌顶栏 + 签名视觉（象牙白底） -->
+  <section class="d-open" id="heroTop">
+    <div class="container d-brandbar">
+      <span class="d-wordmark"><b>Evonne Flora Co.</b><span>Independent Floral Studio</span></span>
+      <span class="d-est">Est. Foshan · Ships Worldwide</span>
     </div>
-    <button type="button" class="hb-side-arrow hb-prev" id="lookPrev" aria-label="Previous look">&#8249;</button>
-    <button type="button" class="hb-side-arrow hb-next" id="lookNext" aria-label="Next look">&#8250;</button>
+    <div class="d-stage">
+      <div class="d-sig" id="dSig">Evonne Flora</div>
+      <p class="eyebrow d-k d-fade">Wedding Flowers · Curated With Care</p>
+      <h1 class="d-fade">One palette.<br><em>Every moment</em> of your day.</h1>
+      <p class="d-sub d-fade">A two-person floral studio curating hand-checked faux stems in four considered color stories. Our new wedding collection is on the way.</p>
+      <div class="d-stamp d-fade">— Evonne</div>
+    </div>
   </section>
 
   <!-- 2. TRUST STRIP — Ling 式信任条，一句话说清我们凭什么值得询盘 -->
@@ -150,6 +146,19 @@
       <div class="trust-point"><span class="trust-ic">◇</span><h4>Hand-Checked</h4><p>Every stem is inspected before it makes the cut.</p></div>
       <div class="trust-point"><span class="trust-ic">□</span><h4>Worldwide Shipping</h4><p>Packed to travel safely, from our studio to your door.</p></div>
     </div>
+  </section>
+
+  <!-- D 深色反差带：揭幕大图 + 品牌承诺跑马灯（全页唯一深色屏） -->
+  <section class="d-darkband">
+    <div class="container">
+      <div class="d-reveal" id="dReveal">
+        <img src="assets/img/hero/hero-garden-pastel.jpg" alt="A pastel garden ceremony styled by Evonne Flora Co." loading="lazy" />
+        <span class="d-plate"><b>The Garden Pastel Edit</b>From our new lookbook</span>
+      </div>
+    </div>
+    <div class="d-marquee"><div class="track" id="dMarquee">
+      <span>Hand-Checked</span><i>✦</i><span>True-to-Photo Color</span><i>✦</i><span>Safe Worldwide Shipping</span><i>✦</i><span>An Independent Studio</span><i>✦</i>
+    </div></div>
   </section>
 
   <!-- 3. COLOUR STORIES — Ling 的核心：按色系选，不按品类选。色点升级为场景大图 -->
@@ -283,17 +292,16 @@
     </div>
   </section>
 
-  <!-- 7. CTA — 保留询价承接 -->
-  <section class="cta-band">
+  <!-- D 收尾宣言 -->
+  <section class="d-finale">
     <div class="container">
-      <p class="eyebrow" style="color:#C3CBB4;">New Collection</p>
-      <h2>Coming Soon: Our New Bridal Line</h2>
-      <p>Send us your venue, color palette and quantities. We will put together a shortlist and a quote — and a sample, if you would rather see the flowers in person before you order.</p>
-      <p>Have a color or occasion in mind? Write to us and we will let you know when the pieces you are looking for arrive.</p>
-      <div class="hero-actions">
-        <a href="contact.html" class="btn btn-primary btn-lg">Get in touch</a>
-        <a href="onsite.html" class="btn btn-ghost btn-lg">Explore the gallery</a>
+      <p class="big d-fade">Flowers that feel like <em>they were always yours.</em></p>
+      <div class="hero-actions" style="justify-content:center;">
+        <a href="products.html" class="btn btn-primary btn-lg d-fade">Browse Collections</a>
+        <a href="contact.html" class="btn btn-ghost btn-lg d-fade">Get in touch</a>
       </div>
+      <div class="end d-fade">Evonne Flora Co.</div>
+      <div class="endline d-fade">Independent Floral Studio · Foshan, China</div>
     </div>
   </section>
 
@@ -330,89 +338,51 @@
   </script>
   <script src="assets/js/main.js?v=10"></script>
   <script src="assets/js/site-tools.js?v=7"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
   <script>
-  /* Hero — full-width colour-story banner carousel */
+  /* D 版动效（GSAP 官方方案 + Lenis 平滑滚动，均为本地 vendor 文件）
+     签名从雾到清 → 逐块上浮 → 揭幕大图遮罩 → 跑马灯横移 */
   (function () {
-    // 案例全下架期：不启动案例轮播，仅保留透明导航/滚动切 logo
-    if (window.LOOKS_LIVE === false) {
-      document.body.classList.add("has-hero-nav");
-      var hero0 = document.getElementById("heroLook");
-      var logo0 = document.getElementById("navLogoLight");
-      function syncNav0() {
-        var past0 = window.scrollY > hero0.offsetHeight - 90;
-        document.body.classList.toggle("scrolled-past-hero", past0);
-        if (logo0) logo0.src = past0 ? "assets/img/logo-evonne.png" : "assets/img/logo-evonne-light.png";
-      }
-      window.addEventListener("scroll", syncNav0, { passive: true });
-      syncNav0();
-      return;
-    }
-    var SLIDES = [
-      { kicker: "Color Palette · Pink & Blush", title: "Dusty Roses in a Dark Vase",
-        desc: "Blushed pinks and old rose tones gathered in a charcoal vessel — a palette with just enough contrast to feel considered, never loud.",
-        dots: [["Blush pink", "#CFBDAD"], ["Dusty rose", "#A5674D"], ["Noir vase", "#2C2A28"]],
-        color: "pink", scene: "wedding",
-        navBg: "rgba(64,48,36,.52)", img: "assets/img/hero/hero-dusty-rose.jpg", cap: "Pink & blush · table arrangement" },
-      { kicker: "Color Palette · Pink, Lilac & Green", title: "A Pastel Garden Ceremony",
-        desc: "Blush, lilac, butter yellow and fresh greenery spilling over an outdoor frame — the soft, full look that photographs like a garden in May.",
-        dots: [["Blush pink", "#BD948B"], ["Lilac", "#8E7BA6"], ["Butter yellow", "#BAB584"], ["Fresh green", "#71865A"], ["Powder blue", "#7C8AA0"]],
-        color: "multi", scene: "wedding", dark: true,
-        navBg: "rgba(38,42,26,.42)", img: "assets/img/hero/hero-garden-pastel.jpg", cap: "Mixed pastels · garden ceremony" },
-      { kicker: "Color Palette · Ivory & Olive", title: "The Hanging Garden Table",
-        desc: "Ivory drapery, trailing foliage and a fruit-laden dessert table — a full, gathered look where the greenery does most of the talking.",
-        dots: [["Green & Foliage", "#6B7A5E"], ["White & Ivory", "#F2EFE7"], ["Yellow & Gold", "#D8AC4C"]],
-        color: "green", scene: "wedding",
-        navBg: "rgba(74,66,48,.46)", img: "assets/img/hero/hero-green-aisle.jpg", cap: "Ivory & olive · dessert display" },
-      { kicker: "Color Palette · Black & Noir", title: "Ivory After Dark",
-        desc: "White blooms against a candlelit, shadowed room — the kind of evening setup where light and depth do the work, and the flowers hold their own.",
-        dots: [["Black & Noir", "#2C2A28"], ["White & Ivory", "#F2EFE7"]],
-        color: "black", scene: "wedding", dark: true,
-        navBg: "rgba(12,12,10,.5)", img: "assets/img/hero/hero-ivory-candle.jpg", cap: "Noir & ivory · evening table" }
-    ];
-    var i = 0, fadeT, autoT;
-    var hero = document.getElementById("heroLook");
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    SLIDES.forEach(function (s) { var im = new Image(); im.src = s.img; });
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !window.gsap) return;
 
-    function apply(s) {
-      document.getElementById("lookKicker").textContent = s.kicker;
-      document.getElementById("lookTitle").textContent = s.title;
-      document.getElementById("lookDesc").textContent = s.desc;
-      document.getElementById("lookDots").innerHTML = s.dots.map(function (d) {
-        return '<span class="look-dot" style="background:' + d[1] + '" title="' + d[0] + '"></span>';
-      }).join("");
-      document.getElementById("lookCta").href = "onsite.html?color=" + s.color + "&scene=" + s.scene;
-      hero.classList.toggle("hero-dark", !!s.dark);
-      // 导航背景随首图色调变化（对标 Ling）
-      document.body.style.setProperty("--nav-bg", s.navBg || "transparent");
-      var img = document.getElementById("lookImg");
-      img.src = s.img; img.alt = s.title + " — colour story by Evonne Flora Co.";
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* Lenis 平滑滚动 + ScrollTrigger 同步（GSAP 官方推荐接线） */
+    var lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.9 });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+
+    /* 签名：从雾到清（开场第一眼） */
+    gsap.to("#dSig", { opacity: 1, filter: "blur(0px)", duration: 1.6, ease: "power2.out", delay: 0.2 });
+
+    /* 开场与收尾逐块上浮 */
+    document.querySelectorAll(".d-fade").forEach(function (el) {
+      gsap.to(el, {
+        opacity: 1, y: 0, duration: 1.05, ease: "power3.out",
+        scrollTrigger: { trigger: el, start: "top 92%" }
+      });
+    });
+
+    /* 深色带：大图从遮罩里缓缓揭出 + 微缩放 */
+    gsap.fromTo("#dReveal img", { clipPath: "inset(46% 0 46% 0)" }, {
+      clipPath: "inset(0% 0 0% 0)", ease: "none",
+      scrollTrigger: { trigger: "#dReveal", start: "top 88%", end: "top 30%", scrub: 1 }
+    });
+    gsap.to("#dReveal img", {
+      scale: 1.02, ease: "none",
+      scrollTrigger: { trigger: "#dReveal", start: "top 88%", end: "bottom top", scrub: 1 }
+    });
+
+    /* 品牌承诺跑马灯：无缝横移 */
+    var track = document.getElementById("dMarquee");
+    if (track) {
+      track.innerHTML += track.innerHTML;
+      gsap.to(track, { xPercent: -50, ease: "none", duration: 26, repeat: -1 });
     }
-    function go(n) {
-      i = (n + SLIDES.length) % SLIDES.length;
-      hero.classList.add("look-fading");
-      clearTimeout(fadeT);
-      fadeT = setTimeout(function () { apply(SLIDES[i]); hero.classList.remove("look-fading"); }, 380);
-    }
-    document.getElementById("lookPrev").addEventListener("click", function () { go(i - 1); poke(); });
-    document.getElementById("lookNext").addEventListener("click", function () { go(i + 1); poke(); });
-    function poke() {
-      if (reduce) return;
-      clearInterval(autoT);
-      autoT = setInterval(function () { go(i + 1); }, 8000);
-    }
-    if (!reduce) { autoT = setInterval(function () { go(i + 1); }, 8000); }
-    // 首页启用透明导航；滚出首图后恢复实底
-    document.body.classList.add("has-hero-nav");
-    var navLogo = document.getElementById("navLogoLight");
-    function onScroll() {
-      var past = window.scrollY > hero.offsetHeight - 90;
-      document.body.classList.toggle("scrolled-past-hero", past);
-      if (navLogo) navLogo.src = past ? "assets/img/logo-evonne.png" : "assets/img/logo-evonne-light.png";
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    apply(SLIDES[0]);
   })();
   </script>
 </body>

@@ -636,12 +636,13 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
 .palette-strip-head .eyebrow { margin:0; }
 .palette-strip-head span { font-size:12.5px; color:var(--c-muted); }
 .palette-list { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-.palette-pill { display:flex; align-items:center; gap:12px; padding:12px 14px; border:1px solid var(--c-line); border-radius:10px; background:var(--c-bg); text-decoration:none; color:inherit; transition:border-color .2s ease, transform .2s ease; }
-.palette-pill:hover { border-color:var(--c-accent); transform:translateY(-2px); }
-.palette-sw { flex:0 0 34px; width:34px; height:34px; border-radius:50%; border:1px solid rgba(34,32,28,.12); }
-.palette-txt { display:flex; flex-direction:column; gap:2px; min-width:0; }
-.palette-txt strong { font-family:var(--font-serif); font-size:15px; font-weight:500; }
-.palette-txt small { font-size:11px; color:var(--c-muted); line-height:1.4; }
+/* D 版品牌色签卡（2026-12-27）：三个色圆 chips + 衬线名 + Story 编号，替代旧横向 pill */
+.palette-pill { display:flex; flex-direction:column; align-items:flex-start; gap:0; padding:18px; border:1px solid var(--c-line); border-radius:12px; background:#FBF9F4; text-decoration:none; color:inherit; transition:border-color .3s ease, transform .3s ease, box-shadow .3s ease; }
+.palette-pill:hover { border-color:var(--c-accent); transform:translateY(-4px); box-shadow:var(--shadow-sm); }
+.palette-chips { display:flex; gap:6px; margin-bottom:14px; }
+.palette-chips i { width:30px; height:30px; border-radius:50%; display:block; border:1px solid var(--c-line); }
+.palette-txt strong { font-family:var(--font-serif); font-size:17px; font-weight:600; color:var(--c-ink); display:block; }
+.palette-txt small { font-size:11px; color:var(--c-accent); letter-spacing:.08em; text-transform:uppercase; margin-top:5px; display:block; }
 @media (max-width:980px) { .palette-list { grid-template-columns:repeat(2,1fr); } }
 @media (max-width:640px) { .palette-list { grid-template-columns:1fr; } .palette-strip { padding:18px; } }
 
@@ -655,3 +656,62 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
 .prod .palette-tag .pdot { width:9px; height:9px; border-radius:50%; border:1px solid rgba(34,32,28,.14); }
 .prod .price { font-family:var(--font-serif); font-size:15px; color:var(--c-ink); margin-top:8px; }
 .lb-price { font-family:var(--font-serif); font-size:19px; color:var(--c-ink); margin:6px 0 10px; }
+
+/* ============================================================
+   D 版首页（2026-12-27 波比拍板「暂时先按D」）
+   独立品牌签名版 v2：象牙白+橄榄绿主体，深色只做一屏反差
+   节奏：品牌顶栏 → 签名开场 → 信任条 → 深色反差带(揭幕+跑马灯)
+        → 6 分类 + 品牌色签 → 收尾宣言
+   ============================================================ */
+
+/* --- D 品牌顶栏：衬线字标 + 橄榄绿小字，无图标，细线压底 --- */
+.d-open { background: var(--c-bg); }
+.d-brandbar { display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; padding-top:22px; padding-bottom:18px; border-bottom:1px solid var(--c-line); }
+.d-wordmark { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+.d-wordmark b { font-family:var(--font-serif); font-size:21px; font-weight:700; letter-spacing:.04em; color:var(--c-ink); }
+.d-wordmark span { font-size:10.5px; letter-spacing:.3em; text-transform:uppercase; color:var(--c-accent); }
+.d-est { margin-left:auto; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--c-muted); }
+
+/* --- D 签名开场 --- */
+.d-stage { max-width:980px; margin:0 auto; padding:clamp(46px,7vw,86px) var(--gut) 0; text-align:center; }
+.d-sig { font-family:var(--font-script); font-size:clamp(58px,7vw,96px); color:var(--c-accent); line-height:1.1; opacity:.3; filter:blur(7px); }
+.d-k { margin:20px 0 14px; }
+.d-stage h1 { font-family:var(--font-serif); font-weight:700; font-size:clamp(38px,4.8vw,64px); line-height:1.15; color:var(--c-ink); margin:0; }
+.d-stage h1 em { font-style:italic; color:var(--c-accent); }
+.d-sub { color:var(--c-body); line-height:1.8; font-size:15px; max-width:52ch; margin:22px auto 0; }
+.d-stamp { font-family:var(--font-script); font-size:32px; color:var(--c-accent); margin-top:24px; opacity:.85; }
+
+/* GSAP 动效基础态（无 JS / 减少动态时兜底可见） */
+.d-fade { opacity:0; transform:translateY(28px); }
+@media (prefers-reduced-motion: reduce) {
+  .d-fade { opacity:1; transform:none; }
+  .d-sig { opacity:1; filter:none; }
+}
+
+/* --- D 深色反差带：揭幕大图 + 品牌跑马灯（全页唯一深色屏） --- */
+.d-darkband { background:var(--c-bg-deep); color:#EFEDE3; margin-top:clamp(50px,7vw,88px); padding:clamp(44px,6vw,72px) 0 0; position:relative; overflow:hidden; }
+.d-darkband::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.05;
+  background-image:radial-gradient(#F7F4EE .5px, transparent .5px); background-size:3px 3px; }
+.d-reveal { max-width:980px; margin:0 auto; aspect-ratio:16/9; overflow:hidden; position:relative; border-radius:var(--radius); }
+.d-reveal img { width:100%; height:100%; object-fit:cover; transform:scale(1.15); }
+.d-plate { position:absolute; left:0; bottom:0; background:rgba(42,44,37,.88); color:#EFEDE3;
+  padding:12px 20px; font-size:11px; letter-spacing:.24em; text-transform:uppercase; }
+.d-plate b { font-family:var(--font-serif); font-size:14px; letter-spacing:.06em; margin-right:12px; font-weight:600; }
+.d-marquee { overflow:hidden; border-top:1px solid rgba(227,220,203,.16); border-bottom:1px solid rgba(227,220,203,.16); margin-top:clamp(44px,6vw,72px); }
+.d-marquee .track { display:flex; white-space:nowrap; will-change:transform; }
+.d-marquee span { font-family:var(--font-serif); font-size:clamp(18px,2.2vw,24px); padding:16px 0; color:#EFEDE3; }
+.d-marquee i { font-style:normal; color:#A9B49A; padding:16px 26px; }
+
+/* --- D 收尾宣言（替代旧 cta-band，回到象牙白底） --- */
+.d-finale { background:var(--c-bg); text-align:center; }
+.d-finale .container { padding-top:clamp(52px,7vw,92px); padding-bottom:clamp(52px,7vw,92px); }
+.d-finale .big { font-family:var(--font-serif); font-weight:700; font-size:clamp(28px,3.6vw,46px); line-height:1.25; color:var(--c-ink); max-width:22ch; margin:0 auto 34px; }
+.d-finale .big em { font-style:italic; color:var(--c-accent); }
+.d-finale .end { font-family:var(--font-script); font-size:clamp(34px,4vw,44px); color:var(--c-accent); margin-top:44px; opacity:.75; }
+.d-finale .endline { font-size:10.5px; letter-spacing:.3em; text-transform:uppercase; color:var(--c-muted); margin-top:8px; }
+
+@media (max-width:720px) {
+  .d-est { margin-left:0; flex-basis:100%; }
+  .d-brandbar { gap:10px; }
+  .d-reveal { aspect-ratio:4/3; }
+}

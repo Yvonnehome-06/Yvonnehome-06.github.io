@@ -95,11 +95,14 @@ window.storeClosedHTML = function (prefix) {
     if (!box || !window.STORE_PALETTES) return;
     var html = '<div class="palette-strip-head"><p class="eyebrow">Color Stories</p>' +
       '<span>Four bridal palettes to set the mood for your day</span></div><div class="palette-list">';
-    window.STORE_PALETTES.forEach(function (p) {
-      var sw = (p.sw || []).join(", ");
+    window.STORE_PALETTES.forEach(function (p, i) {
+      var chips = (p.sw || []).map(function (c) {
+        return '<i style="background:' + c + '"></i>';
+      }).join("");
+      var no = "Story No.0" + (i + 1);
       html += '<a class="palette-pill" href="products.html?palette=' + esc(p.slug) + '">' +
-        '<span class="palette-sw" style="background:linear-gradient(135deg,' + sw + ')"></span>' +
-        '<span class="palette-txt"><strong>' + esc(p.en) + '</strong><small>' + esc(p.desc) + '</small></span>' +
+        '<span class="palette-chips">' + chips + '</span>' +
+        '<span class="palette-txt"><strong>' + esc(p.en) + '</strong><small>' + esc(no) + '</small></span>' +
         '</a>';
     });
     box.innerHTML = html + '</div>';
