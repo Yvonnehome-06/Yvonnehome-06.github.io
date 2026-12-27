@@ -11,97 +11,33 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Evonne Flora Co. — Lifelike Artificial Flowers for Home &amp; Celebrations</title>
-  <meta name="description" content="Evonne Flora Co. is a two-person floral studio curating lifelike artificial flowers, greenery and finishing accents for your home, celebrations and seasonal styling." />
+  <title>Evonne Flora Co. — Curated Wedding Florals &amp; Colour Collections</title>
+  <meta name="description" content="Evonne Flora Co. is an independent floral studio curating lifelike wedding flowers, greenery and ceremony accents in six considered colour stories." />
   <link rel="canonical" href="https://evonneflora.com/" />
   <link rel="alternate" hreflang="en" href="https://evonneflora.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Evonne Flora Co. — Floral Studio for Weddings, Events &amp; Display" />
-  <meta property="og:description" content="Lifelike artificial flowers and greenery, selected and checked one by one for home, wedding and holiday styling." />
+  <meta property="og:description" content="Lifelike artificial flowers and greenery, selected and checked one by one for weddings, events and seasonal styling." />
   <meta property="og:url" content="https://evonneflora.com/" />
   <meta property="og:image" content="https://evonneflora.com/assets/img/og-brand.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="assets/css/style.css?v=19" />
+  <link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-  <style>
-    /* ===== Ling-style home: trust → colour → look → occasion → collection ===== */
-    .section-intro { margin: 18px 0 30px; max-width: 68ch; font-size: 15.5px; line-height: 1.75; color: var(--c-body); }
-
-    /* Trust strip — D v2：改象牙白底 + 橄榄绿点缀（深色只保留反差带一屏） */
-    .trust-strip { background: var(--c-bg); border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); }
-    .trust-grid { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: clamp(20px, 3vw, 44px); padding-top: clamp(34px, 4vw, 52px); padding-bottom: clamp(34px, 4vw, 52px); }
-    .trust-lead .eyebrow { color: var(--c-accent); margin: 0 0 10px; }
-    .trust-line { margin: 0; font-family: var(--font-serif); font-size: clamp(19px, 2.1vw, 27px); line-height: 1.35; max-width: 20ch; color: var(--c-ink); }
-    .trust-point { border-left: 1px solid var(--c-line); padding-left: 20px; }
-    .trust-ic { display: block; font-size: 20px; color: var(--c-accent); line-height: 1; margin-bottom: 12px; }
-    .trust-point h4 { margin: 0 0 7px; font-family: var(--font-serif); font-size: 16px; font-weight: 600; color: var(--c-ink); }
-    .trust-point p { margin: 0; font-size: 13px; line-height: 1.65; color: var(--c-body); }
-
-    /* Colour stories */
-    .story-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; grid-template-rows: 230px 230px; gap: 16px; }
-    .story-card { position: relative; display: block; overflow: hidden; border-radius: var(--radius); text-decoration: none; background: var(--c-bg-soft); }
-    .story-card.story-tall { grid-column: 1; grid-row: span 2; }
-    .story-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2,.6,.2,1); }
-    .story-card:hover img { transform: scale(1.045); }
-    .story-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,24,20,0) 30%, rgba(24,24,20,.82) 100%); }
-    .story-label { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 18px; color: #fff; }
-    .story-label .eyebrow { color: #D8DEC9; margin: 0 0 6px; }
-    .story-card:not(.story-tall) .story-label h3 { display: none; }
-    .story-label h3 { margin: 0 0 8px; font-family: var(--font-serif); font-size: clamp(18px, 1.7vw, 23px); font-weight: 500; line-height: 1.2; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.4); }
-    .story-tall .story-label h3 { font-size: clamp(22px, 2.2vw, 30px); text-shadow: 0 2px 10px rgba(0,0,0,.5); }
-    .story-tall::after { background: linear-gradient(180deg, rgba(24,24,20,0) 20%, rgba(24,24,20,.88) 100%) !important; }
-    .story-count { display: block; margin-top: 7px; font-size: 12px; letter-spacing: .08em; opacity: .9; }
-    .story-label .eyebrow { display: block; }
-    .story-more { margin: 16px 0 0; font-size: 13px; }
-
-    /* Shop the look */
-    .look-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .look-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: #fff; border: 1px solid var(--c-line); border-radius: var(--radius); overflow: hidden; transition: box-shadow .25s ease, transform .25s ease; }
-    .look-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
-    .look-card figure { margin: 0; overflow: hidden; }
-    .look-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; transition: transform .6s ease; }
-    .look-card:hover img { transform: scale(1.03); }
-    .look-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
-    .look-body .eyebrow { margin: 0 0 9px; }
-    .look-body h3 { margin: 0 0 7px; font-family: var(--font-serif); font-size: 21px; font-weight: 600; }
-    .look-body p { margin: 0 0 18px; font-size: 13.5px; line-height: 1.6; color: var(--c-body); flex: 1; }
-    .look-cta { font-size: 13px; font-weight: 600; color: var(--c-accent); }
-
-    /* By occasion */
-    .occasion-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .occasion-card { position: relative; display: block; overflow: hidden; border-radius: var(--radius); text-decoration: none; min-height: 380px; background: var(--c-ink); }
-    .occasion-card img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; transition: transform .7s cubic-bezier(.2,.6,.2,1); }
-    .occasion-card:hover img { transform: scale(1.045); }
-    .occasion-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,24,20,.12) 18%, rgba(24,24,20,.86) 100%); }
-    .occasion-label { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: 22px; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
-    .occasion-label h3 { margin: 0 0 7px; font-family: var(--font-serif); font-size: clamp(20px, 1.9vw, 25px); font-weight: 600; color: #fff; }
-    .occasion-label p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.5; color: #E7E4DA; }
-    .occasion-label span { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; color: #D8DEC9; }
-
-    @media(max-width: 900px) {
-      .trust-grid { grid-template-columns: repeat(2, 1fr); }
-      .trust-lead { grid-column: 1 / -1; }
-      .story-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; grid-auto-rows: 220px; }
-      .look-grid, .occasion-grid { grid-template-columns: 1fr; }
-      .occasion-card { min-height: 300px; }
-    }
-    @media(max-width: 600px) {
-      .section-head h2 { font-size: 25px; overflow-wrap: break-word; }
-      .trust-point h4 { font-size: 14px; letter-spacing: .02em; }
-      .trust-grid { grid-template-columns: 1fr; gap: 22px; }
-      .trust-point { padding-left: 16px; }
-      .story-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 200px; gap: 10px; }
-      .story-card.story-tall { grid-row: span 2; }
-      .story-label { left: 13px; right: 13px; bottom: 12px; }
-      .story-label h3 { font-size: 15px; }
-      .story-tall .story-label h3 { font-size: 19px; }
-    }
-  </style>
-<script src="assets/js/store-config.js?v=6"></script>
+  <script src="assets/js/store-config.js?v=6"></script>
 </head>
 <body>
+
+  <!-- 1. 顶部信息条（Ling 式 announcement bar，品牌信息非促销） -->
+  <div class="lp-topbar" id="lpTopbar">
+    <div class="lp-topbar-track" id="lpTopbarTrack">
+      <span>Curated Wedding Florals · Colour-Matched Stems</span>
+      <span>Six Considered Colour Stories · One Cohesive Look</span>
+      <span>Carefully Checked · Worldwide Delivery</span>
+    </div>
+  </div>
 
   <header class="site-header">
     <div class="container nav">
@@ -120,179 +56,154 @@
     </div>
   </header>
 
-  <!-- D 版开场：品牌顶栏 + 签名视觉（象牙白底） -->
-  <section class="d-open" id="heroTop">
-    <div class="container d-brandbar">
-      <span class="d-wordmark"><b>Evonne Flora Co.</b><span>Independent Floral Studio</span></span>
-      <span class="d-est">Est. Foshan · Ships Worldwide</span>
-    </div>
-    <div class="d-stage">
-      <div class="d-sig" id="dSig">Evonne Flora</div>
-      <p class="eyebrow d-k d-fade">Wedding Flowers · Curated With Care</p>
-      <h1 class="d-fade">One palette.<br><em>Every moment</em> of your day.</h1>
-      <p class="d-sub d-fade">A two-person floral studio curating hand-checked faux stems in four considered color stories. Our new wedding collection is on the way.</p>
-      <div class="d-stamp d-fade">— Evonne</div>
+  <!-- 2. 大屏海报轮播（Ling 式全宽 Hero Banner，Swiper 11 本地库） -->
+  <section class="poster-hero" aria-label="Featured collections">
+    <div class="swiper poster-swiper" id="posterSwiper">
+      <div class="swiper-wrapper">
+
+        <div class="swiper-slide poster-slide">
+          <div class="poster-img"><img src="assets/img/hero/hero-garden-pastel.jpg" alt="Garden pastel wedding ceremony styled with curated florals" /></div>
+          <div class="poster-shade"></div>
+          <div class="container poster-inner">
+            <div class="poster-copy">
+              <p class="poster-kicker">The 2026 Colour Edit</p>
+              <h2>One palette.<br><em>Every moment</em> of your day.</h2>
+              <p class="poster-desc">Curated wedding florals, colour-checked stem by stem for ceremonies, receptions and editorial styling.</p>
+              <a href="products.html" class="btn btn-primary poster-cta">Explore the Collection <span>→</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide poster-slide">
+          <div class="poster-img"><img src="assets/img/hero/hero-green-aisle.jpg" alt="Ceremony aisle and altar florals in white and garden green" /></div>
+          <div class="poster-shade"></div>
+          <div class="container poster-inner">
+            <div class="poster-copy">
+              <p class="poster-kicker">Ceremony &amp; Aisle</p>
+              <h2>Greenery that<br><em>frames the moment</em></h2>
+              <p class="poster-desc">Aisle markers, arches and ceremony accents in considered white and garden green.</p>
+              <a href="products.html?cat=aisle-florals" class="btn btn-primary poster-cta">Explore Aisle Decor <span>→</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide poster-slide">
+          <div class="poster-img"><img src="assets/img/hero/hero-dusty-rose.jpg" alt="Dusty rose and blush bouquet in soft romantic tones" /></div>
+          <div class="poster-shade"></div>
+          <div class="container poster-inner">
+            <div class="poster-copy">
+              <p class="poster-kicker">Blush &amp; Rose Pink</p>
+              <h2>Soft romance,<br><em>colour-verified</em></h2>
+              <p class="poster-desc">Dusty rose, blush and petal pink stems selected to work beautifully together.</p>
+              <a href="products.html?palette=romantic-pink" class="btn btn-primary poster-cta">Shop Blush &amp; Rose Pink <span>→</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide poster-slide">
+          <div class="poster-img"><img src="assets/img/hero/hero-lily-ivory.jpg" alt="White and ivory floral arrangement with candlelight" /></div>
+          <div class="poster-shade"></div>
+          <div class="container poster-inner">
+            <div class="poster-copy">
+              <p class="poster-kicker">Pure White &amp; Ivory</p>
+              <h2>Quiet,<br><em>luminous whites</em></h2>
+              <p class="poster-desc">Crisp whites, soft ivory and warm cream for timeless bridal styling.</p>
+              <a href="products.html?palette=pure-white" class="btn btn-primary poster-cta">Shop Pure White <span>→</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide poster-slide">
+          <div class="poster-img"><img src="assets/img/hero/hero-ivory-candle.jpg" alt="Dusk blue and ivory styled table centrepiece" /></div>
+          <div class="poster-shade"></div>
+          <div class="container poster-inner">
+            <div class="poster-copy">
+              <p class="poster-kicker">Dusty Blue &amp; Powder Blue</p>
+              <h2>Dusk-toned<br><em>accents</em></h2>
+              <p class="poster-desc">Soft slate and powder blues for modern celebrations and evening receptions.</p>
+              <a href="products.html?palette=elegant-blue" class="btn btn-primary poster-cta">Shop Dusty Blue <span>→</span></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <button class="poster-arrow poster-prev" aria-label="Previous slide">‹</button>
+      <button class="poster-arrow poster-next" aria-label="Next slide">›</button>
+      <div class="poster-pagination"></div>
     </div>
   </section>
 
-  <!-- 2. TRUST STRIP — Ling 式信任条，一句话说清我们凭什么值得询盘 -->
+  <!-- 3. NEW ARRIVALS — Ling 式横滑选品，数据来自后台已发布新品 -->
+  <section class="section" id="newArrivals">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Editor's Picks</p>
+          <h2>New from the studio</h2>
+          <p class="section-intro" style="margin:12px 0 0">A hand-picked selection from our current wedding collection, colour-checked before it leaves the studio.</p>
+        </div>
+        <a class="link-arrow" href="products.html">View all pieces →</a>
+      </div>
+      <div class="swiper picks-swiper" id="picksSwiper" style="margin-top:26px;">
+        <div class="swiper-wrapper" id="picksTrack"></div>
+        <button class="picks-arrow picks-prev" aria-label="Previous">‹</button>
+        <button class="picks-arrow picks-next" aria-label="Next">›</button>
+      </div>
+      <p class="picks-fallback" id="picksFallback" style="display:none">Our new collection is being prepared. Explore the colour stories below in the meantime.</p>
+    </div>
+  </section>
+
+  <!-- 4. COLOR COLLECTIONS — Ling 的核心：按色系选，不按品类选 -->
+  <section class="section section-soft" id="colorCollections">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Color Collections</p>
+          <h2>Start with a colour story</h2>
+          <p class="section-intro" style="margin:12px 0 0">Six considered palettes for bridal parties, ceremony styling and seasonal celebrations. Each one is curated to coordinate across bouquets, corsages and decor.</p>
+        </div>
+        <a class="link-arrow" href="products.html">Browse all colours →</a>
+      </div>
+      <div class="lp-color-grid" id="lpColorGrid"></div>
+    </div>
+  </section>
+
+  <!-- 5. SHOP BY CATEGORY — 竖版品类海报（Ling 式 2:3 比例） -->
+  <section class="section" id="shopByCategory">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Shop by Category</p>
+          <h2>Find your wedding flowers</h2>
+          <p class="section-intro" style="margin:12px 0 0">Six bridal collections — from hand-tied bouquets to aisle decor, coordinated down to the last stem.</p>
+        </div>
+        <a class="link-arrow" href="products.html">See all products →</a>
+      </div>
+      <div class="lp-cat-grid">
+        <a class="lp-cat-card" href="products.html?cat=bridal-bouquets"><img loading="lazy" src="assets/img/onsite/gallery/thumb/case-038.jpg" alt="Bridal Bouquets" /><div class="lp-cat-label"><span class="lp-cat-no">01</span><h3>Bridal Bouquets</h3><p>Hand-tied and cascading bouquets for the ceremony</p></div></a>
+        <a class="lp-cat-card" href="products.html?cat=boutonniere-corsage-sets"><img loading="lazy" src="assets/img/flowers/boutonnieres/thumb/boutonnieres-001-01.jpg" alt="Boutonnieres and Corsages" /><div class="lp-cat-label"><span class="lp-cat-no">02</span><h3>Boutonnieres &amp; Corsages</h3><p>Matching pieces for the couple, parents &amp; wedding party</p></div></a>
+        <a class="lp-cat-card" href="products.html?cat=wedding-floral-sets"><img loading="lazy" src="assets/img/onsite/gallery/thumb/case-003.jpg" alt="Wedding Flower Packages" /><div class="lp-cat-label"><span class="lp-cat-no">03</span><h3>Wedding Flower Packages</h3><p>Coordinated flowers for the ceremony and reception</p></div></a>
+        <a class="lp-cat-card" href="products.html?cat=welcome-sign-florals"><img loading="lazy" src="assets/img/onsite/gallery/thumb/case-009.jpg" alt="Welcome Sign Florals" /><div class="lp-cat-label"><span class="lp-cat-no">04</span><h3>Welcome Sign Florals</h3><p>Garlands and floral accents for welcome signs &amp; entrances</p></div></a>
+        <a class="lp-cat-card" href="products.html?cat=wedding-vase-florals"><img loading="lazy" src="assets/img/onsite/gallery/thumb/case-039.jpg" alt="Vase Arrangements" /><div class="lp-cat-label"><span class="lp-cat-no">05</span><h3>Vase Arrangements</h3><p>Centerpieces and vase flowers for tables &amp; pedestals</p></div></a>
+        <a class="lp-cat-card" href="products.html?cat=aisle-florals"><img loading="lazy" src="assets/img/onsite/gallery/thumb/case-064.jpg" alt="Aisle Decor and Ceremony Flowers" /><div class="lp-cat-label"><span class="lp-cat-no">06</span><h3>Aisle Decor &amp; Ceremony Flowers</h3><p>Aisle markers, pew ends &amp; ceremony accents</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. OUR COMMITMENT — 信任条 -->
   <section class="trust-strip">
     <div class="container trust-grid">
       <div class="trust-lead">
-        <p class="eyebrow">Why shop with us</p>
-        <p class="trust-line">True-to-photo color. Hand-checked stems. Packed to travel safely.</p>
+        <p class="eyebrow">Our Commitment</p>
+        <p class="trust-line">True-to-photo colour. Hand-checked stems. Packed to travel safely.</p>
       </div>
-      <div class="trust-point"><span class="trust-ic">◈</span><h4>True-to-Photo Color</h4><p>What you see online is what arrives at your door.</p></div>
-      <div class="trust-point"><span class="trust-ic">◇</span><h4>Hand-Checked</h4><p>Every stem is inspected before it makes the cut.</p></div>
-      <div class="trust-point"><span class="trust-ic">□</span><h4>Worldwide Shipping</h4><p>Packed to travel safely, from our studio to your door.</p></div>
+      <div class="trust-point"><span class="trust-ic">◈</span><h4>True-to-Photo Colour</h4><p>Every stem is colour-verified against real photography, not a filter.</p></div>
+      <div class="trust-point"><span class="trust-ic">◇</span><h4>Checked One by One</h4><p>We inspect each piece before it makes the cut for the collection.</p></div>
+      <div class="trust-point"><span class="trust-ic">□</span><h4>Worldwide Delivery</h4><p>Packed with care so arrangements arrive ready to style.</p></div>
     </div>
   </section>
 
-  <!-- D 深色反差带：揭幕大图 + 品牌承诺跑马灯（全页唯一深色屏） -->
-  <section class="d-darkband">
-    <div class="container">
-      <div class="d-reveal" id="dReveal">
-        <img src="assets/img/hero/hero-garden-pastel.jpg" alt="A pastel garden ceremony styled by Evonne Flora Co." loading="lazy" />
-        <span class="d-plate"><b>The Garden Pastel Edit</b>From our new lookbook</span>
-      </div>
-    </div>
-    <div class="d-marquee"><div class="track" id="dMarquee">
-      <span>Hand-Checked</span><i>✦</i><span>True-to-Photo Color</span><i>✦</i><span>Safe Worldwide Shipping</span><i>✦</i><span>An Independent Studio</span><i>✦</i>
-    </div></div>
-  </section>
-
-  <!-- 3. COLOUR STORIES — Ling 的核心：按色系选，不按品类选。色点升级为场景大图 -->
-  <section class="section section-soft" data-looks-only>
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">Color Inspiration</p>
-          <h2>Start with a color palette</h2>
-        </div>
-        <a class="link-arrow" href="onsite.html">Browse all looks</a>
-      </div>
-      <p class="section-intro reveal">Every look below is a real installation, grouped by the palette it uses. Open one to see how the colors work together, then save the one that feels like yours.</p>
-      <div class="story-grid reveal">
-        <a class="story-card story-tall" href="look.html?case=3">
-          <img loading="lazy" src="assets/img/onsite/gallery/thumb/case-003.jpg" alt="White and ivory wedding arch" />
-          <div class="story-label"><span class="eyebrow">White &amp; Ivory</span><h3>Quiet, luminous whites</h3><span class="story-count">See the look →</span></div>
-        </a>
-        <a class="story-card" href="look.html?case=61">
-          <img loading="lazy" src="assets/img/onsite/gallery/thumb/case-061.jpg" alt="Green and white outdoor wedding arch" />
-          <div class="story-label"><span class="eyebrow">Green &amp; Foliage</span><h3>Garden-led greenery</h3><span class="story-count">See the look →</span></div>
-        </a>
-        <a class="story-card" href="look.html?case=4">
-          <img loading="lazy" src="assets/img/onsite/gallery/thumb/case-004.jpg" alt="Blush pink floral wall" />
-          <div class="story-label"><span class="eyebrow">Pink &amp; Blush</span><h3>Soft romantic pinks</h3><span class="story-count">See the look →</span></div>
-        </a>
-        <a class="story-card" href="look.html?case=2">
-          <img loading="lazy" src="assets/img/onsite/gallery/thumb/case-002.jpg" alt="Purple and lilac shopfront florals" />
-          <div class="story-label"><span class="eyebrow">Purple &amp; Lavender</span><h3>Lilac and dusk tones</h3><span class="story-count">See the look →</span></div>
-        </a>
-        <a class="story-card" href="look.html?case=35">
-          <img loading="lazy" src="assets/img/onsite/gallery/thumb/case-035.jpg" alt="Golden garden centerpiece in yellow and green" />
-          <div class="story-label"><span class="eyebrow">Yellow &amp; Gold</span><h3>Warm golden accents</h3><span class="story-count">See the look →</span></div>
-        </a>
-      </div>
-      <p class="story-more muted">Also in the gallery: Orange &amp; Autumn, Blue, Black &amp; Noir, Red &amp; Burgundy and Mixed Palette.</p>
-    </div>
-  </section>
-
-  <!-- 4. SHOP THE LOOK — 我们自己的成套承接，对标 Ling's Brides / shop the look -->
-  <section class="section" data-looks-only>
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">Styling ideas</p>
-          <h2>Real scenes, styled to inspire</h2>
-        </div>
-        <a class="link-arrow" href="look.html">All complete looks</a>
-      </div>
-      <p class="section-intro reveal">Explore real installations and see how colour, texture and scale come together — a starting point for your own table, arch or quiet corner.</p>
-      <div class="look-grid reveal">
-        <a class="look-card" href="look.html?case=26">
-          <figure><img loading="lazy" src="assets/img/onsite/gallery/thumb/case-026.jpg" alt="Sunlit garden wedding arch in white and green" /></figure>
-          <div class="look-body"><span class="eyebrow">Wedding · White &amp; Green</span><h3>Sunlit Garden Arch</h3><p>Full arch, altar greenery and seating accents.</p><span class="look-cta">See the look →</span></div>
-        </a>
-        <a class="look-card" href="look.html?case=1">
-          <figure><img loading="lazy" src="assets/img/onsite/gallery/thumb/case-001.jpg" alt="Twin floral columns in white and green" /></figure>
-          <div class="look-body"><span class="eyebrow">Window &amp; display · White &amp; Green</span><h3>Twin Column Display</h3><p>Two columns, greenery, lavender and white blooms.</p><span class="look-cta">See the look →</span></div>
-        </a>
-        <a class="look-card" href="look.html?case=80">
-          <figure><img loading="lazy" src="assets/img/onsite/gallery/thumb/case-080.jpg" alt="Bright yellow window display with florals" /></figure>
-          <div class="look-body"><span class="eyebrow">Window &amp; display · Yellow &amp; Green</span><h3>Golden Window Display</h3><p>Frontage garland, foliage and bright accents.</p><span class="look-cta">See the look →</span></div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- DIY STUDIO — 引流工具入口（STUDIO_LIVE=false 时隐藏） -->
-  <section class="section" data-studio-only style="background:var(--c-bg-deep);color:#fff;">
-    <div class="container">
-      <div class="section-head reveal" style="margin-bottom:8px;">
-        <div>
-          <p class="eyebrow" style="color:#A9B49A;">Arrangement Studio</p>
-          <h2 style="color:#fff;">Try a look before you order</h2>
-        </div>
-        <p class="section-intro reveal" style="color:#D6D2C8;">Drag stems onto a canvas, try a colour palette and see a look come together before you decide. Free to use, no sign-up.</p>
-      </div>
-      <div style="text-align:center;margin-top:24px;">
-        <a href="arrange.html" class="btn btn-primary">Open the Arrangement Studio →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. BY OCCASION — 按用途选，对标 Ling 的 Shop by Categories -->
-  <section class="section section-soft" data-looks-only>
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">By occasion</p>
-          <h2>What are you styling?</h2>
-        </div>
-        <a class="link-arrow" href="onsite.html">Explore the gallery</a>
-      </div>
-      <div class="occasion-grid reveal">
-        <a class="occasion-card" href="look.html?case=68">
-          <img loading="lazy" src="assets/img/onsite/gallery/thumb/case-068.jpg" alt="Outdoor garden wedding aisle in white and green" />
-          <div class="occasion-label"><h3>Weddings &amp; Ceremonies</h3><p>Arches, aisles, centrepieces and bouquets</p><span>See the look →</span></div>
-        </a>
-        <a class="occasion-card" href="look.html?case=6">
-          <img loading="lazy" src="assets/img/onsite/gallery/thumb/case-006.jpg" alt="Full height floral installation at an event" />
-          <div class="occasion-label"><h3>Parties &amp; Celebrations</h3><p>Feature walls, columns and table styling</p><span>See the look →</span></div>
-        </a>
-        <a class="occasion-card" href="look.html?case=13">
-          <img loading="lazy" src="assets/img/onsite/gallery/thumb/case-013.jpg" alt="Pink and lilac floral shop interior" />
-          <div class="occasion-label"><h3>Store &amp; Window Displays</h3><p>Windows, shelves and seasonal vignettes</p><span>See the look →</span></div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. THE COLLECTION — 品类入口，从 4 张精简为 3 张大类 -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">The Collection</p>
-          <h2>Find your wedding flowers</h2>
-        </div>
-        <a class="link-arrow" href="products.html">See all products</a>
-      </div>
-      <p class="section-intro reveal">Six bridal collections — from hand-tied bouquets to aisle decor. Our new line is coming soon.</p>
-      <div class="cat-grid cat-grid-six">
-        <a class="cat cat-block" href="products.html?cat=bridal-bouquets"><img src="assets/img/onsite/gallery/thumb/case-038.jpg" alt="Bridal Bouquets" loading="lazy" /><div class="cat-label"><h3>Bridal Bouquets</h3><span>Hand-tied and cascading bouquets for the ceremony</span></div></a>
-        <a class="cat cat-block" href="products.html?cat=boutonniere-corsage-sets"><img src="assets/img/flowers/boutonnieres/thumb/boutonnieres-001-01.jpg" alt="Boutonnieres and Corsages" loading="lazy" /><div class="cat-label"><h3>Boutonnieres &amp; Corsages</h3><span>Matching pieces for the couple, parents &amp; wedding party</span></div></a>
-        <a class="cat cat-block" href="products.html?cat=wedding-floral-sets"><img src="assets/img/onsite/gallery/thumb/case-003.jpg" alt="Wedding Flower Packages" loading="lazy" /><div class="cat-label"><h3>Wedding Flower Packages</h3><span>Coordinated flowers for the ceremony and reception</span></div></a>
-        <a class="cat cat-block" href="products.html?cat=welcome-sign-florals"><img src="assets/img/onsite/gallery/thumb/case-009.jpg" alt="Welcome Sign Florals" loading="lazy" /><div class="cat-label"><h3>Welcome Sign Florals</h3><span>Garlands and floral accents for welcome signs &amp; entrances</span></div></a>
-        <a class="cat cat-block" href="products.html?cat=wedding-vase-florals"><img src="assets/img/onsite/gallery/thumb/case-039.jpg" alt="Vase Arrangements" loading="lazy" /><div class="cat-label"><h3>Vase Arrangements</h3><span>Centerpieces and vase flowers for tables &amp; pedestals</span></div></a>
-        <a class="cat cat-block" href="products.html?cat=aisle-florals"><img src="assets/img/onsite/gallery/thumb/case-064.jpg" alt="Aisle Decor and Ceremony Flowers" loading="lazy" /><div class="cat-label"><h3>Aisle Decor &amp; Ceremony Flowers</h3><span>Aisle markers, pew ends &amp; ceremony accents</span></div></a>
-        </div>
-      <div class="palette-strip" id="paletteStrip"></div>
-    </div>
-  </section>
-
-  <!-- D 收尾宣言 -->
+  <!-- 7. 收尾宣言 -->
   <section class="d-finale">
     <div class="container">
       <p class="big d-fade">Flowers that feel like <em>they were always yours.</em></p>
@@ -310,7 +221,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/logo-evonne-light.png" alt="Evonne Flora Co."></a>
-          <p style="margin-top:14px;max-width:34ch;">Lifelike artificial flowers and greenery for home, celebrations and seasonal styling — selected and shipped worldwide.</p>
+          <p style="margin-top:14px;max-width:34ch;">Lifelike artificial flowers and greenery for weddings, events and seasonal styling — selected and shipped worldwide.</p>
         </div>
         <div>
           <h4>Explore</h4>
@@ -331,59 +242,18 @@
   </footer>
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"Evonne Flora Co.","url":"https://evonneflora.com/","logo":"https://evonneflora.com/assets/img/logo-evonne.png","description":"Two-person studio curating lifelike artificial flowers and greenery for home, wedding and seasonal styling. Every piece colour verified and checked before it ships.","email":"Yvonnehome2026@outlook.com","areaServed":["EU","US","United Kingdom","Middle East","Worldwide"],"address":{"@type":"PostalAddress","addressCountry":"CN"},"sameAs":["https://www.facebook.com/profile.php?id=61593851491179","https://www.instagram.com/yvon.ne6537/","https://www.tiktok.com/@yvonnebobi","https://www.youtube.com/@Yvonne-bobi"]}
+  {"@context":"https://schema.org","@type":"Organization","name":"Evonne Flora Co.","url":"https://evonneflora.com/","logo":"https://evonneflora.com/assets/img/logo-evonne.png","description":"Independent floral studio curating lifelike artificial flowers and greenery for weddings, events and seasonal styling. Every piece colour verified and checked before it ships.","email":"Yvonnehome2026@outlook.com","areaServed":["EU","US","United Kingdom","Middle East","Worldwide"],"address":{"@type":"PostalAddress","addressCountry":"CN"},"sameAs":["https://www.facebook.com/profile.php?id=61593851491179","https://www.instagram.com/yvon.ne6537/","https://www.tiktok.com/@yvonnebobi","https://www.youtube.com/@Yvonne-bobi"]}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebSite","name":"Evonne Flora Co. — Floral Studio for Weddings & Events","url":"https://evonneflora.com/"}
   </script>
   <script src="assets/js/main.js?v=11"></script>
   <script src="assets/js/site-tools.js?v=7"></script>
+  <script src="assets/js/admin-data.js?v=29"></script>
+  <script src="assets/vendor/swiper-bundle.min.js"></script>
   <script src="assets/vendor/gsap.min.js"></script>
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="assets/vendor/lenis.min.js"></script>
-  <script>
-  /* D 版动效（GSAP 官方方案 + Lenis 平滑滚动，均为本地 vendor 文件）
-     签名从雾到清 → 逐块上浮 → 揭幕大图遮罩 → 跑马灯横移 */
-  (function () {
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !window.gsap) return;
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    /* Lenis 平滑滚动 + ScrollTrigger 同步（GSAP 官方推荐接线） */
-    var lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.9 });
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-    gsap.ticker.lagSmoothing(0);
-
-    /* 签名：从雾到清（开场第一眼） */
-    gsap.to("#dSig", { opacity: 1, filter: "blur(0px)", duration: 1.6, ease: "power2.out", delay: 0.2 });
-
-    /* 开场与收尾逐块上浮 */
-    document.querySelectorAll(".d-fade").forEach(function (el) {
-      gsap.to(el, {
-        opacity: 1, y: 0, duration: 1.05, ease: "power3.out",
-        scrollTrigger: { trigger: el, start: "top 92%" }
-      });
-    });
-
-    /* 深色带：大图从遮罩里缓缓揭出 + 微缩放 */
-    gsap.fromTo("#dReveal img", { clipPath: "inset(46% 0 46% 0)" }, {
-      clipPath: "inset(0% 0 0% 0)", ease: "none",
-      scrollTrigger: { trigger: "#dReveal", start: "top 88%", end: "top 30%", scrub: 1 }
-    });
-    gsap.to("#dReveal img", {
-      scale: 1.02, ease: "none",
-      scrollTrigger: { trigger: "#dReveal", start: "top 88%", end: "bottom top", scrub: 1 }
-    });
-
-    /* 品牌承诺跑马灯：无缝横移 */
-    var track = document.getElementById("dMarquee");
-    if (track) {
-      track.innerHTML += track.innerHTML;
-      gsap.to(track, { xPercent: -50, ease: "none", duration: 26, repeat: -1 });
-    }
-  })();
-  </script>
+  <script src="assets/js/home-slider.js"></script>
 </body>
 </html>
