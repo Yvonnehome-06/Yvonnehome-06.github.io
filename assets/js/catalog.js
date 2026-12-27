@@ -10,6 +10,9 @@
   var STORE_CATS = window.STORE_CATS || [];
   var PALETTES = window.STORE_PALETTES || [];
   var CATS = STORE_CATS.length ? STORE_CATS : (AC ? AC.cats : (window.PRODUCT_CATS || []).concat(window.ACCESSORY_CATS || []));
+  /* 2026-12-27 逐步上架：只显示后台录入了色系（palette）的新货盘商品；
+     旧 B2B 货盘（无 palette 字段）继续隐藏。一条新品都没发布时，下方走空态预告。 */
+  DATA = DATA.filter(function (x) { return !!x.palette; });
   var PAGE = 60, shown = PAGE;
   var GROUP_CATS = {
     flora: ["roses","hydrangeas","peonies","lilies","orchids","chrysanthemums","babys-breath","others","greenery","garlands","boutonnieres","bouquets"],
@@ -64,8 +67,9 @@
   var elNoResult = document.getElementById("noResult");
   if (!elCatalog) return;
 
-  /* 商品全下架期（wave 2026-12-23）：只显示上新预告，不渲染任何 SKU */
-  if (window.CATALOG_LIVE === false) {
+  /* 空态：全下架期（CATALOG_LIVE=false）或新货盘还没有发布任何商品时，
+     只显示上新预告，不渲染任何 SKU */
+  if (window.CATALOG_LIVE === false || !DATA.length) {
     [".catalog-toolbar", "#catChips", "#colorDots", "#loadMore", "#noResult",
      ".dept-intro", ".onsite-banner", ".catalog-cta"].forEach(function (sel) {
       var n = document.querySelector(sel);
@@ -97,7 +101,7 @@
     var extra = [item.size, item.heads, item.material].filter(Boolean).join(" · ");
     var pal = paletteInfo(item._palette);
     var price = priceText(item.price);
-    var meta = [item.paletteCn || (pal ? pal.en : ""), item.catCn].filter(Boolean).join(" · ");
+    var meta = [item.paletteEn || (pal ? pal.en : ""), item.catEn].filter(Boolean).join(" · ");
     return '' +
       '<div class="prod" data-card="' + i + '" data-pid="' + esc(item.id || "") + '">' +
         '<div class="thumb">' +
@@ -285,7 +289,7 @@
     lbIndex = i; shotIndex = 0; currentItem = filtered[i];
     lbTitle.textContent = currentItem.name;
     var pal = paletteInfo(currentItem._palette);
-    var bits = [currentItem.catCn, (pal ? pal.en : ""), currentItem.size,
+    var bits = [currentItem.catEn, (pal ? pal.en : ""), currentItem.size,
       (currentItem.count || 1) + " option" + (currentItem.count === 1 ? "" : "s")].filter(Boolean);
     lbDesc.textContent = bits.join(" · ");
     if (currentItem.desc) lbDesc.textContent += " — " + currentItem.desc;
@@ -301,7 +305,7 @@
       html += '<button type="button" class="lb-mini" data-v="' + vi + '">' +
         '<img src="' + esc(v.thumb || v.file) + '" alt="' + esc(v.name) + '" />' +
         '<span class="lb-mini-txt"><strong>' + esc(v.color ? (v.name.replace(/\s*-\s*[^-]+$/, "")) + " · " + v.color : v.name) + '</strong>' +
-        '<small>' + esc(v.cn || v.sku || "") + '</small></span></button>';
+        '<small>' + esc(v.sku || "") + '</small></span></button>';
     });
     html += '</div>';
     lbProducts.innerHTML = html;

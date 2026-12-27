@@ -1,8 +1,11 @@
 /* Evonne Flora Co. — 全站商品上架开关
-   2026-12-23 波比拍板：重编货盘期间，所有商品先下架，全站口径改为 C 端零售。
-   上架时只需把 CATALOG_LIVE 改为 true 并发布，全站商品一次性恢复显示。
-   后台商品库 site-admin/data/products.json 不在本开关影响范围内，可正常编辑。 */
-window.CATALOG_LIVE = false;
+   2026-12-27 波比拍板：改为「新货盘逐步上架」模式——
+   · CATALOG_LIVE=true：商品区恢复渲染；
+   · 实际展示内容由 catalog.js 过滤：只上架后台录入了色系（palette）的新货盘商品，
+     旧 B2B 货盘（无 palette 字段）继续隐藏；
+   · 波比在后台「新增商品 → 发布到网站」后，新品即时出现在前台，无需再改本文件；
+   · 一条新品都还没发布时，商品区仍显示 Coming Soon 预告。 */
+window.CATALOG_LIVE = true;
 
 /* 2026-12-26 波比拍板：所有旧实景案例（Look Gallery / Look 详情页 / 首页案例板块 / 全站案例入口）一并下架。
    与 CATALOG_LIVE 对称，恢复时把 LOOKS_LIVE 改为 true 并发布，全站案例一次性恢复显示。 */
@@ -111,10 +114,15 @@ window.storeClosedHTML = function (prefix) {
   else render();
 })();
 
-/* 静态商品卡与款式数的下架处理（不删除原 HTML，改 CATALOG_LIVE=true 即恢复） */
+/* 旧 B2B 静态商品卡永久下架（2026-12-27 起与开关无关）：
+   旧货盘已整体退役，静态分类卡/旧商品卡不再显示；DIY 页的 palette-tip 是工具提示，不在范围。 */
 window.addEventListener("DOMContentLoaded", function () {
-  if (window.CATALOG_LIVE !== false) return;
-  document.querySelectorAll("[data-closed-hide], .season-badge, .decor-teasers").forEach(function (n) {
+  var page = (window.location.pathname || "").split("/").pop().toLowerCase();
+  document.querySelectorAll(".season-badge, .decor-teasers").forEach(function (n) {
+    n.style.display = "none";
+  });
+  if (page === "arrange.html") return;
+  document.querySelectorAll("[data-closed-hide]").forEach(function (n) {
     n.style.display = "none";
   });
   var pc = document.querySelector(".pc-grid");
