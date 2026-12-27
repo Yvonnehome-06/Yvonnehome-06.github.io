@@ -627,8 +627,9 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
 
 /* --- 6-category bridal grid (2026-12-26) --- */
 .cat-grid-six { grid-template-columns: repeat(3, 1fr); }
+.cat-grid-two { grid-template-columns: repeat(2, 1fr); max-width: 760px; }
 @media (max-width: 980px) { .cat-grid-six { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 640px) { .cat-grid-six { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .cat-grid-six, .cat-grid-two { grid-template-columns: 1fr; } }
 
 /* --- Colour stories / 4 palettes (2026-12-26) --- */
 .palette-strip { margin-top:26px; padding:24px 26px; border:1px solid var(--c-line); border-radius:var(--radius); background:var(--c-bg-soft); }
@@ -790,8 +791,8 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
 .lp-color-label span { font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#A9B49A; }
 
 /* Shop by Category 竖版海报 */
-.lp-cat-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
-.lp-cat-card { position:relative; display:block; aspect-ratio:2/3; overflow:hidden; border-radius:var(--radius); text-decoration:none; background:var(--c-ink); }
+.lp-cat-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:18px; }
+.lp-cat-card { position:relative; display:block; aspect-ratio:4/5; overflow:hidden; border-radius:var(--radius); text-decoration:none; background:var(--c-ink); }
 .lp-cat-card img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .7s cubic-bezier(.2,.6,.2,1); }
 .lp-cat-card:hover img { transform:scale(1.045); }
 .lp-cat-card::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(24,22,18,.05) 32%, rgba(24,22,18,.86) 100%); }

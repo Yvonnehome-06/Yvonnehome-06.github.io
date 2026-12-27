@@ -24,22 +24,22 @@ window.STUDIO_LIVE = false;
 window.STORE_CATS = [
   { "slug": "bridal-bouquets", "en": "Bridal Bouquets", "cn": "新娘手捧花",
     "desc": "Hand-tied and cascading bouquets for the ceremony",
-    "img": "assets/img/onsite/gallery/thumb/case-038.jpg" },
+    "img": "assets/img/admin/20261227-152928-5ws110.jpg" },
   { "slug": "boutonniere-corsage-sets", "en": "Boutonnieres & Corsages", "cn": "胸花腕花套装",
     "desc": "Matching pieces for the couple, parents & wedding party",
-    "img": "assets/img/flowers/boutonnieres/thumb/boutonnieres-001-01.jpg" },
+    "img": "assets/img/admin/20261227-160350-7a5c40.jpg" },
   { "slug": "wedding-floral-sets", "en": "Wedding Flower Packages", "cn": "婚礼花艺套装",
     "desc": "Coordinated flowers for the ceremony and reception",
-    "img": "assets/img/onsite/gallery/thumb/case-003.jpg" },
+    "img": "assets/img/admin/20261227-164651-2ef6hu.jpg" },
   { "slug": "welcome-sign-florals", "en": "Welcome Sign Florals", "cn": "婚礼迎宾牌花艺套装",
     "desc": "Garlands and floral accents for welcome signs & entrances",
-    "img": "assets/img/onsite/gallery/thumb/case-009.jpg" },
+    "img": "assets/img/admin/20261227-165051-ceyv8a.jpg" },
   { "slug": "wedding-vase-florals", "en": "Vase Arrangements", "cn": "婚礼瓶花",
     "desc": "Centerpieces and vase flowers for tables & pedestals",
-    "img": "assets/img/onsite/gallery/thumb/case-039.jpg" },
+    "img": "assets/img/admin/20261227-160239-hlle3w.jpg" },
   { "slug": "aisle-florals", "en": "Aisle Decor & Ceremony Flowers", "cn": "婚礼路引花艺",
     "desc": "Aisle markers, pew ends & ceremony accents",
-    "img": "assets/img/onsite/gallery/thumb/case-064.jpg" }
+    "img": "assets/img/admin/20261227-153314-vv0b4m.jpg" }
 ];
 
 /* 新货盘色系（2026-12-26 波比初定 4 色系，2026-12-27 增补纯白、优雅蓝至 6 个）
