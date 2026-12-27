@@ -42,7 +42,7 @@ window.STORE_CATS = [
     "img": "assets/img/onsite/gallery/thumb/case-064.jpg" }
 ];
 
-/* 新货盘色系（2026-12-26 波比初定 4 色系）
+/* 新货盘色系（2026-12-26 波比初定 4 色系，2026-12-27 增补纯白色系至 5 个）
    英文名按欧美婚礼色卡常用叫法，不用中文直译；后台 palette 字段填对应 slug。 */
 window.STORE_PALETTES = [
   { "slug": "romantic-pink", "cn": "浪漫粉色", "en": "Blush & Rose Pink",
@@ -52,7 +52,9 @@ window.STORE_PALETTES = [
   { "slug": "passionate-red", "cn": "热情红色", "en": "Classic Red & Burgundy",
     "desc": "True red, deep crimson and wine burgundy", "sw": ["#A62C2C", "#C64040", "#7E1F24"] },
   { "slug": "lavender-purple", "cn": "薰衣草紫色", "en": "Lavender & Lilac",
-    "desc": "Soft lilac, dusty mauve and muted violet", "sw": ["#8E7BA6", "#B29BC4", "#6E5D8A"] }
+    "desc": "Soft lilac, dusty mauve and muted violet", "sw": ["#8E7BA6", "#B29BC4", "#6E5D8A"] },
+  { "slug": "pure-white", "cn": "纯白色", "en": "Pure White & Ivory",
+    "desc": "Crisp white, soft ivory and warm cream", "sw": ["#FFFFFF", "#F5EFE3", "#E3D9C6"] }
 ];
 
 /* 参数页 noindex（GSC 2026-12-23 诊断：products.html?q= 参数页占收录名额）
@@ -97,7 +99,7 @@ window.storeClosedHTML = function (prefix) {
     var box = document.getElementById("paletteStrip");
     if (!box || !window.STORE_PALETTES) return;
     var html = '<div class="palette-strip-head"><p class="eyebrow">Color Stories</p>' +
-      '<span>Four bridal palettes to set the mood for your day</span></div><div class="palette-list">';
+      '<span>Bridal palettes to set the mood for your day</span></div><div class="palette-list">';
     window.STORE_PALETTES.forEach(function (p, i) {
       var chips = (p.sw || []).map(function (c) {
         return '<i style="background:' + c + '"></i>';

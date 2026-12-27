@@ -40,7 +40,7 @@ var COLOUR_FAMILIES = [
 var MEGA_MENU = [
   { nav: "Color Stories", swatches: true,
     href: "products.html",
-    promo: { img: "assets/img/onsite/gallery/thumb/case-038.jpg", kicker: "Shop the palettes", title: "Four bridal palettes", href: "products.html" } },
+    promo: { img: "assets/img/onsite/gallery/thumb/case-038.jpg", kicker: "Shop the palettes", title: "Bridal palettes", href: "products.html" } },
   { nav: "Collections", cols: [
       { h: "Bridal Florals", links: [
           ["Bridal Bouquets", "products.html?cat=bridal-bouquets"],
