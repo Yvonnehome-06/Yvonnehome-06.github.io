@@ -77,7 +77,7 @@
       var pal = palMap[s.slug] || {};
       var a = s.pair.a, b = s.pair.b;
       var sw = s.swatches.map(function (c) { return '<i style="background:' + esc(c) + '"></i>'; }).join("");
-      /* 手捧花为主图（放大），胸花腕花为辅图（缩小）；两张均完整呈现不裁切 */
+      /* 手捧花在左、胸花腕花在右，两张等宽并排且完整不裁切 */
       var isCorsage = function (p) { return /Corsage|Boutonniere/i.test(p.name || ""); };
       var two = [a, b].sort(function (x, y) {
         return Number(isCorsage(x)) - Number(isCorsage(y));
@@ -90,8 +90,8 @@
           '<a class="lp-set-btn" href="products.html?palette=' + encodeURIComponent(s.slug) + '">Explore the Palette <span>→</span></a>' +
         '</div>' +
         '<div class="lp-set-photos">' +
-          two.map(function (p, idx) {
-            return '<a class="' + (idx === 0 ? "lp-set-main" : "lp-set-side") + '" href="products.html?q=' + encodeURIComponent(p.name || "") + '" title="' + esc(p.name || "") + '">' +
+          two.map(function (p) {
+            return '<a href="products.html?q=' + encodeURIComponent(p.name || "") + '" title="' + esc(p.name || "") + '">' +
               '<img loading="lazy" src="' + esc(p.thumb) + '" alt="' + esc(p.name || "") + '" /></a>';
           }).join("") +
         '</div>' +
