@@ -720,41 +720,41 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
    Ling 结构大屏海报版首页（2026-12-27 波比拍板）
    结构：顶部信息条 → 大屏海报轮播 → 新品横滑 → 色系大图
         → 品类竖版海报 → 品牌承诺 → 收尾宣言
-   色系仍为象牙白 + 橄榄绿 + 暖棕，海报左侧浅色渐变承接文字
+   配色严格沿用品牌色：象牙白 #F7F4EE / 墨黑 #22201C / 橄榄绿 #6B7A5E / 深色区 #2A2C25
    ============================================================ */
 
 /* 顶部信息条（Ling 式 announcement bar） */
-.lp-topbar { height:32px; background:#A68A6D; color:#F7F4EE; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.lp-topbar { height:32px; background:var(--c-accent); color:#F7F4EE; display:flex; align-items:center; justify-content:center; overflow:hidden; }
 .lp-topbar-track { display:flex; align-items:center; justify-content:center; gap:60px; white-space:nowrap; font-size:11px; letter-spacing:.16em; text-transform:uppercase; }
 .lp-topbar-track span { display:none; opacity:0; transition:opacity .6s ease; }
 .lp-topbar-track span.on { display:inline; opacity:1; }
 
 /* 大屏海报轮播（2026-12-27 换用新货盘棚拍实物：左象牙白文字 + 右侧实物特写） */
-.poster-hero { background:#F2ECE1; }
+.poster-hero { background:var(--c-bg); }
 .poster-swiper { width:100%; height:clamp(520px, 46vw, 780px); position:relative; }
-.poster-slide { position:relative; overflow:hidden; background:#F2ECE1; }
+.poster-slide { position:relative; overflow:hidden; background:var(--c-bg); }
 .poster-img { position:absolute; inset:0 0 0 44%; }
 .poster-img img { width:100%; height:100%; object-fit:cover; object-position:center; display:block; }
 .poster-shade { position:absolute; inset:0; z-index:1; pointer-events:none;
-  background:linear-gradient(90deg, #F2ECE1 0%, #F2ECE1 37%, rgba(242,236,225,.94) 45%, rgba(242,236,225,.48) 55%, rgba(242,236,225,0) 66%); }
+  background:linear-gradient(90deg, #F7F4EE 0%, #F7F4EE 37%, rgba(247,244,238,.94) 45%, rgba(247,244,238,.48) 55%, rgba(247,244,238,0) 66%); }
 .poster-inner { height:100%; display:flex; align-items:center; position:relative; z-index:2; }
 .poster-copy { max-width:540px; }
 .poster-kicker { font-size:11px; font-weight:600; letter-spacing:.28em; text-transform:uppercase; color:var(--c-accent); margin:0 0 18px; }
-.poster-copy h2 { font-family:var(--font-serif); font-weight:600; font-size:clamp(34px, 3.8vw, 56px); line-height:1.14; color:#6B5640; margin:0 0 18px; letter-spacing:-.01em; }
-.poster-copy h2 em { font-family:var(--font-script); font-size:1.08em; font-weight:400; color:#8A6E52; line-height:.95; letter-spacing:0; }
+.poster-copy h2 { font-family:var(--font-serif); font-weight:600; font-size:clamp(34px, 3.8vw, 56px); line-height:1.14; color:var(--c-ink); margin:0 0 18px; letter-spacing:-.01em; }
+.poster-copy h2 em { font-family:var(--font-script); font-size:1.08em; font-weight:400; color:var(--c-accent); line-height:.95; letter-spacing:0; }
 .poster-desc { font-size:14.5px; line-height:1.78; color:var(--c-body); max-width:42ch; margin:0 0 28px; }
-.poster-cta { background:#8A6E52; color:#fff; letter-spacing:.06em; }
-.poster-cta:hover { background:#6B5640; color:#fff; }
+.poster-cta { background:var(--c-accent); color:#fff; letter-spacing:.06em; }
+.poster-cta:hover { background:var(--c-accent-dark); color:#fff; }
 .poster-cta span { margin-left:8px; }
 .poster-arrow { position:absolute; top:50%; transform:translateY(-50%); z-index:6; width:42px; height:42px; border-radius:50%;
-  border:1px solid rgba(34,32,28,.14); background:rgba(247,244,238,.86); color:#6B5640; font-size:26px; line-height:1;
+  border:1px solid rgba(34,32,28,.14); background:rgba(247,244,238,.86); color:var(--c-ink); font-size:26px; line-height:1;
   cursor:pointer; display:grid; place-items:center; transition:background .2s ease, transform .2s ease; }
 .poster-arrow:hover { background:#fff; transform:translateY(-50%) scale(1.06); }
 .poster-prev { left:16px; }
 .poster-next { right:16px; }
 .poster-pagination { position:absolute; bottom:22px; left:0; right:0; z-index:6; width:100% !important; transform:none !important; display:flex; gap:8px; align-items:center; justify-content:center; }
 .poster-pagination .swiper-pagination-bullet { width:22px; height:2px; border-radius:0; background:rgba(34,32,28,.28); opacity:1; margin:0 !important; transition:width .3s ease, background .3s ease; }
-.poster-pagination .swiper-pagination-bullet-active { width:38px; background:#8A6E52; }
+.poster-pagination .swiper-pagination-bullet-active { width:38px; background:var(--c-accent); }
 
 /* Editor's Picks 横滑 */
 .picks-swiper { position:relative; padding-bottom:44px; }
@@ -786,8 +786,8 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
 .lp-color-label .lp-color-sw { display:flex; gap:5px; margin-bottom:10px; }
 .lp-color-label .lp-color-sw i { width:14px; height:14px; border-radius:50%; border:1px solid rgba(255,255,255,.6); display:block; }
 .lp-color-label h3 { margin:0 0 5px; font-family:var(--font-serif); font-size:clamp(19px, 1.7vw, 24px); font-weight:600; color:#fff; }
-.lp-color-label p { margin:0 0 10px; font-size:12.5px; color:#E7E4DA; line-height:1.5; }
-.lp-color-label span { font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#D8DEC9; }
+.lp-color-label p { margin:0 0 10px; font-size:12.5px; color:#EFEDE3; line-height:1.5; }
+.lp-color-label span { font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#A9B49A; }
 
 /* Shop by Category 竖版海报 */
 .lp-cat-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
@@ -796,15 +796,15 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
 .lp-cat-card:hover img { transform:scale(1.045); }
 .lp-cat-card::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(24,22,18,.05) 32%, rgba(24,22,18,.86) 100%); }
 .lp-cat-label { position:absolute; z-index:1; left:22px; right:22px; bottom:22px; color:#fff; }
-.lp-cat-no { font-size:10.5px; letter-spacing:.24em; color:#D8DEC9; display:block; margin-bottom:8px; }
+.lp-cat-no { font-size:10.5px; letter-spacing:.24em; color:#A9B49A; display:block; margin-bottom:8px; }
 .lp-cat-label h3 { margin:0 0 7px; font-family:var(--font-serif); font-size:clamp(20px, 1.8vw, 25px); font-weight:600; color:#fff; line-height:1.2; }
-.lp-cat-label p { margin:0; font-size:12.5px; line-height:1.55; color:#E7E4DA; }
+.lp-cat-label p { margin:0; font-size:12.5px; line-height:1.55; color:#EFEDE3; }
 
 @media (max-width: 980px) {
   .poster-swiper { height:clamp(480px, 68vw, 640px); }
   .poster-copy { max-width:76%; }
   .poster-img { inset:0 0 0 30%; }
-  .poster-shade { background:linear-gradient(90deg, #F2ECE1 0%, #F2ECE1 26%, rgba(242,236,225,.90) 40%, rgba(242,236,225,.35) 62%, rgba(242,236,225,0) 80%); }
+  .poster-shade { background:linear-gradient(90deg, #F7F4EE 0%, #F7F4EE 26%, rgba(247,244,238,.90) 40%, rgba(247,244,238,.35) 62%, rgba(247,244,238,0) 80%); }
   .lp-color-grid, .lp-cat-grid { grid-template-columns:repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
@@ -815,7 +815,7 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
   .poster-copy { max-width:100%; }
   .poster-copy h2 { font-size:34px; }
   .poster-desc { font-size:13.5px; margin-bottom:20px; }
-  .poster-shade { background:linear-gradient(180deg, rgba(242,236,225,.08) 0%, rgba(242,236,225,.82) 46%, rgba(242,236,225,.97) 100%); }
+  .poster-shade { background:linear-gradient(180deg, rgba(247,244,238,.08) 0%, rgba(247,244,238,.82) 46%, rgba(247,244,238,.97) 100%); }
   .poster-arrow { width:34px; height:34px; font-size:22px; top:auto; bottom:20px; transform:none; }
   .poster-prev { left:16px; } .poster-next { right:16px; }
   .picks-prev { left:-4px; } .picks-next { right:-4px; }
