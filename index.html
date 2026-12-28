@@ -23,6 +23,14 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css" />
   <link rel="stylesheet" href="assets/css/style.css?v=29" />
+  <style>
+    /* 导航联动核心样式内联（2026-12-28）：防止浏览器缓存旧 CSS 导致顶条/导航不随海报变色 */
+    .lp-topbar { background: var(--nav-bg, var(--c-accent)); color: var(--c-accent); transition: background .6s ease; }
+    .site-header { background: var(--nav-bg, rgba(247,244,238,.94)); }
+    body.scrolled-past-hero .lp-topbar,
+    body.scrolled-past-hero .site-header { background: var(--c-bg); }
+    .poster-shade { background: linear-gradient(90deg, var(--nav-bg, #F7F4EE) 0%, var(--nav-bg, #F7F4EE) 37%, rgba(var(--nav-rgb, 247,244,238),.94) 45%, rgba(var(--nav-rgb, 247,244,238),.48) 55%, rgba(var(--nav-rgb, 247,244,238),0) 66%); }
+  </style>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
