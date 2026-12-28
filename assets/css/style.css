@@ -873,10 +873,10 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
 .lp-set-photos a { display:flex; align-items:center; justify-content:center; overflow:hidden; background:var(--c-bg); }
 .lp-set-photos img { width:100%; height:100%; object-fit:contain; display:block; padding:6px; transition:opacity .3s ease; }
 .lp-set-photos a:hover img { opacity:.9; }
-/* Ling 式整幅场景图：铺满右栏、无留白无羽化，花束与餐具全部在安全区内 */
+/* Ling 式整幅场景图：完整呈现裁切后的桌面构图，不裁两侧餐具与花束 */
 .lp-set-photos.is-hero { grid-template-columns:1fr; gap:0; background:var(--c-bg); }
 .lp-set-photos.is-hero a.lp-set-hero { display:block; width:100%; height:100%; }
-.lp-set-photos.is-hero img { width:100%; height:100%; object-fit:cover; object-position:center; padding:0; }
+.lp-set-photos.is-hero img { width:100%; height:100%; object-fit:contain; object-position:center; padding:0; }
 .sets-swiper { position:relative; }
 .sets-controls { position:absolute; left:clamp(32px,4vw,58px); bottom:clamp(24px,3.5vh,42px); z-index:3;
   display:flex; align-items:center; justify-content:flex-start; gap:16px; margin:0; }
@@ -920,7 +920,7 @@ html { scroll-padding-top: 88px; }
 #coordinatedSets > .container { max-width:none; margin:0; padding:0; }
 #coordinatedSets .sets-swiper { width: 100%; }
 #coordinatedSets .lp-set {
-  height: min(calc(100vh - 220px), 580px);
+  height: min(calc(100vh - 300px), 480px);
   min-height: 260px;
 }
 #coordinatedSets .lp-set-info { padding-left:clamp(32px, 11.8vw, 170px); padding-bottom: clamp(80px, 10vh, 108px); }
