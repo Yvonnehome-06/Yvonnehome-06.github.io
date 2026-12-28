@@ -847,7 +847,7 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
    套装来自后台 related 双向关联；版式参考图2：左配色区 + 右双图
    ============================================================ */
 .lp-set { display:grid; grid-template-columns:42% 58%; min-height:440px;
-  background:var(--c-bg); border:1px solid var(--c-line); border-radius:var(--radius); overflow:hidden; }
+  background:var(--c-bg); overflow:hidden; }
 .lp-set-info { padding:clamp(32px,4vw,58px); display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
 .lp-set-tag { font-size:10px; font-weight:600; letter-spacing:.22em; text-transform:uppercase;
   color:var(--c-accent); background:var(--c-accent-soft); border:1px solid var(--c-line); padding:6px 12px; border-radius:4px; }
@@ -863,7 +863,13 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
 .lp-set-photos a { display:flex; align-items:center; justify-content:center; overflow:hidden; background:var(--c-bg); }
 .lp-set-photos img { width:100%; height:100%; object-fit:contain; display:block; padding:6px; transition:opacity .3s ease; }
 .lp-set-photos a:hover img { opacity:.9; }
-.sets-controls { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:24px; }
+/* Ling 式整幅场景图：铺满右栏、无留白无羽化，花束与餐具全部在安全区内 */
+.lp-set-photos.is-hero { grid-template-columns:1fr; gap:0; background:var(--c-bg); }
+.lp-set-photos.is-hero a.lp-set-hero { display:block; width:100%; height:100%; }
+.lp-set-photos.is-hero img { width:100%; height:100%; object-fit:cover; object-position:center; padding:0; }
+.sets-swiper { position:relative; }
+.sets-controls { position:absolute; left:clamp(32px,4vw,58px); bottom:clamp(24px,3.5vh,42px); z-index:3;
+  display:flex; align-items:center; justify-content:flex-start; gap:16px; margin:0; }
 .sets-arrow { width:38px; height:38px; border-radius:50%; border:1px solid var(--c-line); background:var(--c-bg);
   color:var(--c-ink); font-size:22px; line-height:1; cursor:pointer; display:grid; place-items:center; transition:background .2s ease, color .2s ease; }
 .sets-arrow:hover { background:var(--c-accent); color:#fff; border-color:var(--c-accent); }
@@ -877,6 +883,11 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
   .lp-set-swatches i { width:25px; height:25px; }
   .lp-set-photos { grid-template-columns:1fr 1fr; height:280px; }
   .lp-set-photos img { padding:4px; }
+  .lp-set-photos.is-hero { grid-template-columns:1fr; }
+  .lp-set-photos.is-hero img { padding:0; }
+  #coordinatedSets > .container { padding:0 20px; }
+  #coordinatedSets .sets-controls { position:static; margin-top:16px; justify-content:center; }
+  #coordinatedSets .lp-set-info { padding-left:24px; padding-bottom:22px; }
 }
 
 /* ============================================================
@@ -896,13 +907,15 @@ html { scroll-padding-top: 88px; }
   height: 100%;
   display: flex; flex-direction: column; justify-content: center;
 }
+#coordinatedSets > .container { max-width:none; margin:0; padding:0; }
 #coordinatedSets .sets-swiper { width: 100%; }
 #coordinatedSets .lp-set {
-  height: min(calc(100vh - 270px), 560px);
+  height: min(calc(100vh - 220px), 580px);
   min-height: 260px;
 }
+#coordinatedSets .lp-set-info { padding-left:clamp(32px, 11.8vw, 170px); padding-bottom: clamp(80px, 10vh, 108px); }
+#coordinatedSets .sets-controls { left:clamp(32px, 11.8vw, 170px); }
 #coordinatedSets .lp-set-photos { height: 100%; }
-#coordinatedSets .sets-controls { margin-top: 16px; }
 
 #colorCollections .section-head,
 #shopByCategory .section-head {

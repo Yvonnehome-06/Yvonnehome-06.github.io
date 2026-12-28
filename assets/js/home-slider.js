@@ -79,6 +79,7 @@
   /* 暂时只展示红色 + 大地色各 1 套（按指定关联对优先，失效则取该色系首对） */
   var SET_PICKS = [
     { slug: "passionate-red", ids: ["adm-lnrsa523", "adm-c43cs9hf"],
+      hero: "assets/img/admin/20261228-red-table-scene.jpg",
       swatches: ["#E63739", "#C64040", "#A62C2C", "#7E1F24", "#CDC0B4"] },
     { slug: "vintage-earth", ids: ["adm-xofmoo7d", "adm-9vny5h8w"],
       swatches: ["#D2CBC1", "#C4A484", "#A6886C", "#7B624C", "#2F110A"] }
@@ -96,11 +97,21 @@
       var pal = palMap[s.slug] || {};
       var a = s.pair.a, b = s.pair.b;
       var sw = s.swatches.map(function (c) { return '<i style="background:' + esc(c) + '"></i>'; }).join("");
-      /* 手捧花在左、胸花腕花在右，两张等宽并排且完整不裁切 */
-      var isCorsage = function (p) { return /Corsage|Boutonniere/i.test(p.name || ""); };
-      var two = [a, b].sort(function (x, y) {
-        return Number(isCorsage(x)) - Number(isCorsage(y));
-      });
+      /* Ling 式整幅场景大图（有 hero 时用），否则保持关联双图等宽完整显示 */
+      var photosHTML;
+      if (s.hero) {
+        photosHTML = '<a class="lp-set-hero" href="products.html?palette=' + encodeURIComponent(s.slug) + '" title="' + esc(pal.en || s.slug) + '">' +
+          '<img loading="lazy" src="' + esc(s.hero) + '" alt="' + esc(pal.en || s.slug) + ' coordinated wedding florals" /></a>';
+      } else {
+        var isCorsage = function (p) { return /Corsage|Boutonniere/i.test(p.name || ""); };
+        var two = [a, b].sort(function (x, y) {
+          return Number(isCorsage(x)) - Number(isCorsage(y));
+        });
+        photosHTML = two.map(function (p) {
+          return '<a href="products.html?q=' + encodeURIComponent(p.name || "") + '" title="' + esc(p.name || "") + '">' +
+            '<img loading="lazy" src="' + esc(p.thumb) + '" alt="' + esc(p.name || "") + '" /></a>';
+        }).join("");
+      }
       return '<div class="swiper-slide"><div class="lp-set">' +
         '<div class="lp-set-info">' +
           '<span class="lp-set-tag">Coordinated Set</span>' +
@@ -108,12 +119,7 @@
           '<div class="lp-set-swatches">' + sw + '</div>' +
           '<a class="lp-set-btn" href="products.html?palette=' + encodeURIComponent(s.slug) + '">Explore the Palette <span>→</span></a>' +
         '</div>' +
-        '<div class="lp-set-photos">' +
-          two.map(function (p) {
-            return '<a href="products.html?q=' + encodeURIComponent(p.name || "") + '" title="' + esc(p.name || "") + '">' +
-              '<img loading="lazy" src="' + esc(p.thumb) + '" alt="' + esc(p.name || "") + '" /></a>';
-          }).join("") +
-        '</div>' +
+        '<div class="lp-set-photos' + (s.hero ? ' is-hero' : '') + '">' + photosHTML + '</div>' +
       '</div></div>';
     }).join("");
     var cnt = document.getElementById("setsCount");
