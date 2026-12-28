@@ -738,8 +738,16 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
 .poster-hero { background:var(--nav-bg, var(--c-bg)); transition:background .6s ease; }
 .poster-swiper { width:100%; height:clamp(520px, 46vw, 780px); position:relative; }
 .poster-slide { position:relative; overflow:hidden; background:var(--nav-bg, var(--c-bg)); }
-.poster-img { position:absolute; inset:0 0 0 44%; background:var(--nav-bg, var(--c-bg)); transition:background .6s ease; }
-.poster-img img { width:100%; height:100%; object-fit:contain; display:block; }
+.poster-img { position:absolute; inset:0 0 0 44%; background:var(--nav-bg, var(--c-bg)); transition:background .6s ease;
+  display:flex; align-items:center; justify-content:center; }
+/* 让 img 元素贴合 contain 后图片真实边界，再用四边羽化渐隐融入联动底色 */
+.poster-img img { height:100%; width:auto; max-width:100%; max-height:100%; object-fit:contain; display:block;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%),
+                      linear-gradient(180deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%),
+              linear-gradient(180deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-composite: intersect; }
 .poster-shade { position:absolute; inset:0; z-index:1; pointer-events:none;
   background:linear-gradient(90deg, var(--nav-bg, #F7F4EE) 0%, var(--nav-bg, #F7F4EE) 37%, rgba(var(--nav-rgb, 247,244,238),.94) 45%, rgba(var(--nav-rgb, 247,244,238),.48) 55%, rgba(var(--nav-rgb, 247,244,238),0) 66%); }
 .poster-inner { height:100%; display:flex; align-items:center; position:relative; z-index:2; }
