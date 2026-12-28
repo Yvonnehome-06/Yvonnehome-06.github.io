@@ -754,6 +754,16 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
 .poster-slide .poster-img--full { inset:0; }
 @media (min-width: 641px) {
   .poster-slide .poster-shade--soft { background:linear-gradient(90deg, rgba(var(--nav-rgb, 216,200,178),.62) 0%, rgba(var(--nav-rgb, 216,200,178),.34) 30%, rgba(var(--nav-rgb, 216,200,178),.04) 50%, rgba(var(--nav-rgb, 216,200,178),0) 62%); }
+  /* 真人实景海报：图片右出血、左侧渐隐融进联动底色，文案区干净可读、右侧人物与手捧花完整 */
+  .poster-slide--photo .poster-img--full { justify-content:flex-end; }
+  .poster-slide--photo .poster-img img {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 100%),
+                        linear-gradient(180deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 100%),
+                linear-gradient(180deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    mask-composite: intersect; }
+  .poster-slide .poster-shade--photo { background:linear-gradient(90deg, var(--nav-bg, #D8C8B2) 0%, var(--nav-bg, #D8C8B2) 28%, rgba(var(--nav-rgb, 216,200,178),.88) 38%, rgba(var(--nav-rgb, 216,200,178),.32) 50%, rgba(var(--nav-rgb, 216,200,178),0) 62%); }
 }
 .poster-inner { height:100%; display:flex; align-items:center; position:relative; z-index:2; }
 .poster-copy { max-width:540px; }
