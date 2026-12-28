@@ -865,3 +865,66 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
   .lp-set-photos { grid-template-columns:1fr 1fr; height:280px; }
   .lp-set-photos img { padding:4px; }
 }
+
+/* ============================================================
+   一屏一板块（2026-12-28 波比要求：每个内容以一页完整呈现，对标 Ling）
+   顶条 32px + 导航 73px = 105px；各板块高度按视口自适应，始终 ≤ 一屏
+   品牌色象牙白 + 橄榄绿不变；仅作用于首页，不影响其他页面
+   ============================================================ */
+html { scroll-padding-top: 88px; }
+.poster-swiper { height: calc(100vh - 145px); min-height: 460px; max-height: 760px; }
+
+#coordinatedSets, #colorCollections, #shopByCategory {
+  padding: clamp(18px, 2.8vh, 38px) 0;
+}
+#coordinatedSets > .container,
+#colorCollections > .container,
+#shopByCategory > .container {
+  height: 100%;
+  display: flex; flex-direction: column; justify-content: center;
+}
+#coordinatedSets .sets-swiper { width: 100%; }
+#coordinatedSets .lp-set {
+  height: min(calc(100vh - 270px), 560px);
+  min-height: 260px;
+}
+#coordinatedSets .lp-set-photos { height: 100%; }
+#coordinatedSets .sets-controls { margin-top: 16px; }
+
+#colorCollections .section-head,
+#shopByCategory .section-head {
+  margin-bottom: clamp(14px, 2vh, 24px);
+  padding-bottom: 12px;
+}
+#colorCollections .section-head .eyebrow,
+#shopByCategory .section-head .eyebrow { margin-bottom: 6px; }
+#colorCollections .section-intro,
+#shopByCategory .section-intro { margin-top: 6px !important; font-size: 13px; line-height: 1.6; }
+#colorCollections h2, #shopByCategory h2 { font-size: clamp(24px, 2.6vw, 34px); }
+#colorCollections .lp-color-card {
+  height: min(calc((100vh - 360px) / 2), 230px);
+  min-height: 150px;
+  aspect-ratio: auto;
+}
+#shopByCategory .lp-cat-card {
+  height: min(calc(100vh - 340px), 540px);
+  min-height: 260px;
+  aspect-ratio: auto;
+}
+.trust-strip { padding: clamp(22px, 3vh, 40px) 0; }
+.d-finale .container { padding-top: clamp(28px, 4vh, 52px); padding-bottom: clamp(28px, 4vh, 52px); }
+.d-finale .big { margin-bottom: 24px; }
+.d-finale .end { margin-top: 28px; }
+
+@media (max-width: 980px) {
+  .poster-swiper { height: calc(100vh - 145px); min-height: 460px; }
+  #colorCollections .lp-color-card { height: 230px; }
+  #shopByCategory .lp-cat-card { height: 420px; }
+}
+@media (max-width: 640px) {
+  .poster-swiper { height: calc(100vh - 145px); min-height: 0; }
+  #coordinatedSets .lp-set { height: auto; }
+  #coordinatedSets .lp-set-photos { height: 280px; }
+  #colorCollections .lp-color-card { height: 250px; }
+  #shopByCategory .lp-cat-card { height: 380px; }
+}
