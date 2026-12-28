@@ -25,18 +25,18 @@
   <meta property="og:image" content="https://evonneflora.com/assets/img/og-brand.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css" />
-  <link rel="stylesheet" href="assets/css/style.css?v=43" />
+  <link rel="stylesheet" href="assets/css/style.css?v=44" />
   <style>
-    /* 透明导航浮在首屏海报上（2026-12-28 波比要求对标 Ling：导航通透、图片全貌显现）
-       顶条保留海报联动色；导航本体透明，仅叠极淡顶部暗化托住白字白 logo */
+    /* 透明导航 + 清晰图片 + 强调文字（2026-12-28 波比要求对标 Ling：不虚化，只强化文字）
+       顶条保留海报联动色；图片不加蒙层雾化，仅靠白色加粗文字与阴影突出 */
     .lp-topbar { background: var(--nav-bg, var(--c-accent)); color: var(--c-accent); transition: background .6s ease; }
     body.scrolled-past-hero .lp-topbar { background: var(--c-bg); }
     body.transparent-hero-nav .site-header { position:absolute; top:32px; left:0; right:0; background:transparent;
       backdrop-filter:none; border-bottom-color:rgba(255,255,255,.18); }
     body.transparent-hero-nav .site-header::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-      background:linear-gradient(180deg, rgba(34,32,28,.42) 0%, rgba(34,32,28,.22) 55%, rgba(34,32,28,0) 100%); }
+      background:linear-gradient(180deg, rgba(34,32,28,.24) 0%, rgba(34,32,28,.10) 55%, rgba(34,32,28,0) 100%); }
     body.transparent-hero-nav .site-header .brand,
-    body.transparent-hero-nav .site-header .nav-links > li > a { color:#fff; text-shadow:0 1px 6px rgba(34,32,28,.22); }
+    body.transparent-hero-nav .site-header .nav-links > li > a { color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.55); }
     body.transparent-hero-nav .site-header .brand-logo { filter:brightness(0) invert(1); }
     body.transparent-hero-nav.nav-stuck .site-header { position:fixed; top:0; }
     body.transparent-hero-nav.scrolled-past-hero .site-header,
@@ -50,6 +50,13 @@
     body.transparent-hero-nav.scrolled-past-hero .site-header .brand-logo,
     body.transparent-hero-nav .site-header.mega-open .brand-logo { filter:none; }
     .poster-shade, .poster-shade--photo { top:72px; }
+    /* 图片保持锐利：几乎去掉蒙层，只留极轻压暗；文字靠白色加粗与双层阴影强调 */
+    .poster-shade, .poster-slide .poster-shade--photo {
+      background:linear-gradient(90deg, rgba(34,32,28,.16) 0%, rgba(34,32,28,.07) 24%, rgba(34,32,28,0) 46%); }
+    .poster-kicker { color:#fff; font-weight:700; text-shadow:0 1px 4px rgba(0,0,0,.65), 0 2px 12px rgba(0,0,0,.35); }
+    .poster-copy h2 { color:#fff; font-weight:700; text-shadow:0 2px 4px rgba(0,0,0,.55), 0 4px 22px rgba(0,0,0,.40); }
+    .poster-copy h2 em { color:#F7F4EE; text-shadow:0 2px 4px rgba(0,0,0,.55), 0 4px 20px rgba(0,0,0,.40); }
+    .poster-desc { color:rgba(255,255,255,.95); text-shadow:0 1px 3px rgba(0,0,0,.65), 0 2px 12px rgba(0,0,0,.40); }
   </style>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
