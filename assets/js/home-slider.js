@@ -34,6 +34,8 @@
     if (rgb) document.body.style.setProperty("--nav-rgb", rgb);
   }
   var posterEl = document.getElementById("posterSwiper");
+  /* 首页透明导航浮在首图上（对标 Ling）；滚过顶条后吸顶，滚出首图后恢复象牙白实底 */
+  document.body.classList.add("transparent-hero-nav");
   if (window.Swiper && posterEl) {
     new Swiper("#posterSwiper", {
       loop: true,
@@ -49,7 +51,8 @@
       }
     });
     var onHeroScroll = function () {
-      document.body.classList.toggle("scrolled-past-hero", window.scrollY > posterEl.offsetHeight - 40);
+      document.body.classList.toggle("nav-stuck", window.scrollY > 32);
+      document.body.classList.toggle("scrolled-past-hero", window.scrollY > posterEl.offsetTop + posterEl.offsetHeight - 104);
     };
     window.addEventListener("scroll", onHeroScroll, { passive: true });
     onHeroScroll();
