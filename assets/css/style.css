@@ -750,6 +750,11 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
   mask-composite: intersect; }
 .poster-shade { position:absolute; inset:0; z-index:1; pointer-events:none;
   background:linear-gradient(90deg, var(--nav-bg, #F7F4EE) 0%, var(--nav-bg, #F7F4EE) 37%, rgba(var(--nav-rgb, 247,244,238),.94) 45%, rgba(var(--nav-rgb, 247,244,238),.48) 55%, rgba(var(--nav-rgb, 247,244,238),0) 66%); }
+/* 豆包向左扩图的整幅横版海报：铺满全宽，左侧保留香槟纱纹理而不是被纯色盖掉 */
+.poster-slide .poster-img--full { inset:0; }
+@media (min-width: 641px) {
+  .poster-slide .poster-shade--soft { background:linear-gradient(90deg, rgba(var(--nav-rgb, 216,200,178),.62) 0%, rgba(var(--nav-rgb, 216,200,178),.34) 30%, rgba(var(--nav-rgb, 216,200,178),.04) 50%, rgba(var(--nav-rgb, 216,200,178),0) 62%); }
+}
 .poster-inner { height:100%; display:flex; align-items:center; position:relative; z-index:2; }
 .poster-copy { max-width:540px; }
 .poster-kicker { font-size:11px; font-weight:600; letter-spacing:.28em; text-transform:uppercase; color:var(--c-accent); margin:0 0 18px; }
