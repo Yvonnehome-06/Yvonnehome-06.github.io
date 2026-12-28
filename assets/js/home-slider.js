@@ -79,7 +79,7 @@
   /* 暂时只展示红色 + 大地色各 1 套（按指定关联对优先，失效则取该色系首对） */
   var SET_PICKS = [
     { slug: "passionate-red", ids: ["adm-lnrsa523", "adm-c43cs9hf"],
-      hero: "assets/img/admin/20261228-red-table-scene-crop.jpg?v=2",
+      hero: "assets/img/admin/20261228-red-table-scene-final.png?v=1",
       swatches: ["#E63739", "#C64040", "#A62C2C", "#7E1F24", "#CDC0B4"] },
     { slug: "vintage-earth", ids: ["adm-xofmoo7d", "adm-9vny5h8w"],
       swatches: ["#D2CBC1", "#C4A484", "#A6886C", "#7B624C", "#2F110A"] }
