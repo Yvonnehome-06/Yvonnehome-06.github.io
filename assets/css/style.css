@@ -139,10 +139,14 @@ p { margin: 0 0 1.1em; }
 /* ---------- Header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(247,244,238,.94); backdrop-filter: saturate(140%) blur(10px);
+  background: var(--nav-bg, rgba(247,244,238,.94)); backdrop-filter: saturate(140%) blur(10px);
   border-bottom: 1px solid var(--c-line);
-  transition: background .45s ease, border-color .45s ease, color .45s ease;
+  transition: background .6s ease, border-color .45s ease, color .45s ease;
 }
+/* 首页：顶条与导航栏背景随大屏海报切换；滚出首图后恢复品牌象牙白 */
+body.scrolled-past-hero .lp-topbar,
+body.scrolled-past-hero .site-header { background: var(--c-bg); }
+body.scrolled-past-hero .site-header { border-bottom-color: var(--c-line); }
 /* 首页：透明导航浮在首图上，颜色随 slide 变化（对标 Ling）。仅 .has-hero-nav 生效，其他页面不变 */
 body.has-hero-nav .site-header { position: fixed; left: 0; right: 0; background: var(--nav-bg, transparent); backdrop-filter: none; border-bottom-color: rgba(255,255,255,.22); }
 body.has-hero-nav.hero-nav-light .site-header { border-bottom-color: rgba(34,32,28,.12); }
@@ -725,19 +729,19 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
    ============================================================ */
 
 /* 顶部信息条（Ling 式 announcement bar） */
-.lp-topbar { height:32px; background:var(--c-accent); color:#F7F4EE; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.lp-topbar { height:32px; background:var(--nav-bg, var(--c-accent)); color:var(--c-accent); display:flex; align-items:center; justify-content:center; overflow:hidden; transition:background .6s ease; }
 .lp-topbar-track { display:flex; align-items:center; justify-content:center; gap:60px; white-space:nowrap; font-size:11px; letter-spacing:.16em; text-transform:uppercase; }
 .lp-topbar-track span { display:none; opacity:0; transition:opacity .6s ease; }
 .lp-topbar-track span.on { display:inline; opacity:1; }
 
 /* 大屏海报轮播（2026-12-27 换用新货盘棚拍实物：左象牙白文字 + 右侧实物特写） */
-.poster-hero { background:var(--c-bg); }
+.poster-hero { background:var(--nav-bg, var(--c-bg)); transition:background .6s ease; }
 .poster-swiper { width:100%; height:clamp(520px, 46vw, 780px); position:relative; }
-.poster-slide { position:relative; overflow:hidden; background:var(--c-bg); }
+.poster-slide { position:relative; overflow:hidden; background:var(--nav-bg, var(--c-bg)); }
 .poster-img { position:absolute; inset:0 0 0 44%; }
 .poster-img img { width:100%; height:100%; object-fit:cover; object-position:center; display:block; }
 .poster-shade { position:absolute; inset:0; z-index:1; pointer-events:none;
-  background:linear-gradient(90deg, #F7F4EE 0%, #F7F4EE 37%, rgba(247,244,238,.94) 45%, rgba(247,244,238,.48) 55%, rgba(247,244,238,0) 66%); }
+  background:linear-gradient(90deg, var(--nav-bg, #F7F4EE) 0%, var(--nav-bg, #F7F4EE) 37%, rgba(var(--nav-rgb, 247,244,238),.94) 45%, rgba(var(--nav-rgb, 247,244,238),.48) 55%, rgba(var(--nav-rgb, 247,244,238),0) 66%); }
 .poster-inner { height:100%; display:flex; align-items:center; position:relative; z-index:2; }
 .poster-copy { max-width:540px; }
 .poster-kicker { font-size:11px; font-weight:600; letter-spacing:.28em; text-transform:uppercase; color:var(--c-accent); margin:0 0 18px; }
@@ -805,7 +809,7 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
   .poster-swiper { height:clamp(480px, 68vw, 640px); }
   .poster-copy { max-width:76%; }
   .poster-img { inset:0 0 0 30%; }
-  .poster-shade { background:linear-gradient(90deg, #F7F4EE 0%, #F7F4EE 26%, rgba(247,244,238,.90) 40%, rgba(247,244,238,.35) 62%, rgba(247,244,238,0) 80%); }
+  .poster-shade { background:linear-gradient(90deg, var(--nav-bg, #F7F4EE) 0%, var(--nav-bg, #F7F4EE) 26%, rgba(var(--nav-rgb, 247,244,238),.90) 40%, rgba(var(--nav-rgb, 247,244,238),.35) 62%, rgba(var(--nav-rgb, 247,244,238),0) 80%); }
   .lp-color-grid, .lp-cat-grid { grid-template-columns:repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
@@ -816,7 +820,7 @@ body.has-hero-nav .hero-banner { padding-top: 72px; }
   .poster-copy { max-width:100%; }
   .poster-copy h2 { font-size:34px; }
   .poster-desc { font-size:13.5px; margin-bottom:20px; }
-  .poster-shade { background:linear-gradient(180deg, rgba(247,244,238,.08) 0%, rgba(247,244,238,.82) 46%, rgba(247,244,238,.97) 100%); }
+  .poster-shade { background:linear-gradient(180deg, rgba(var(--nav-rgb, 247,244,238),.08) 0%, rgba(var(--nav-rgb, 247,244,238),.82) 46%, rgba(var(--nav-rgb, 247,244,238),.97) 100%); }
   .poster-arrow { width:34px; height:34px; font-size:22px; top:auto; bottom:20px; transform:none; }
   .poster-prev { left:16px; } .poster-next { right:16px; }
   .picks-prev { left:-4px; } .picks-next { right:-4px; }

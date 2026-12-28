@@ -23,8 +23,18 @@
     }, 3600);
   }
 
-  /* ---------- 2. 大屏海报轮播（Swiper 11 淡入淡出 + 箭头 + 圆点 + 自动播放） ---------- */
-  if (window.Swiper && document.getElementById("posterSwiper")) {
+  /* ---------- 2. 大屏海报轮播（Swiper 11 淡入淡出 + 箭头 + 圆点 + 自动播放）
+     导航栏 / 顶条 / 海报左侧色块随当前海报同步变色；滚出首图后恢复品牌象牙白 ---------- */
+  function syncPosterNav(sw) {
+    var sl = sw.slides && sw.slides[sw.activeIndex];
+    if (!sl) return;
+    var bg = sl.getAttribute("data-nav-bg");
+    var rgb = sl.getAttribute("data-nav-rgb");
+    if (bg) document.body.style.setProperty("--nav-bg", bg);
+    if (rgb) document.body.style.setProperty("--nav-rgb", rgb);
+  }
+  var posterEl = document.getElementById("posterSwiper");
+  if (window.Swiper && posterEl) {
     new Swiper("#posterSwiper", {
       loop: true,
       effect: "fade",
@@ -32,8 +42,17 @@
       speed: 900,
       autoplay: { delay: 5600, disableOnInteraction: false, pauseOnMouseEnter: true },
       pagination: { el: ".poster-pagination", clickable: true },
-      navigation: { nextEl: ".poster-next", prevEl: ".poster-prev" }
+      navigation: { nextEl: ".poster-next", prevEl: ".poster-prev" },
+      on: {
+        init: function () { syncPosterNav(this); },
+        slideChangeTransitionStart: function () { syncPosterNav(this); }
+      }
     });
+    var onHeroScroll = function () {
+      document.body.classList.toggle("scrolled-past-hero", window.scrollY > posterEl.offsetHeight - 40);
+    };
+    window.addEventListener("scroll", onHeroScroll, { passive: true });
+    onHeroScroll();
   }
 
   /* ---------- 3. Coordinated Sets：只展示图片+配色，套装直接读后台 related 关联对 ---------- */
